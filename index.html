@@ -144,12 +144,26 @@
     <p class="em-note" style="margin:12px 0 0">Estimates from simulated data, for preparing a disclosure, not for filing. Values marked “Needs provider data” stay empty until the providers share energy mix and market-based factors.</p>
   </div>
 
+  <div class="em-card em-span" id="card-ocean" style="margin-top:16px">
+    <div class="em-ch"><div class="em-chip c-teal"><svg class="ic"><use href="#i-pulse"/></svg></div><div><h2 id="h-ocean">Live pilot: oceanv2 agents</h2><p>Real model calls, tokens and cost from the oceanv2 run logs (<span data-draw="o_period" data-source="oceanKpi" data-field="first">—</span>). Energy and CO₂e are estimated from output tokens. Kept apart from the simulated totals above.</p></div>
+      <div class="em-ctl"><span class="em-badge em-badge-live">Measured usage · estimated energy</span></div></div>
+    <div class="em-sn" id="em-ocean">
+      <div class="em-tile"><div class="em-tl"><svg class="ic"><use href="#i-cpu"/></svg>Model calls</div><div class="em-kv"><span data-draw="o_calls" data-source="oceanKpi" data-field="calls" data-row="0">—</span></div><div class="em-ks"><span data-draw="o_runs" data-source="oceanKpi" data-field="runs" data-row="0">—</span> runs · <span data-draw="o_n" data-source="oceanKpi" data-field="n_agents" data-row="0">—</span> agents · <span data-draw="o_fail" data-source="oceanKpi" data-field="failed_runs" data-row="0">—</span> failed</div></div>
+      <div class="em-tile"><div class="em-tl"><svg class="ic"><use href="#i-layers"/></svg>Output tokens</div><div class="em-kv"><span data-draw="o_tok" data-source="oceanKpi" data-field="tokens_out" data-row="0">—</span></div><div class="em-ks">Logged per model call</div></div>
+      <div class="em-tile"><div class="em-tl"><svg class="ic"><use href="#i-coin"/></svg>API cost</div><div class="em-kv">$<span data-draw="o_cost" data-source="oceanKpi" data-field="cost_usd" data-row="0">—</span></div><div class="em-ks">Logged, list prices</div></div>
+      <div class="em-tile"><div class="em-tl"><svg class="ic"><use href="#i-bolt"/></svg>Energy</div><div class="em-kv"><span data-draw="o_wh" data-source="oceanKpi" data-field="wh" data-row="0">—</span><small> Wh</small></div><div class="em-ks"><span data-draw="o_whc" data-source="oceanKpi" data-field="wh_per_call" data-row="0">—</span> Wh per call · estimated</div></div>
+      <div class="em-tile"><div class="em-tl"><svg class="ic"><use href="#i-leaf"/></svg>Emissions</div><div class="em-kv"><span data-draw="o_co2" data-source="oceanKpi" data-field="co2_g" data-row="0">—</span><small> g CO₂e</small></div><div class="em-ks">Assumed served from <span data-draw="o_region" data-source="oceanKpi" data-field="region" data-row="0">—</span></div></div>
+    </div>
+    <div class="em-chart" id="chart-ocean" data-draw="oceanBars" data-source="ocean" data-field="wh" style="margin-top:18px">—</div>
+  </div>
+
   <details id="em-method"><summary>Methodology and limits</summary>
     <p>Simulated scenario for 7 agents (3 ServiceNow, 2 Claude, 1 GPT, 1 Copilot) over 90 days. The ServiceNow volumes come from the figures you gave: about 53,000 live KB articles, about 9,000 of them duplicates, and over 2 million incidents handled by LEAP. Problems were injected on purpose: a retry loop in ServiceNow Duplicate Incidents, prompt growth in Claude – Code Review, and large models used for simple requests.</p>
     <p>The size of each saving is a scenario assumption, not a measurement. For example, retiring duplicate KB articles is set to match their share of the knowledge base (9,000 of 53,000), and routing simple requests to a small model assumes most of that traffic can be handled by it. Validate these percentages with real usage data before quoting them.</p>
     <p>Energy is estimated from tokens: kWh = input and output tokens × coefficient per model class (large, medium, small) × PUE 1.2. CO₂e = kWh × grid carbon intensity (EU-West 250, EU-North 40, US-East 380 g/kWh). The coefficients are illustrative, but they average about 0.32 Wh per request, close to the figures the providers have published: 0.24 Wh for a median Gemini prompt (Google, 2025) and 0.34 Wh for an average ChatGPT query (OpenAI, 2025). In a real deployment they are replaced with values from AI Energy Score or EcoLogits, and token counts come from the providers' usage APIs.</p>
     <p>Regions: the daily data has no region column, so each agent is placed in the region whose grid intensity matches its CO₂e per kWh (data/regions.json). EU-North hosts no agents today; it is shown because it is the cleanest grid for shifting batch work. The optimized CO₂e keeps each agent in its current region.</p>
     <p>ESRS E1: energy (E1-5) and Scope 3 category 1 emissions (E1-6) are location-based estimates; annualized values scale the 90 days by 365/90. Renewable share and market-based emissions need data from the providers and are left empty. The reductions under E1-4 are the planning scenario, not an adopted target.</p>
+    <p>Live pilot (oceanv2): model calls, tokens, cost and run status are real, read from the agent_runs and agent_steps tables of the oceanv2 database with scripts/import-oceanv2.py. Steps are summed rather than runs, because a parent run's cost includes its sub-agents. Energy is estimated as output tokens × 1.5 Wh per 1,000 (large model class) × PUE 1.2. Output tokens are used because cached input tokens are not logged. CO₂e assumes the model is served from US-East.</p>
     <p>The figures are estimates, not direct measurements, because SaaS providers do not publish real energy consumption.</p>
   </details>
 </div>
@@ -157,7 +171,7 @@
 <script src="src/dash-runtime.js"></script>
 <script>
 // Load the datasets, then run the dashboard code.
-dash.load({daily:'data/daily.json',totals:'data/totals.json',recs:'data/recs.json',scale:'data/scale.json',regions:'data/regions.json'})
+dash.load({daily:'data/daily.json',totals:'data/totals.json',recs:'data/recs.json',scale:'data/scale.json',regions:'data/regions.json',oceanv2:'data/oceanv2.json'})
   .then(()=>{const s=document.createElement('script');s.src='src/dashboard.js';document.body.appendChild(s);});
 </script>
 </body>

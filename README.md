@@ -28,6 +28,7 @@ Open http://localhost:8080. No build step; open it through a server, not as a fi
 | `data/recs.json` | Recommended actions with kWh saved (applied one after another, no double counting) |
 | `data/scale.json` | ServiceNow volumes: 53,000 KB articles, 9,000 duplicates, 2M+ incidents |
 | `data/regions.json` | Grid intensity per hosting region (g CO₂e/kWh) |
+| `data/oceanv2.json` | **Real** usage of the oceanv2 agents (calls, tokens, cost per day and agent), from `scripts/import-oceanv2.py` |
 | `vendor/d3.min.js` | d3 v7, vendored so the page works offline |
 | `scripts/build-artifact.py` | `npm run build:artifact`: single-file page in `dist/` for publishing as a Claude artifact |
 | `docs/` | Demo script, deck figures, and the comparison of energy coefficients with published figures |
@@ -37,6 +38,17 @@ Open http://localhost:8080. No build step; open it through a server, not as a fi
 - kWh = tokens × Wh per 1k tokens (by model class: large, medium, small) × PUE 1.2
 - CO₂e = kWh × grid intensity (EU-West 250, EU-North 40, US-East 380 g/kWh)
 - Coefficients are illustrative. In production, replace them with AI Energy Score / EcoLogits values and token counts from the providers' usage APIs.
+
+## Live pilot: oceanv2 agents
+
+The oceanv2 (Nereus) agents log every model call with tokens and cost in Supabase (`agent_runs`, `agent_steps`). To refresh:
+
+```bash
+cd "/Users/opreaovidiu/ocean 2" && corepack pnpm db:start   # local oceanv2 database
+cd /Users/opreaovidiu/Claude/greenlight-dimmer && python3 scripts/import-oceanv2.py
+```
+
+Calls, tokens and cost are measured; energy is estimated from output tokens (large class, 1.5 Wh per 1k × PUE 1.2) and CO₂e assumes US-East. These figures are shown in their own section and are not added to the simulated totals.
 
 ## ESRS E1 view
 

@@ -244,6 +244,31 @@ dash.draw('heat',box=>{
  box.append(lg,nt,tip.el);
 });
 
+// ---- Live pilot: oceanv2 agents (real usage logs, estimated energy) ----
+dash.calc('ocean',{title:'oceanv2 agents',description:'Real model calls, tokens and cost logged by the oceanv2 agents, summed per agent, with estimated energy and CO₂e.',inputs:['oceanv2'],
+ fn:(rows)=>{
+  const m=new Map();
+  rows.forEach(r=>{const o=m.get(r.agent)||{agent:r.agent,model:r.model,runs:0,failed_runs:0,calls:0,tokens_in:0,tokens_out:0,cost_usd:0,kwh:0,co2_kg:0};
+   ['runs','failed_runs','calls','tokens_in','tokens_out','cost_usd','kwh','co2_kg'].forEach(k=>{o[k]+=r[k];});m.set(r.agent,o);});
+  return [...m.values()].map(o=>({...o,wh:Math.round(o.kwh*1e4)/10,wh_per_call:Math.round(o.kwh*1e5/o.calls)/100,co2_g:Math.round(o.co2_kg*1e4)/10,cost_usd:Math.round(o.cost_usd*1e4)/1e4})).sort((a,b)=>b.wh-a.wh);
+ }});
+dash.calc('oceanKpi',{title:'oceanv2 totals',description:'Totals over all logged oceanv2 runs.',inputs:['oceanv2'],
+ fn:(rows)=>{
+  const s=k=>rows.reduce((a,r)=>a+r[k],0),dates=[...new Set(rows.map(r=>r.date))].sort(),kwh=s('kwh'),calls=s('calls');
+  return [{n_agents:new Set(rows.map(r=>r.agent)).size,runs:s('runs'),failed_runs:s('failed_runs'),calls,tokens_out:s('tokens_out'),cost_usd:Math.round(s('cost_usd')*100)/100,
+   wh:Math.round(kwh*1e4)/10,co2_g:Math.round(s('co2_kg')*1e4)/10,wh_per_call:calls?Math.round(kwh*1e5/calls)/100:0,first:dates[0]||null,last:dates[dates.length-1]||null,region:rows[0]?rows[0].region:'—'}];
+ }});
+const KO=(name,field,fn)=>dash.draw(name,el=>{const r=rows('oceanKpi');el.textContent=r&&r.length&&r[0][field]!=null?fn(r[0][field]):'—';});
+KO('o_runs','runs',f0);KO('o_calls','calls',f0);KO('o_tok','tokens_out',f0);KO('o_cost','cost_usd',f2);KO('o_wh','wh',f1);KO('o_co2','co2_g',f1);KO('o_whc','wh_per_call',f2);KO('o_n','n_agents',f0);KO('o_fail','failed_runs',f0);KO('o_region','region',String);
+dash.draw('o_period',el=>{const r=rows('oceanKpi');if(!r||!r.length||!r[0].first){el.textContent='—';return;}const a=dLong(parse(r[0].first)),b=dLong(parse(r[0].last));el.textContent=a===b?a:a+' – '+b;});
+dash.draw('oceanBars',box=>{
+ const o=rows('ocean');if(!o){box.textContent=stat('oceanv2');return;}
+ box.replaceChildren();if(!o.length){box.textContent='No oceanv2 runs logged yet.';return;}
+ box.setAttribute('role','img');box.setAttribute('aria-label','Estimated energy per oceanv2 agent, in watt-hours');
+ hbars(box,o.map(d=>({label:d.agent,sub:d.model,v:d.wh,text:f1(d.wh)+' Wh · '+f0(d.calls)+(d.calls===1?' call':' calls')+' · $'+f2(d.cost_usd),color:'var(--em-teal)',
+  tip:[d.agent,f1(d.wh)+' Wh · '+f1(d.co2_g)+' g CO₂e (estimated)',f0(d.runs)+' runs, '+f0(d.calls)+' model calls'+(d.failed_runs?', '+d.failed_runs+' failed':''),f0(d.tokens_out)+' output tokens · $'+f2(d.cost_usd)+' (logged)']})),d3.max(o,d=>d.wh));
+});
+
 // ---- Regions and ESRS E1 ----
 // The daily data has no region column; each agent's region is the one whose grid intensity
 // matches the agent's CO₂e/kWh ratio (regions.json holds the intensities used by the model).

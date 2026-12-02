@@ -87,3 +87,4 @@
 .em-btn .ic{width:15px;height:15px}
 .p-est{background:rgba(10,132,255,.16);color:var(--em-blue)}.p-scn{background:rgba(255,159,10,.2);color:#b86e00}.p-gap{background:rgba(120,120,128,.16);color:var(--color-fg-muted)}
 #tbl-esrs td{vertical-align:top}#tbl-esrs .em-plat{margin-top:2px}
+[hidden]{display:none!important}

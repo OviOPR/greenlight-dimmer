@@ -299,14 +299,27 @@ dash.draw('esrsBody',tb=>{
   tr.append(mk('td',null,x.ref),dp,mk('td','num',esrsVal(x)),mk('td',null,x.unit),bs);tb.appendChild(tr);});
 });
 
-const csvBtn=document.getElementById('esrs-csv');
-if(csvBtn)csvBtn.addEventListener('click',()=>{
- const r=rows('esrs');if(!r)return;
+const esrsCsv=()=>{
+ const r=rows('esrs');if(!r)return null;
  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
  const lines=[['ESRS','Datapoint','Value','Unit','Basis','Note'].map(q).join(',')].concat(r.map(x=>[x.ref,x.datapoint,x.value==null?'':x.value.toFixed(x.dp),x.unit,x.basis,x.note].map(q).join(',')));
  lines.push('',q('Simulated data. Estimates for a planning scenario, not measured or assured values.'));
- const url=URL.createObjectURL(new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');
+ return lines.join('\r\n');
+};
+// Downloads are blocked inside a published Claude artifact, so the page hides that button there and offers Copy instead.
+const csvBtn=document.getElementById('esrs-csv'),copyBtn=document.getElementById('esrs-copy');
+const framed=(()=>{try{return window.self!==window.top;}catch(e){return true;}})();
+if(csvBtn&&framed)csvBtn.hidden=true;
+if(csvBtn)csvBtn.addEventListener('click',()=>{
+ const csv=esrsCsv();if(csv==null)return;
+ const url=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');
  a.href=url;a.download='greenlight-dimmer-esrs-e1.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+if(copyBtn)copyBtn.addEventListener('click',()=>{
+ const csv=esrsCsv();if(csv==null)return;
+ const label=copyBtn.querySelector('span'),done=t=>{label.textContent=t;setTimeout(()=>{label.textContent='Copy CSV';},1800);};
+ const fallback=()=>{const ta=document.createElement('textarea');ta.value=csv;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();done(ok?'Copied':'Copy failed');};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(csv).then(()=>done('Copied'),fallback);else fallback();
 });
 
 dash.draw('anomBody',tb=>{

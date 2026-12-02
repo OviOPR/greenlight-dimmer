@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenLight Dimmer · AI Energy Monitor</title>
+<link rel="stylesheet" href="src/theme.css">
+<link rel="stylesheet" href="src/dashboard.css">
+</head>
+<body>
+<div class="em">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5A3.5 3.5 0 0 0 12 8c-2 0-3.5 1.3-3.5 4s1.5 4 3.5 4a3.5 3.5 0 0 0 3-1.5M7 11h6M7 13h6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+<symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></symbol>
+<symbol id="i-split" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="i-pie" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+</defs></svg>
+
+  <div class="em-head">
+    <div>
+      <div class="em-eyebrow" id="em-eyebrow"><svg class="ic"><use href="#i-leaf"/></svg>Sustainability · AI operations</div>
+      <h1 id="em-title">AI Energy Monitor</h1>
+    </div>
+    <span class="em-badge" id="em-badge">Simulated data · last 90 days</span>
+  </div>
+
+  <div class="em-card em-hero" id="em-hero">
+    <div class="em-hero-main" id="em-take">
+      <div class="em-kl" style="margin-top:0">Total energy · last 90 days</div>
+      <div class="em-big"><span data-draw="t_total" data-source="kpi" data-field="total_kwh" data-row="0">—</span> <small>kWh</small></div>
+      <div class="em-sub">Across <b data-draw="t_n" data-source="kpi" data-field="n_agents" data-row="0">—</b> AI agents · about <b data-draw="t_co2" data-source="kpi" data-field="total_co2" data-row="0">—</b> kg CO₂e</div>
+      <div class="em-facts">
+        <div class="em-fact" id="fact-top"><div class="em-chip c-orange"><svg class="ic"><use href="#i-bolt"/></svg></div><div><div class="em-fl">Biggest consumer</div><div class="em-fv"><span data-draw="t_top" data-source="kpi" data-field="top_agent" data-row="0">—</span> <small><span data-draw="t_share" data-source="kpi" data-field="top_share" data-row="0">—</span>% of total</small></div></div></div>
+        <div class="em-fact" id="fact-save"><div class="em-chip c-green"><svg class="ic"><use href="#i-down"/></svg></div><div><div class="em-fl">Savings potential</div><div class="em-fv"><span data-draw="t_saved" data-source="kpi" data-field="saved_kwh" data-row="0">—</span> kWh <small>(<span data-draw="t_pct" data-source="kpi" data-field="saved_pct" data-row="0">—</span>% of total)</small></div></div></div>
+      </div>
+    </div>
+    <div class="em-ring" id="em-ring" data-draw="ring" data-source="kpi" data-field="saved_pct" data-row="0"></div>
+  </div>
+
+  <div class="em-kpis" id="em-kpis">
+    <div class="em-card" id="kpi-total"><div class="em-chip c-blue"><svg class="ic"><use href="#i-bolt"/></svg></div><div class="em-kl">Energy, 90 days</div><div class="em-kv"><span data-draw="k_total" data-source="kpi" data-field="total_kwh" data-row="0">—</span> <small>kWh</small></div><div class="em-ks">Last 30 days <span data-draw="k_d30" data-source="kpi" data-field="delta30_pct" data-row="0">—</span>% vs previous 30</div></div>
+    <div class="em-card" id="kpi-co2"><div class="em-chip c-green"><svg class="ic"><use href="#i-leaf"/></svg></div><div class="em-kl">Emissions</div><div class="em-kv"><span data-draw="k_co2" data-source="kpi" data-field="total_co2" data-row="0">—</span> <small>kg CO₂e</small></div><div class="em-ks">Grid intensity per region</div></div>
+    <div class="em-card" id="kpi-save"><div class="em-chip c-orange"><svg class="ic"><use href="#i-down"/></svg></div><div class="em-kl">Savings potential</div><div class="em-kv"><span data-draw="k_saved" data-source="kpi" data-field="saved_kwh" data-row="0">—</span> <small>kWh</small></div><div class="em-ks"><span data-draw="k_pct" data-source="kpi" data-field="saved_pct" data-row="0">—</span>% of total</div></div>
+    <div class="em-card" id="kpi-cost"><div class="em-chip c-purple"><svg class="ic"><use href="#i-coin"/></svg></div><div class="em-kl">API cost</div><div class="em-kv">€<span data-draw="k_cost" data-source="kpi" data-field="cost_eur" data-row="0">—</span></div><div class="em-ks">Simulated list prices</div></div>
+    <div class="em-card" id="kpi-retry"><div class="em-chip c-teal"><svg class="ic"><use href="#i-refresh"/></svg></div><div class="em-kl">Retry overhead</div><div class="em-kv"><span data-draw="k_retry" data-source="kpi" data-field="retry_pct" data-row="0">—</span><small>% of calls</small></div><div class="em-ks">Calls repeated after errors</div></div>
+    <div class="em-card" id="kpi-anom"><div class="em-chip c-red"><svg class="ic"><use href="#i-alert"/></svg></div><div class="em-kl">Anomalies</div><div class="em-kv"><span data-draw="k_anom" data-source="kpi" data-field="n_anom" data-row="0">—</span> <small>days</small></div><div class="em-ks">Above 2× the agent's normal</div></div>
+  </div>
+
+  <div class="em-card em-span" id="card-sn" style="margin-top:16px">
+    <div class="em-ch"><div class="em-chip c-purple"><svg class="ic"><use href="#i-layers"/></svg></div><div><h2 id="h-sn">ServiceNow footprint</h2><p>The ServiceNow agents use the most energy because of the volume of content they process.</p></div></div>
+    <div class="em-sn" id="em-sn">
+      <div class="em-tile" id="tile-share"><div class="em-tl"><svg class="ic"><use href="#i-bolt"/></svg>Share of all energy</div><div class="em-kv"><span data-draw="sn_share" data-source="sn" data-field="share_pct" data-row="0">—</span><small>%</small></div><div class="em-ks"><span data-draw="sn_kwh" data-source="sn" data-field="now_kwh" data-row="0">—</span> kWh in 90 days</div></div>
+      <div class="em-tile" id="tile-art"><div class="em-tl"><svg class="ic"><use href="#i-db"/></svg>Live KB articles</div><div class="em-kv"><span data-draw="sn_art" data-source="sn" data-field="live_articles" data-row="0">—</span></div><div class="em-ks">ServiceNow KB AI</div></div>
+      <div class="em-tile" id="tile-dup"><div class="em-tl"><svg class="ic"><use href="#i-alert"/></svg>Duplicate articles</div><div class="em-kv"><span data-draw="sn_dup" data-source="sn" data-field="duplicate_articles" data-row="0">—</span></div><div class="em-ks"><span data-draw="sn_duppct" data-source="sn" data-field="dup_pct" data-row="0">—</span>% of live articles</div></div>
+      <div class="em-tile" id="tile-inc"><div class="em-tl"><svg class="ic"><use href="#i-layers"/></svg>Incidents in scope</div><div class="em-kv"><span data-draw="sn_inc" data-source="sn" data-field="incidents_m" data-row="0">—</span><small>M+</small></div><div class="em-ks">ServiceNow LEAP</div></div>
+      <div class="em-tile" id="tile-red"><div class="em-tl"><svg class="ic"><use href="#i-down"/></svg>Reduction potential</div><div class="em-kv"><span data-draw="sn_red" data-source="sn" data-field="red_pct" data-row="0">—</span><small>%</small></div><div class="em-ks"><span data-draw="sn_saved" data-source="sn" data-field="saved_kwh" data-row="0">—</span> kWh saved</div></div>
+    </div>
+  </div>
+
+  <div class="em-card em-span" id="card-bridge" style="margin-top:16px">
+    <div class="em-ch"><div class="em-chip c-green"><svg class="ic"><use href="#i-down"/></svg></div><div><h2 id="h-bridge">Path to the reduction</h2><p>From today's energy to the optimized level. Each step applies to what remains after the previous one, so nothing is counted twice.</p></div></div>
+    <div class="em-chart" id="chart-bridge" data-draw="bridge" data-source="bytype kpi" data-field="kwh_saved">—</div>
+  </div>
+
+  <div class="em-card em-span" id="card-stack" style="margin-top:16px">
+    <div class="em-ch"><div class="em-chip c-blue"><svg class="ic"><use href="#i-layers"/></svg></div><div><h2 id="h-stack">Daily energy by agent</h2><p>One line per agent. Red dots are anomalous days. Tap a name below to show or hide it.</p></div>
+      <div class="em-ctl"><div class="em-seg" id="em-mode" role="group" aria-label="Scale"><button type="button" class="on" data-mode="kwh">kWh</button><button type="button" data-mode="idx">× normal</button></div>
+      <div class="em-seg" id="em-range" role="group" aria-label="Time range"><button type="button" data-range="30">30D</button><button type="button" data-range="60">60D</button><button type="button" class="on" data-range="90">90D</button></div></div></div>
+    <div class="em-chart" id="chart-stack" data-draw="stack" data-source="daily totals anom" data-field="kwh">—</div>
+  </div>
+
+  <div class="em-grid">
+    <div class="em-card" id="card-platform">
+      <div class="em-ch"><div class="em-chip c-purple"><svg class="ic"><use href="#i-pie"/></svg></div><div><h2 id="h-platform">Share by platform</h2><p>Where the energy goes</p></div></div>
+      <div class="em-chart" id="chart-donut" data-draw="donut" data-source="platform kpi" data-field="kwh">—</div>
+    </div>
+    <div class="em-card" id="card-agents">
+      <div class="em-ch"><div class="em-chip c-blue"><svg class="ic"><use href="#i-cpu"/></svg></div><div><h2 id="h-agents">Consumption per agent</h2><p>kWh over 90 days</p></div></div>
+      <div class="em-chart" id="chart-bars" data-draw="bars" data-source="totals" data-field="kwh">—</div>
+    </div>
+    <div class="em-card" id="card-eff">
+      <div class="em-ch"><div class="em-chip c-teal"><svg class="ic"><use href="#i-pulse"/></svg></div><div><h2 id="h-eff">Efficiency</h2><p>Watt-hours per request. Lower is better.</p></div></div>
+      <div class="em-chart" id="chart-eff" data-draw="eff" data-source="eff" data-field="wh_per_call">—</div>
+    </div>
+    <div class="em-card" id="card-ba">
+      <div class="em-ch"><div class="em-chip c-green"><svg class="ic"><use href="#i-check"/></svg></div><div><h2 id="h-ba">Now vs optimized</h2><p>kWh per agent if all recommendations are applied</p></div></div>
+      <div class="em-chart" id="chart-ba" data-draw="ba" data-source="eff" data-field="after_kwh">—</div>
+    </div>
+  </div>
+
+  <div class="em-card em-span" id="card-heat" style="margin-top:16px">
+    <div class="em-ch"><div class="em-chip c-orange"><svg class="ic"><use href="#i-grid"/></svg></div><div><h2 id="h-heat">Weekly intensity</h2><p>Darker means more energy that week. Switch the scale to compare agents with themselves or with each other.</p></div>
+      <div class="em-ctl"><div class="em-seg" id="em-hscale" role="group" aria-label="Color scale"><button type="button" class="on" data-scale="agent">Per agent</button><button type="button" data-scale="all">All agents</button></div></div></div>
+    <div class="em-chart" id="chart-heat" data-draw="heat" data-source="heat" data-field="kwh">—</div>
+  </div>
+
+  <div class="em-grid">
+    <div class="em-card" id="card-types">
+      <div class="em-ch"><div class="em-chip c-green"><svg class="ic"><use href="#i-down"/></svg></div><div><h2 id="h-types">Savings by action</h2><p>Estimated kWh over 90 days</p></div></div>
+      <div class="em-chart" id="chart-types" data-draw="types" data-source="bytype" data-field="kwh_saved">—</div>
+    </div>
+    <div class="em-card" id="card-anom">
+      <div class="em-ch"><div class="em-chip c-red"><svg class="ic"><use href="#i-alert"/></svg></div><div><h2 id="h-anom">Detected anomalies</h2><p>Days above twice the agent's median. Weekdays and weekends are compared separately.</p></div></div>
+      <div class="em-wrap"><table id="tbl-anom" data-source="anom" data-row-key="agent,date">
+        <thead><tr><th data-field="agent">Agent</th><th data-field="date">Date</th><th class="num" data-field="kwh">kWh</th><th class="num" data-field="baseline">Normal</th><th class="num" data-field="ratio">×</th></tr></thead>
+        <tbody data-draw="anomBody"></tbody></table></div>
+    </div>
+  </div>
+
+  <div class="em-card em-span" id="card-recs" style="margin-top:16px">
+    <div class="em-ch"><div class="em-chip c-blue"><svg class="ic"><use href="#i-list"/></svg></div><div><h2 id="h-recs">Recommendations</h2><p>Ranked by impact. Savings are computed without double counting.</p></div></div>
+    <div class="em-wrap"><table id="tbl-recs" data-source="recs" data-row-key="agent,action">
+      <thead><tr><th data-field="agent">Agent</th><th data-field="action">Action</th><th class="num" data-field="kwh_saved">kWh saved</th><th data-field="effort">Effort</th><th data-field="confidence">Confidence</th></tr></thead>
+      <tbody data-draw="recsBody"></tbody></table></div>
+  </div>
+
+  <details id="em-method"><summary>Methodology and limits</summary>
+    <p>Simulated scenario for 7 agents (3 ServiceNow, 2 Claude, 1 GPT, 1 Copilot) over 90 days. The ServiceNow volumes come from the figures you gave: about 53,000 live KB articles, about 9,000 of them duplicates, and over 2 million incidents handled by LEAP. Problems were injected on purpose: a retry loop in ServiceNow Duplicate Incidents, prompt growth in Claude – Code Review, and large models used for simple requests.</p>
+    <p>The size of each saving is a scenario assumption, not a measurement. For example, retiring duplicate KB articles is set to match their share of the knowledge base (9,000 of 53,000), and routing simple requests to a small model assumes most of that traffic can be handled by it. Validate these percentages with real usage data before quoting them.</p>
+    <p>Energy is estimated from tokens: kWh = input and output tokens × coefficient per model class (large, medium, small) × PUE 1.2. CO₂e = kWh × grid carbon intensity (EU-West 250, EU-North 40, US-East 380 g/kWh). The coefficients are illustrative. In a real deployment they are replaced with values from AI Energy Score or EcoLogits, and token counts come from the providers' usage APIs.</p>
+    <p>The figures are estimates, not direct measurements, because SaaS providers do not publish real energy consumption.</p>
+  </details>
+</div>
+<script src="vendor/d3.min.js"></script>
+<script src="src/dash-runtime.js"></script>
+<script>
+// Load the datasets, then run the dashboard code.
+dash.load({daily:'data/daily.json',totals:'data/totals.json',recs:'data/recs.json',scale:'data/scale.json'})
+  .then(()=>{const s=document.createElement('script');s.src='src/dashboard.js';document.body.appendChild(s);});
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+# GreenLight Dimmer · AI Energy Monitor
+
+*Turn AI down, not off.*
+
+A dashboard that watches the AI agents (ServiceNow KB AI, LEAP, Duplicate Incidents, Claude, GPT, Copilot), estimates their energy and CO₂e, flags anomalies and ranks the savings.
+
+> **All data in `data/` is simulated** (90 days, 7 agents, fixed seed). Energy is estimated, not measured.
+
+## Run it
+
+```bash
+npm start            # or: python3 -m http.server 8080
+```
+
+Open http://localhost:8080. No build step; open it through a server, not as a file, because the page fetches `data/*.json`.
+
+## Structure
+
+| Path | What it is |
+|---|---|
+| `index.html` | Page layout (hero, KPIs, ServiceNow footprint, charts, tables, methodology) |
+| `src/dashboard.js` | Calculations (`dash.calc`) and charts (`dash.draw`), built with d3 v7 |
+| `src/dash-runtime.js` | Small local stand-in for the Claude dashboard `dash` API: loads JSON, runs calcs, redraws on resize |
+| `src/dashboard.css` | Dashboard styles (Apple-style cards) |
+| `src/theme.css` | Colour tokens; dark by default, light when the OS is in light mode |
+| `data/daily.json` | Calls, tokens, kWh, CO₂e per agent per day |
+| `data/totals.json` | 90-day totals per agent |
+| `data/recs.json` | Recommended actions with kWh saved (applied one after another, no double counting) |
+| `data/scale.json` | ServiceNow volumes: 53,000 KB articles, 9,000 duplicates, 2M+ incidents |
+| `vendor/d3.min.js` | d3 v7, vendored so the page works offline |
+
+## Energy model
+
+- kWh = tokens × Wh per 1k tokens (by model class: large, medium, small) × PUE 1.2
+- CO₂e = kWh × grid intensity (EU-West 250, EU-North 40, US-East 380 g/kWh)
+- Coefficients are illustrative. In production, replace them with AI Energy Score / EcoLogits values and token counts from the providers' usage APIs.
+
+## Planning scenario (from the deck's ROI slide)
+
+€130k to build once, €12k a month to run, €10k per new agent; break-even in month 12; +€548k net after 3 years with 12 more agents. Assumes 5× the simulated volume. A scenario, not a quote.
+
+## Next steps
+
+1. Replace `data/*.json` with real usage logs and billing exports (keep the same columns).
+2. Swap the coefficients for AI Energy Score values.
+3. Add a connector to ServiceNow (KB AI, LEAP, Duplicate Incidents first).
+4. Add region / ESRS E1 reporting views.

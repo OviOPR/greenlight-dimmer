@@ -1,0 +1,264 @@
+// Charts and calculated values for the GreenLight Dimmer dashboard.
+// Ported from the Claude dashboard artifact; runs on the local `dash` runtime in dash-runtime.js.
+(function(){
+const f0=d3.format(',.0f'),f1=d3.format(',.1f'),f2=d3.format(',.2f'),f3=d3.format(',.3f'),s1=d3.format('+,.1f');
+const dShort=d3.utcFormat('%b %-d'),dLong=d3.utcFormat('%b %-d, %Y'),parse=d3.utcParse('%Y-%m-%d');
+const enc=encodeURIComponent,NS='http://www.w3.org/2000/svg';
+const rows=id=>{const s=dash.data(id);return s.status==='ok'?s.data:null;};
+const stat=id=>dash.data(id).status==='error'?'The data could not be loaded.':'—';
+const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
+const col=i=>dash.colors[i%dash.colors.length];
+const icon=name=>{const s=document.createElementNS(NS,'svg');s.setAttribute('class','ic');s.setAttribute('aria-hidden','true');const u=document.createElementNS(NS,'use');u.setAttribute('href','#i-'+name);s.appendChild(u);return s;};
+const actIcon=a=>/route/i.test(a)?'split':/cache/i.test(a)?'db':/retr/i.test(a)?'refresh':/prompt/i.test(a)?'scissors':/shift|window/i.test(a)?'clock':/merge|retire|cluster/i.test(a)?'layers':/re-index|process only/i.test(a)?'pulse':/pre-filter/i.test(a)?'cpu':'bolt';
+
+dash.calc('anom',{title:'Anomalous consumption days',description:'Days when an agent consumes more than 2× its median; weekdays and weekends are compared separately.',inputs:['daily'],
+ fn:(daily)=>{
+  const med=a=>{const s=a.slice().sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+  const key=r=>{const g=new Date(r.date+'T00:00:00Z').getUTCDay();return r.agent+'|'+(g===0||g===6?'w':'d');};
+  const by={};daily.forEach(r=>{(by[key(r)]=by[key(r)]||[]).push(r.kwh);});
+  const base={};Object.keys(by).forEach(k=>{base[k]=med(by[k]);});
+  return daily.filter(r=>r.kwh>2*base[key(r)]).map(r=>({agent:r.agent,date:r.date,kwh:Math.round(r.kwh*100)/100,baseline:Math.round(base[key(r)]*100)/100,ratio:Math.round(r.kwh/base[key(r)]*10)/10})).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+ }});
+
+dash.calc('kpi',{title:'Key indicators',description:'Totals, biggest consumer, potential savings, cost, retry share and the change over the last 30 days.',inputs:['daily','totals','recs','anom'],
+ fn:(daily,totals,recs,anom)=>{
+  const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0),r1=x=>Math.round(x*10)/10;
+  const tot=sum(totals,t=>t.kwh),co2=sum(totals,t=>t.co2_kg),saved=sum(recs,r=>r.kwh_saved);
+  const top=totals.slice().sort((a,b)=>b.kwh-a.kwh)[0];
+  const dates=[...new Set(daily.map(r=>r.date))].sort();
+  const last=new Set(dates.slice(-30)),prev=new Set(dates.slice(-60,-30));
+  const l=sum(daily.filter(r=>last.has(r.date)),r=>r.kwh),p=sum(daily.filter(r=>prev.has(r.date)),r=>r.kwh);
+  return [{n_agents:totals.length,total_kwh:r1(tot),total_co2:r1(co2),top_agent:top.agent,top_share:Math.round(top.kwh/tot*100),saved_kwh:r1(saved),saved_pct:Math.round(saved/tot*100),last30_kwh:r1(l),delta30_pct:r1((l/p-1)*100),n_anom:anom.length,cost_eur:Math.round(sum(totals,t=>t.cost_eur)),retry_pct:r1(sum(totals,t=>t.retries)/sum(totals,t=>t.calls)*100)}];
+ }});
+
+dash.calc('platform',{title:'Energy by platform',description:'Total kWh and CO₂e per platform, with share of the total.',inputs:['totals'],
+ fn:(totals)=>{
+  const tot=totals.reduce((s,x)=>s+x.kwh,0),m=new Map();
+  totals.forEach(x=>{const o=m.get(x.platform)||{kwh:0,co2:0,n:0};o.kwh+=x.kwh;o.co2+=x.co2_kg;o.n++;m.set(x.platform,o);});
+  return [...m].map(([platform,o])=>({platform,kwh:Math.round(o.kwh*10)/10,co2_kg:Math.round(o.co2*10)/10,agents:o.n,share:Math.round(o.kwh/tot*100)})).sort((a,b)=>b.kwh-a.kwh);
+ }});
+
+dash.calc('eff',{title:'Efficiency and savings per agent',description:'Watt-hours per request, retry share, and kWh before and after applying the recommendations.',inputs:['totals','recs'],
+ fn:(totals,recs)=>totals.map(t=>{
+  const s=recs.filter(r=>r.agent===t.agent).reduce((a,r)=>a+r.kwh_saved,0);
+  return {agent:t.agent,platform:t.platform,kwh:t.kwh,saved_kwh:Math.round(s*10)/10,after_kwh:Math.round((t.kwh-s)*10)/10,wh_per_call:Math.round(t.kwh*1000/t.calls*100)/100,retry_pct:Math.round(t.retries/t.calls*1000)/10};
+ }).sort((a,b)=>b.kwh-a.kwh)});
+
+dash.calc('bytype',{title:'Savings by action type',description:'Estimated kWh saved, grouped by recommended action.',inputs:['recs'],
+ fn:(recs)=>{const m=new Map();recs.forEach(r=>{const o=m.get(r.action)||{kwh:0,n:0};o.kwh+=r.kwh_saved;o.n++;m.set(r.action,o);});
+  return [...m].map(([action,o])=>({action,kwh_saved:Math.round(o.kwh*10)/10,agents:o.n})).sort((a,b)=>b.kwh_saved-a.kwh_saved);}});
+
+dash.calc('heat',{title:'Weekly energy by agent',description:'kWh per agent in consecutive 7-day blocks over the last 84 days.',inputs:['daily'],
+ fn:(daily)=>{
+  const dates=[...new Set(daily.map(r=>r.date))].sort().slice(-84),idx=new Map(dates.map((d,i)=>[d,i])),m=new Map();
+  daily.forEach(r=>{if(!idx.has(r.date))return;const w=Math.floor(idx.get(r.date)/7),k=r.agent+'|'+w;m.set(k,(m.get(k)||0)+r.kwh);});
+  return [...m].map(([k,v])=>{const p=k.split('|');return {agent:p[0],week:+p[1],week_start:dates[+p[1]*7],kwh:Math.round(v*100)/100};});
+ }});
+
+const K=(name,field,fn)=>dash.draw(name,el=>{const r=rows('kpi');el.textContent=r&&r.length?fn(r[0][field]):'—';});
+K('t_n','n_agents',f0);K('t_total','total_kwh',f1);K('t_co2','total_co2',f1);K('t_top','top_agent',String);K('t_share','top_share',f0);K('t_saved','saved_kwh',f1);K('t_pct','saved_pct',f0);
+K('k_total','total_kwh',f1);K('k_co2','total_co2',f1);K('k_saved','saved_kwh',f1);K('k_pct','saved_pct',f0);K('k_cost','cost_eur',f0);K('k_retry','retry_pct',f1);K('k_anom','n_anom',f0);
+dash.draw('k_d30',el=>{const r=rows('kpi');if(!r||!r.length){el.textContent='—';return;}const v=r[0].delta30_pct;el.textContent=s1(v);el.classList.toggle('em-bad',v>0);el.classList.toggle('em-ok',v<=0);});
+
+dash.calc('sn',{title:'ServiceNow footprint',description:'Energy share and reduction potential of the ServiceNow agents, with the scale of the content they process.',inputs:['eff','scale'],
+ fn:(eff,scale)=>{
+  const all=eff.reduce((s,e)=>s+e.kwh,0),s=eff.filter(e=>e.platform==='ServiceNow');
+  const now=s.reduce((a,e)=>a+e.kwh,0),saved=s.reduce((a,e)=>a+e.saved_kwh,0);
+  const v=n=>(scale.find(x=>x.item===n)||{}).value||0;
+  const art=v('Live knowledge articles'),dup=v('Duplicate articles'),inc=v('Incidents in scope');
+  return [{now_kwh:Math.round(now*10)/10,share_pct:Math.round(now/all*100),saved_kwh:Math.round(saved*10)/10,red_pct:Math.round(saved/now*100),live_articles:art,duplicate_articles:dup,dup_pct:Math.round(dup/art*100),incidents_m:inc/1e6}];
+ }});
+const KS=(name,field,fn)=>dash.draw(name,el=>{const r=rows('sn');el.textContent=r&&r.length?fn(r[0][field]):'—';});
+KS('sn_share','share_pct',f0);KS('sn_kwh','now_kwh',f1);KS('sn_art','live_articles',f0);KS('sn_dup','duplicate_articles',f0);KS('sn_duppct','dup_pct',f0);KS('sn_inc','incidents_m',f0);KS('sn_red','red_pct',f0);KS('sn_saved','saved_kwh',f1);
+
+dash.draw('bridge',box=>{
+ const t=rows('bytype'),k=rows('kpi');if(!t||!k||!k.length){box.textContent=stat('bytype');return;}
+ box.replaceChildren();box.setAttribute('role','img');box.setAttribute('aria-label','Waterfall: energy today, each optimization step, and the optimized level');
+ const total=k[0].total_kwh,tip=mkTip(box);let rem=total;
+ const add=(label,ic,from,to,color,text,lines)=>{
+  const row=mk('div','em-wf-row'),lab=mk('div','em-wf-lab');if(ic)lab.appendChild(icon(ic));lab.append(label);
+  const tr=mk('div','em-wf-track'),bar=mk('div','em-wf-bar');bar.style.left=(from/total*100)+'%';bar.style.width=Math.max(.8,(to-from)/total*100)+'%';bar.style.background=color;tr.appendChild(bar);
+  row.append(lab,tr,mk('div','em-wf-val',text));box.appendChild(row);
+  row.addEventListener('pointermove',e=>{const b=box.getBoundingClientRect();tip.show(lines,e.clientX-b.left,e.clientY-b.top);});
+  row.addEventListener('pointerleave',()=>tip.hide());};
+ add('Today','bolt',0,total,'var(--cds-chart-muted)',f1(total)+' kWh',['Today',f1(total)+' kWh in 90 days']);
+ t.forEach(d=>{const from=rem-d.kwh_saved;
+  add(d.action,actIcon(d.action),from,rem,'var(--em-green)','−'+f1(d.kwh_saved)+' kWh · '+f0(d.kwh_saved/total*100)+'% of today',[d.action,'−'+f1(d.kwh_saved)+' kWh','Leaves '+f1(from)+' kWh']);rem=from;});
+ add('Optimized','check',0,rem,'var(--em-blue)',f1(rem)+' kWh · −'+f0((total-rem)/total*100)+'%',['Optimized',f1(rem)+' kWh','−'+f0((total-rem)/total*100)+'% vs today']);
+ box.appendChild(tip.el);
+});
+
+dash.draw('ring',box=>{
+ const r=rows('kpi');box.replaceChildren();if(!r||!r.length)return;
+ const p=r[0].saved_pct,S=120,R=48,C=2*Math.PI*R;
+ const svg=d3.select(box).append('svg').attr('viewBox','0 0 '+S+' '+S).attr('role','img').attr('aria-label','Savings potential: '+p+' percent of total energy').style('width','100%').style('height','100%');
+ svg.append('circle').attr('cx',S/2).attr('cy',S/2).attr('r',R).attr('fill','none').attr('stroke','rgba(120,120,128,.2)').attr('stroke-width',13);
+ svg.append('circle').attr('cx',S/2).attr('cy',S/2).attr('r',R).attr('fill','none').attr('stroke','#30D158').attr('stroke-width',13).attr('stroke-linecap','round').attr('stroke-dasharray',(C*p/100)+' '+C).attr('transform','rotate(-90 '+S/2+' '+S/2+')');
+ svg.append('text').attr('x',S/2).attr('y',S/2+4).attr('text-anchor','middle').style('font-size','26px').style('font-weight',700).style('fill','var(--color-fg)').text(f0(p)+'%');
+ svg.append('text').attr('x',S/2).attr('y',S/2+22).attr('text-anchor','middle').attr('class','em-tick').text('can be saved');
+});
+
+function mkTip(box){const t=mk('div','em-tip');t.hidden=true;box.appendChild(t);
+ return {el:t,show(lines,x,y){t.replaceChildren();lines.forEach((s,i)=>t.appendChild(i===0?mk('b',null,s):mk('div',null,s)));t.hidden=false;
+  const w=t.offsetWidth,h=t.offsetHeight,bw=box.clientWidth;t.style.left=Math.max(0,Math.min(x+12,bw-w))+'px';t.style.top=Math.max(0,y-h-8)+'px';},hide(){t.hidden=true;}};}
+function hbars(box,items,max){
+ const tip=mkTip(box);
+ items.forEach(it=>{
+  const row=mk('div','em-bar-row'),lab=mk('div','em-bar-lab');
+  if(it.ic)lab.appendChild(icon(it.ic));lab.append(it.label);if(it.sub)lab.append(' ',mk('span','em-plat',it.sub));
+  row.appendChild(lab);
+  (it.bars||[{v:it.v,text:it.text,color:it.color}]).forEach(b=>{const tr=mk('div','em-bar-track'),f=mk('div','em-bar-fill');f.style.width=Math.max(1,b.v/max*68)+'%';f.style.background=b.color;if(it.thin)f.style.height='9px';tr.append(f,mk('span','em-bar-val',b.text));row.appendChild(tr);});
+  box.appendChild(row);
+  row.addEventListener('pointermove',e=>{const b=box.getBoundingClientRect();tip.show(it.tip,e.clientX-b.left,e.clientY-b.top);});
+  row.addEventListener('pointerleave',()=>tip.hide());
+ });
+ box.appendChild(tip.el);
+}
+
+dash.draw('bars',box=>{
+ const t=rows('totals');if(!t){box.textContent=stat('totals');return;}
+ const names=t.slice().sort((a,b)=>b.kwh-a.kwh);box.replaceChildren();
+ box.setAttribute('role','img');box.setAttribute('aria-label','Energy consumption in kWh for each agent over the last 90 days');
+ hbars(box,names.map((d,i)=>({label:d.agent,sub:d.platform,v:d.kwh,text:f1(d.kwh)+' kWh',color:col(i),tip:[d.agent,f1(d.kwh)+' kWh · '+f1(d.co2_kg)+' kg CO₂e',f0(d.calls)+' calls, '+f0(d.retries)+' retries','€'+f0(d.cost_eur)+' API cost']})),d3.max(names,d=>d.kwh));
+});
+
+dash.draw('eff',box=>{
+ const e=rows('eff');if(!e){box.textContent=stat('eff');return;}
+ const s=e.slice().sort((a,b)=>b.wh_per_call-a.wh_per_call);box.replaceChildren();
+ box.setAttribute('role','img');box.setAttribute('aria-label','Watt-hours per request for each agent');
+ hbars(box,s.map(d=>({label:d.agent,sub:d.platform,v:d.wh_per_call,text:f2(d.wh_per_call)+' Wh · '+f1(d.retry_pct)+'% retries',color:d.retry_pct>=5?'var(--em-orange)':'var(--em-teal)',tip:[d.agent,f2(d.wh_per_call)+' Wh per request',f1(d.retry_pct)+'% of calls are retries']})),d3.max(s,d=>d.wh_per_call));
+ box.appendChild(mk('div','em-leg')).append('Orange: retry share of 5% or more.');
+});
+
+dash.draw('ba',box=>{
+ const e=rows('eff');if(!e){box.textContent=stat('eff');return;}
+ box.replaceChildren();
+ box.setAttribute('role','img');box.setAttribute('aria-label','Energy per agent now versus after applying all recommendations');
+ hbars(box,e.map(d=>({label:d.agent,thin:true,tip:[d.agent,'Now '+f1(d.kwh)+' kWh','Optimized '+f1(d.after_kwh)+' kWh','Saves '+f1(d.saved_kwh)+' kWh'],bars:[{v:d.kwh,text:f1(d.kwh)+' kWh',color:'var(--cds-chart-muted)'},{v:d.after_kwh,text:f1(d.after_kwh)+' kWh',color:'var(--em-green)'}]})),d3.max(e,d=>d.kwh));
+ const lg=mk('div','em-leg'),a=mk('span');a.append(mk('span','em-dot'),'Now');a.firstChild.style.background='var(--cds-chart-muted)';const b=mk('span');b.append(mk('span','em-dot'),'Optimized');b.firstChild.style.background='var(--em-green)';lg.append(a,b);box.appendChild(lg);
+});
+
+dash.draw('types',box=>{
+ const t=rows('bytype');if(!t){box.textContent=stat('bytype');return;}
+ box.replaceChildren();
+ box.setAttribute('role','img');box.setAttribute('aria-label','Estimated energy savings by recommended action');
+ hbars(box,t.map(d=>({label:d.action,ic:actIcon(d.action),v:d.kwh_saved,text:f1(d.kwh_saved)+' kWh',color:'var(--em-green)',tip:[d.action,f1(d.kwh_saved)+' kWh saved','Applies to '+d.agents+(d.agents===1?' agent':' agents')]})),d3.max(t,d=>d.kwh_saved));
+});
+
+dash.draw('donut',box=>{
+ const p=rows('platform'),k=rows('kpi');if(!p||!k||!k.length){box.textContent=stat('platform');return;}
+ box.replaceChildren();
+ const S=176,R=S/2,tip=mkTip(box),wrap=mk('div','em-donut');
+ const svg=d3.select(wrap).append('svg').attr('viewBox','0 0 '+S+' '+S).attr('role','img').attr('aria-label','Donut chart: energy share by platform').style('width',S+'px').style('height',S+'px').style('flex','0 0 auto');
+ const g=svg.append('g').attr('transform','translate('+R+','+R+')');
+ const arcs=d3.pie().value(d=>d.kwh).sort(null).padAngle(.025)(p),arc=d3.arc().innerRadius(R*.64).outerRadius(R-2).cornerRadius(5);
+ g.selectAll('path').data(arcs).join('path').attr('d',arc).style('fill',(d,i)=>col(i))
+  .on('pointermove',(e,d)=>{const b=box.getBoundingClientRect();tip.show([d.data.platform,f1(d.data.kwh)+' kWh · '+d.data.share+'%',f1(d.data.co2_kg)+' kg CO₂e'],e.clientX-b.left,e.clientY-b.top);})
+  .on('pointerleave',()=>tip.hide());
+ g.append('text').attr('text-anchor','middle').attr('y',2).style('font-size','24px').style('font-weight',700).style('fill','var(--color-fg)').text(f0(k[0].total_kwh));
+ g.append('text').attr('text-anchor','middle').attr('y',20).attr('class','em-tick').text('kWh total');
+ const dl=mk('div','em-dl');
+ p.forEach((d,i)=>{const r=mk('div');const dot=mk('span','em-dot');dot.style.background=col(i);r.append(dot,mk('span',null,d.platform),mk('span',null,f1(d.kwh)+' kWh · '+d.share+'%'));dl.appendChild(r);});
+ wrap.appendChild(dl);box.append(wrap,tip.el);
+});
+
+let range=90,mode='kwh';const hid=new Set();
+document.querySelectorAll('#em-range button').forEach(b=>{b.addEventListener('click',()=>{range=+b.dataset.range;document.querySelectorAll('#em-range button').forEach(x=>x.classList.toggle('on',x===b));dash.draw('stack');});});
+document.querySelectorAll('#em-mode button').forEach(b=>{b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('#em-mode button').forEach(x=>x.classList.toggle('on',x===b));dash.draw('stack');});});
+
+dash.draw('stack',box=>{
+ const d=rows('daily'),a=rows('anom'),t=rows('totals');
+ if(!d||!t){box.textContent=stat('daily');return;}
+ const agents=t.slice().sort((p,q)=>q.kwh-p.kwh).map(x=>x.agent);
+ const dates=[...new Set(d.map(r=>r.date))].sort().slice(-range),dset=new Set(dates),dts=dates.map(parse);
+ const base=new Map(agents.map(n=>[n,d3.median(d.filter(r=>r.agent===n),r=>r.kwh)]));
+ const series=agents.map((n,i)=>({name:n,i,pts:d.filter(r=>r.agent===n&&dset.has(r.date)).map(r=>({date:r.date,t:parse(r.date),kwh:r.kwh,v:mode==='idx'?r.kwh/base.get(n):r.kwh})).sort((p,q)=>p.t-q.t)}));
+ series.forEach(s=>{s.by=new Map(s.pts.map(p=>[p.date,p]));});
+ const vis=series.filter(s=>!hid.has(s.name));
+ const flag=new Set((a||[]).filter(r=>dset.has(r.date)).map(r=>r.agent+'|'+r.date));
+ const W=Math.max(box.clientWidth,260),H=290,mt=14,mr=12,mb=24;
+ box.replaceChildren();
+ const svg=d3.select(box).append('svg').attr('viewBox','0 0 '+W+' '+H).attr('role','img').attr('aria-label','Line chart: daily energy by agent, with anomalous days marked').style('width','100%').style('height',H+'px').style('display','block');
+ const ymax=d3.max(vis,s=>d3.max(s.pts,p=>p.v))||1;
+ const y=d3.scaleLinear().domain([0,ymax*1.08]).nice().range([H-mb,mt]);
+ const yt=y.ticks(5),step=yt.length>1?yt[1]-yt[0]:1;
+ const yf=mode==='idx'?(v=>(step>=1?f0(v):f1(v))+'×'):(step>=1?f0:f1);
+ const probe=svg.append('text').attr('class','em-tick');let ml=0;
+ yt.forEach(v=>{probe.text(yf(v));ml=Math.max(ml,probe.node().getComputedTextLength());});probe.remove();ml=Math.ceil(ml)+10;
+ const x=d3.scaleUtc().domain(d3.extent(dts)).range([ml,W-mr]);
+ const xt=x.ticks(Math.max(2,Math.floor((W-ml)/90)));
+ svg.append('g').selectAll('line').data(yt).join('line').attr('x1',ml).attr('x2',W-mr).attr('y1',v=>y(v)).attr('y2',v=>y(v)).style('stroke','var(--cds-chart-grid)');
+ svg.append('g').selectAll('text').data(yt).join('text').attr('class','em-tick').attr('x',ml-6).attr('y',v=>y(v)+4).attr('text-anchor','end').text(yf);
+ svg.append('g').selectAll('text').data(xt).join('text').attr('class','em-tick').attr('x',v=>x(v)).attr('y',H-6).attr('text-anchor','middle').text(dShort);
+ if(mode==='idx'&&y.domain()[1]>2){
+  svg.append('line').attr('x1',ml).attr('x2',W-mr).attr('y1',y(2)).attr('y2',y(2)).attr('stroke-dasharray','4 4').style('stroke','var(--cds-chart-status-critical)');
+  svg.append('text').attr('class','em-tick').attr('x',W-mr).attr('y',y(2)-5).attr('text-anchor','end').text('2× = anomaly threshold');
+ }
+ const line=d3.line().x(p=>x(p.t)).y(p=>y(p.v));
+ vis.forEach(s=>svg.append('path').datum(s.pts).attr('fill','none').attr('stroke-width',1.7).attr('stroke-linejoin','round').style('stroke',col(s.i)).attr('d',line));
+ vis.forEach(s=>svg.append('g').selectAll('circle').data(s.pts.filter(p=>flag.has(s.name+'|'+p.date))).join('circle').attr('cx',p=>x(p.t)).attr('cy',p=>y(p.v)).attr('r',5).attr('stroke-width',1.5).style('stroke','var(--color-panel)').style('fill','var(--cds-chart-status-critical)'));
+ const rule=svg.append('line').attr('y1',mt).attr('y2',H-mb).style('stroke','var(--cds-chart-reference)').attr('visibility','hidden');
+ const tip=mkTip(box),bis=d3.bisector(p=>p).center;
+ svg.append('rect').attr('x',ml).attr('y',0).attr('width',W-ml-mr).attr('height',H-mb).attr('fill','transparent')
+  .on('pointermove',e=>{const [mx]=d3.pointer(e);const i=bis(dts,x.invert(mx)),dt=dates[i];
+   rule.attr('x1',x(dts[i])).attr('x2',x(dts[i])).attr('visibility','visible');
+   const list=vis.map(s=>[s,s.by.get(dt)]).filter(q=>q[1]).sort((u,v)=>v[1].v-u[1].v).slice(0,5);
+   const lines=list.map(([s,p])=>s.name+': '+(mode==='idx'?f1(p.v)+'× · ':'')+f2(p.kwh)+' kWh'+(flag.has(s.name+'|'+dt)?' · anomaly':''));
+   const b=box.getBoundingClientRect(),sb=svg.node().getBoundingClientRect(),top=list.length?list[0][1].v:0;
+   tip.show([dLong(dts[i])].concat(lines),x(dts[i])+sb.left-b.left,y(top)+sb.top-b.top);})
+  .on('pointerleave',()=>{rule.attr('visibility','hidden');tip.hide();});
+ const lg=mk('div','em-leg');
+ agents.forEach((n,i)=>{const bt=mk('button','em-chipbtn'+(hid.has(n)?' off':'')),dot=mk('span','em-dot');bt.type='button';dot.style.background=col(i);bt.append(dot,n);
+  bt.addEventListener('click',()=>{if(hid.has(n))hid.delete(n);else hid.add(n);if(hid.size>=agents.length)hid.clear();dash.draw('stack');});lg.appendChild(bt);});
+ const cs=mk('span'),cd=mk('span','em-dot');cd.style.background='var(--cds-chart-status-critical)';cs.append(cd,'Anomalous day');lg.appendChild(cs);
+ box.appendChild(lg);
+});
+
+let hscale='agent';
+document.querySelectorAll('#em-hscale button').forEach(b=>{b.addEventListener('click',()=>{hscale=b.dataset.scale;document.querySelectorAll('#em-hscale button').forEach(x=>x.classList.toggle('on',x===b));dash.draw('heat');});});
+
+dash.draw('heat',box=>{
+ const h=rows('heat');if(!h){box.textContent=stat('heat');return;}
+ const agents=[...d3.rollup(h,v=>d3.sum(v,x=>x.kwh),x=>x.agent)].sort((p,q)=>q[1]-p[1]).map(x=>x[0]);
+ const weeks=[...new Set(h.map(x=>x.week))].sort((p,q)=>p-q),ws=new Map(h.map(x=>[x.week,x.week_start]));
+ const cell=new Map(h.map(x=>[x.agent+'|'+x.week,x.kwh])),rmax=new Map(agents.map(a=>[a,d3.max(h.filter(x=>x.agent===a),x=>x.kwh)])),gmax=d3.max(h,x=>x.kwh);
+ const ref=a=>hscale==='agent'?rmax.get(a):gmax,base=col(0);
+ const W=Math.max(box.clientWidth,260),narrow=W<520,ml=narrow?96:170,mt=22,ch=30,H=mt+agents.length*ch+4,cw=(W-ml)/weeks.length;
+ const lab=n=>{const m=narrow?13:26;return n.length>m?n.slice(0,m-1)+'…':n;};
+ box.replaceChildren();
+ const svg=d3.select(box).append('svg').attr('viewBox','0 0 '+W+' '+H).attr('role','img').attr('aria-label','Heatmap: weekly energy per agent. Darker means more energy.').style('width','100%').style('height',H+'px').style('display','block');
+ const tip=mkTip(box);
+ svg.append('g').selectAll('text').data(weeks.filter((w,i)=>i%(narrow?3:2)===0)).join('text').attr('class','em-tick').attr('x',w=>ml+weeks.indexOf(w)*cw+cw/2).attr('y',12).attr('text-anchor','middle').text(w=>dShort(parse(ws.get(w))));
+ agents.forEach((a,r)=>{
+  svg.append('text').attr('class','em-tick').attr('x',ml-8).attr('y',mt+r*ch+ch/2+3).attr('text-anchor','end').text(lab(a));
+  weeks.forEach((w,c)=>{const v=cell.get(a+'|'+w)||0,k=v/ref(a);
+   svg.append('rect').attr('x',ml+c*cw+1.5).attr('y',mt+r*ch+1.5).attr('width',Math.max(2,cw-3)).attr('height',ch-3).attr('rx',6).style('fill',base).attr('fill-opacity',.08+.92*k)
+    .on('pointermove',e=>{const b=box.getBoundingClientRect();tip.show([a,'Week of '+dShort(parse(ws.get(w))),f2(v)+' kWh',Math.round(v/rmax.get(a)*100)+'% of this agent\'s peak week'],e.clientX-b.left,e.clientY-b.top);})
+    .on('pointerleave',()=>tip.hide());
+   if(cw>=34)svg.append('text').attr('class','em-tick').attr('x',ml+c*cw+cw/2).attr('y',mt+r*ch+ch/2+3).attr('text-anchor','middle').attr('pointer-events','none').style('fill',k>.55?'#fff':'var(--color-fg)').text(v>=10?f0(v):f1(v));});
+ });
+ const lg=mk('div','em-leg'),g=mk('span','em-grad');g.style.background='linear-gradient(90deg,color-mix(in srgb,'+base+' 8%,transparent),'+base+')';
+ lg.append(hscale==='agent'?'Lightest: quiet week':'0 kWh',g,hscale==='agent'?'Darkest: this agent\'s peak week':f2(gmax)+' kWh, the busiest cell');
+ const nt=mk('div','em-note',hscale==='agent'?'Each row is compared with itself, so a row getting darker over time means that agent is using more energy. Numbers in the cells are kWh per week.':'All rows share one scale, so the biggest consumers look darkest. Numbers in the cells are kWh per week.');
+ nt.style.marginTop='6px';
+ box.append(lg,nt,tip.el);
+});
+
+dash.draw('anomBody',tb=>{
+ tb.replaceChildren();const r=rows('anom');if(!r)return;
+ if(!r.length){const tr=mk('tr'),td=mk('td',null,'No anomalies detected.');td.colSpan=5;tr.appendChild(td);tb.appendChild(tr);return;}
+ r.forEach(x=>{const tr=mk('tr');tr.dataset.key=enc(x.agent)+','+enc(x.date);const dt=parse(x.date),rt=mk('td','num');rt.appendChild(mk('span','em-pill p-x',f1(x.ratio)));
+  tr.append(mk('td',null,x.agent),mk('td',null,dt?dLong(dt):x.date),mk('td','num',f2(x.kwh)),mk('td','num',f2(x.baseline)),rt);tb.appendChild(tr);});
+});
+
+dash.draw('recsBody',tb=>{
+ tb.replaceChildren();const r=rows('recs');if(!r)return;
+ const max=d3.max(r,x=>x.kwh_saved)||1;
+ r.forEach(x=>{const tr=mk('tr');tr.dataset.key=enc(x.agent)+','+enc(x.action);
+  const w=Math.round(x.kwh_saved/max*100),n=mk('td','num',f1(x.kwh_saved));
+  n.style.background='linear-gradient(90deg,color-mix(in srgb,'+col(0)+' 28%,transparent) '+w+'%,transparent '+w+'%)';
+  const ac=mk('td'),box=mk('div','em-act');box.append(icon(actIcon(x.action)),x.action);ac.appendChild(box);
+  const ef=mk('td'),cf=mk('td');ef.appendChild(mk('span','em-pill p-'+x.effort,x.effort));cf.appendChild(mk('span','em-pill p-'+x.confidence,x.confidence));
+  tr.append(mk('td',null,x.agent),ac,n,ef,cf);tb.appendChild(tr);});
+});
+})();

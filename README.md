@@ -29,6 +29,8 @@ Open http://localhost:8080. No build step; open it through a server, not as a fi
 | `data/scale.json` | ServiceNow volumes: 53,000 KB articles, 9,000 duplicates, 2M+ incidents |
 | `data/regions.json` | Grid intensity per hosting region (g CO₂e/kWh) |
 | `vendor/d3.min.js` | d3 v7, vendored so the page works offline |
+| `scripts/build-artifact.py` | `npm run build:artifact`: single-file page in `dist/` for publishing as a Claude artifact |
+| `docs/` | Demo script, deck figures, and the comparison of energy coefficients with published figures |
 
 ## Energy model
 
@@ -50,6 +52,6 @@ Open http://localhost:8080. No build step; open it through a server, not as a fi
 ## Next steps
 
 1. Replace `data/*.json` with real usage logs and billing exports (keep the same columns).
-2. Swap the coefficients for AI Energy Score values.
+2. Swap the coefficients for AI Energy Score / EcoLogits values once real token counts are in. Reviewed in `docs/energy-coefficients.md`: the current average (0.32 Wh per request) sits between Google's and OpenAI's published figures, so the data was left as is.
 3. Add a connector to ServiceNow (KB AI, LEAP, Duplicate Incidents first).
 4. ~~Add region / ESRS E1 reporting views.~~ Done: "Energy and emissions by region" and "ESRS E1 reporting view" (E1-3 to E1-6, CSV export). Renewable share and market-based emissions stay empty until the providers share that data.

@@ -244,6 +244,71 @@ dash.draw('heat',box=>{
  box.append(lg,nt,tip.el);
 });
 
+// ---- Regions and ESRS E1 ----
+// The daily data has no region column; each agent's region is the one whose grid intensity
+// matches the agent's CO₂e/kWh ratio (regions.json holds the intensities used by the model).
+dash.calc('region',{title:'Energy and emissions by region',description:'kWh and CO₂e per hosting region, now and after the recommendations, with grid intensity.',inputs:['totals','eff','regions'],
+ fn:(totals,eff,regions)=>{
+  const tot=totals.reduce((s,t)=>s+t.kwh,0),after=new Map(eff.map(e=>[e.agent,e.after_kwh]));
+  const m=new Map(regions.map(r=>[r.region,{region:r.region,g_per_kwh:r.g_per_kwh,kwh:0,co2:0,after_kwh:0,agents:[]}]));
+  totals.forEach(t=>{const g=t.co2_kg/t.kwh*1000,r=regions.reduce((b,x)=>Math.abs(x.g_per_kwh-g)<Math.abs(b.g_per_kwh-g)?x:b),o=m.get(r.region);
+   o.kwh+=t.kwh;o.co2+=t.co2_kg;o.after_kwh+=after.get(t.agent)??t.kwh;o.agents.push(t.agent);});
+  const r1=x=>Math.round(x*10)/10;
+  return [...m.values()].map(o=>({region:o.region,g_per_kwh:o.g_per_kwh,kwh:r1(o.kwh),co2_kg:r1(o.co2),after_kwh:r1(o.after_kwh),after_co2_kg:r1(o.after_kwh*o.g_per_kwh/1000),share:Math.round(o.kwh/tot*100),n_agents:o.agents.length,agents:o.agents.join(', ')})).sort((a,b)=>b.kwh-a.kwh||a.g_per_kwh-b.g_per_kwh);
+ }});
+
+dash.calc('esrs',{title:'ESRS E1 datapoints',description:'Climate-change datapoints (ESRS E1-3 to E1-6) derived from the dashboard, with the basis of each value.',inputs:['kpi','region','totals','recs','daily'],
+ fn:(kpi,region,totals,recs,daily)=>{
+  const k=kpi[0],days=new Set(daily.map(r=>r.date)).size,ann=365/days;
+  const co2=region.reduce((s,r)=>s+r.co2_kg,0),co2After=region.reduce((s,r)=>s+r.after_co2_kg,0),kwhAfter=region.reduce((s,r)=>s+r.after_kwh,0);
+  const calls=totals.reduce((s,t)=>s+t.calls,0),high=region.filter(r=>r.g_per_kwh>=300).reduce((s,r)=>s+r.co2_kg,0);
+  const R=(ref,datapoint,value,unit,dp,basis,note)=>({ref,datapoint,value,unit,dp,basis,note});
+  return [
+   R('E1-5','Energy used by AI services, '+days+' days',k.total_kwh/1000,'MWh',2,'Estimated','Tokens × coefficient per model class × PUE 1.2'),
+   R('E1-5','Energy, annualized run-rate',k.total_kwh/1000*ann,'MWh',1,'Estimated',days+'-day total × 365/'+days),
+   R('E1-5','Share from renewable sources',null,'%',0,'Needs provider data','Providers publish no per-customer energy mix'),
+   R('E1-6','Scope 3 Cat. 1 GHG, location-based, '+days+' days',co2/1000,'t CO₂e',2,'Estimated','kWh × grid intensity of the hosting region'),
+   R('E1-6','Scope 3 Cat. 1 GHG, annualized',co2/1000*ann,'t CO₂e',2,'Estimated',days+'-day total × 365/'+days),
+   R('E1-6','Scope 3 Cat. 1 GHG, market-based',null,'t CO₂e',2,'Needs provider data','Needs the providers\' PPAs and guarantees of origin'),
+   R('E1-6','Emissions per 1,000 AI requests',co2*1000/calls*1000,'g CO₂e',1,'Estimated','Internal intensity metric; ESRS intensity per net revenue is reported at company level'),
+   R('E1-6','Emissions from high-carbon grids (≥300 g/kWh)',high/co2*100,'%',0,'Estimated',region.filter(r=>r.g_per_kwh>=300&&r.kwh>0).map(r=>r.region).join(', ')||'None'),
+   R('E1-3','Decarbonisation actions identified',recs.length,'actions',0,'Scenario','From the recommendations table'),
+   R('E1-4','Energy reduction if all actions are applied',(1-kwhAfter/k.total_kwh)*100,'%',0,'Scenario','Planning scenario, not an adopted target'),
+   R('E1-4','GHG reduction if all actions are applied',(1-co2After/co2)*100,'%',0,'Scenario','Same scenario, at today\'s grid intensities')
+  ];
+ }});
+
+dash.draw('regionBars',box=>{
+ const r=rows('region');if(!r){box.textContent=stat('regions');return;}
+ box.replaceChildren();
+ box.setAttribute('role','img');box.setAttribute('aria-label','Energy per hosting region now versus after applying all recommendations');
+ const max=d3.max(r,d=>d.kwh)||1;
+ hbars(box,r.map(d=>({label:d.region,sub:d.g_per_kwh+' g CO₂e/kWh',thin:true,
+  tip:d.kwh?[d.region,f1(d.kwh)+' kWh · '+f1(d.co2_kg)+' kg CO₂e · '+d.share+'%','Optimized '+f1(d.after_kwh)+' kWh · '+f1(d.after_co2_kg)+' kg CO₂e',d.n_agents+(d.n_agents===1?' agent: ':' agents: ')+d.agents]:[d.region,'No agents hosted here today',d.g_per_kwh+' g CO₂e/kWh: the cleanest grid for shifting batch work'],
+  bars:d.kwh?[{v:d.kwh,text:f1(d.kwh)+' kWh · '+f1(d.co2_kg)+' kg CO₂e',color:'var(--cds-chart-muted)'},{v:d.after_kwh,text:f1(d.after_kwh)+' kWh · '+f1(d.after_co2_kg)+' kg CO₂e',color:'var(--em-green)'}]:[{v:0,text:'No agents today',color:'var(--cds-chart-muted)'}]})),max);
+ const lg=mk('div','em-leg'),a=mk('span');a.append(mk('span','em-dot'),'Now');a.firstChild.style.background='var(--cds-chart-muted)';const b=mk('span');b.append(mk('span','em-dot'),'Optimized');b.firstChild.style.background='var(--em-green)';lg.append(a,b);box.appendChild(lg);
+});
+
+const esrsVal=x=>x.value==null?'—':d3.format(',.'+x.dp+'f')(x.value);
+const basisCls={'Estimated':'p-est','Scenario':'p-scn','Needs provider data':'p-gap'};
+dash.draw('esrsBody',tb=>{
+ tb.replaceChildren();const r=rows('esrs');if(!r)return;
+ r.forEach(x=>{const tr=mk('tr');tr.dataset.key=enc(x.ref)+','+enc(x.datapoint);
+  const dp=mk('td'),bs=mk('td');dp.append(mk('div',null,x.datapoint),mk('div','em-plat',x.note));
+  bs.appendChild(mk('span','em-pill '+basisCls[x.basis],x.basis));
+  tr.append(mk('td',null,x.ref),dp,mk('td','num',esrsVal(x)),mk('td',null,x.unit),bs);tb.appendChild(tr);});
+});
+
+const csvBtn=document.getElementById('esrs-csv');
+if(csvBtn)csvBtn.addEventListener('click',()=>{
+ const r=rows('esrs');if(!r)return;
+ const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+ const lines=[['ESRS','Datapoint','Value','Unit','Basis','Note'].map(q).join(',')].concat(r.map(x=>[x.ref,x.datapoint,x.value==null?'':x.value.toFixed(x.dp),x.unit,x.basis,x.note].map(q).join(',')));
+ lines.push('',q('Simulated data. Estimates for a planning scenario, not measured or assured values.'));
+ const url=URL.createObjectURL(new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');
+ a.href=url;a.download='greenlight-dimmer-esrs-e1.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+
 dash.draw('anomBody',tb=>{
  tb.replaceChildren();const r=rows('anom');if(!r)return;
  if(!r.length){const tr=mk('tr'),td=mk('td',null,'No anomalies detected.');td.colSpan=5;tr.appendChild(td);tb.appendChild(tr);return;}

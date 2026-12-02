@@ -82,3 +82,8 @@
 .em-wf-val{font-size:12px;color:var(--color-fg-muted);font-variant-numeric:tabular-nums;margin-top:3px}
 .em details{margin:22px 4px 0;font-size:12px;color:var(--color-fg-muted);line-height:1.55}
 .em summary{cursor:pointer;color:var(--color-fg);font-weight:500}
+.em-btn{display:inline-flex;align-items:center;gap:6px;border:0;background:rgba(120,120,128,.16);color:var(--color-fg);font:600 12px/1 inherit;font-family:inherit;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.em-btn:hover{background:rgba(120,120,128,.24)}
+.em-btn .ic{width:15px;height:15px}
+.p-est{background:rgba(10,132,255,.16);color:var(--em-blue)}.p-scn{background:rgba(255,159,10,.2);color:#b86e00}.p-gap{background:rgba(120,120,128,.16);color:var(--color-fg-muted)}
+#tbl-esrs td{vertical-align:top}#tbl-esrs .em-plat{margin-top:2px}

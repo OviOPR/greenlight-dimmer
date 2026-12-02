@@ -27,6 +27,9 @@
 <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
 </defs></svg>
 
   <div class="em-head">
@@ -127,10 +130,26 @@
       <tbody data-draw="recsBody"></tbody></table></div>
   </div>
 
+  <div class="em-card em-span" id="card-region" style="margin-top:16px">
+    <div class="em-ch"><div class="em-chip c-teal"><svg class="ic"><use href="#i-globe"/></svg></div><div><h2 id="h-region">Energy and emissions by region</h2><p>Where the agents run, how clean that grid is, and what is left after the recommendations.</p></div></div>
+    <div class="em-chart" id="chart-region" data-draw="regionBars" data-source="region" data-field="kwh">—</div>
+  </div>
+
+  <div class="em-card em-span" id="card-esrs" style="margin-top:16px">
+    <div class="em-ch"><div class="em-chip c-green"><svg class="ic"><use href="#i-doc"/></svg></div><div><h2 id="h-esrs">ESRS E1 reporting view</h2><p>CSRD climate datapoints this dashboard can feed. AI services run in the providers' data centres, so their emissions count as Scope 3, category 1 (purchased services).</p></div>
+      <div class="em-ctl"><button type="button" class="em-btn" id="esrs-csv"><svg class="ic"><use href="#i-dl"/></svg>Download CSV</button></div></div>
+    <div class="em-wrap"><table id="tbl-esrs" data-source="esrs" data-row-key="ref,datapoint">
+      <thead><tr><th data-field="ref">ESRS</th><th data-field="datapoint">Datapoint</th><th class="num" data-field="value">Value</th><th data-field="unit">Unit</th><th data-field="basis">Basis</th></tr></thead>
+      <tbody data-draw="esrsBody"></tbody></table></div>
+    <p class="em-note" style="margin:12px 0 0">Estimates from simulated data, for preparing a disclosure, not for filing. Values marked “Needs provider data” stay empty until the providers share energy mix and market-based factors.</p>
+  </div>
+
   <details id="em-method"><summary>Methodology and limits</summary>
     <p>Simulated scenario for 7 agents (3 ServiceNow, 2 Claude, 1 GPT, 1 Copilot) over 90 days. The ServiceNow volumes come from the figures you gave: about 53,000 live KB articles, about 9,000 of them duplicates, and over 2 million incidents handled by LEAP. Problems were injected on purpose: a retry loop in ServiceNow Duplicate Incidents, prompt growth in Claude – Code Review, and large models used for simple requests.</p>
     <p>The size of each saving is a scenario assumption, not a measurement. For example, retiring duplicate KB articles is set to match their share of the knowledge base (9,000 of 53,000), and routing simple requests to a small model assumes most of that traffic can be handled by it. Validate these percentages with real usage data before quoting them.</p>
     <p>Energy is estimated from tokens: kWh = input and output tokens × coefficient per model class (large, medium, small) × PUE 1.2. CO₂e = kWh × grid carbon intensity (EU-West 250, EU-North 40, US-East 380 g/kWh). The coefficients are illustrative. In a real deployment they are replaced with values from AI Energy Score or EcoLogits, and token counts come from the providers' usage APIs.</p>
+    <p>Regions: the daily data has no region column, so each agent is placed in the region whose grid intensity matches its CO₂e per kWh (data/regions.json). EU-North hosts no agents today; it is shown because it is the cleanest grid for shifting batch work. The optimized CO₂e keeps each agent in its current region.</p>
+    <p>ESRS E1: energy (E1-5) and Scope 3 category 1 emissions (E1-6) are location-based estimates; annualized values scale the 90 days by 365/90. Renewable share and market-based emissions need data from the providers and are left empty. The reductions under E1-4 are the planning scenario, not an adopted target.</p>
     <p>The figures are estimates, not direct measurements, because SaaS providers do not publish real energy consumption.</p>
   </details>
 </div>
@@ -138,7 +157,7 @@
 <script src="src/dash-runtime.js"></script>
 <script>
 // Load the datasets, then run the dashboard code.
-dash.load({daily:'data/daily.json',totals:'data/totals.json',recs:'data/recs.json',scale:'data/scale.json'})
+dash.load({daily:'data/daily.json',totals:'data/totals.json',recs:'data/recs.json',scale:'data/scale.json',regions:'data/regions.json'})
   .then(()=>{const s=document.createElement('script');s.src='src/dashboard.js';document.body.appendChild(s);});
 </script>
 </body>

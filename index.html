@@ -62,6 +62,14 @@
     <div class="em-card" id="kpi-anom"><div class="em-chip c-red"><svg class="ic"><use href="#i-alert"/></svg></div><div class="em-kl">Anomalies</div><div class="em-kv"><span data-draw="k_anom" data-source="kpi" data-field="n_anom" data-row="0">—</span> <small>days</small></div><div class="em-ks">Above 2× the agent's normal</div></div>
   </div>
 
+  <div class="em-card em-span" id="card-agents-all" style="margin-top:16px">
+    <div class="em-ch"><div class="em-chip c-blue"><svg class="ic"><use href="#i-list"/></svg></div><div><h2 id="h-agents-all">All agents</h2><p>Every agent the dashboard tracks. Live agents come from the oceanv2 run logs; the others are the simulated fleet. Active means calls in the last 7 days of that agent's data.</p></div>
+      <div class="em-ctl em-sum" data-draw="agentsSummary" data-source="agents" data-field="status"></div></div>
+    <div class="em-wrap"><table id="tbl-agents" data-source="agents" data-row-key="source,agent">
+      <thead><tr><th data-field="status">Status</th><th data-field="agent">Agent</th><th data-field="source">Data</th><th data-field="region">Region</th><th data-field="last_seen">Last seen</th><th class="num" data-field="calls">Calls</th><th class="num" data-field="kwh">Energy</th></tr></thead>
+      <tbody data-draw="agentsBody"></tbody></table></div>
+  </div>
+
   <div class="em-card em-span" id="card-sn" style="margin-top:16px">
     <div class="em-ch"><div class="em-chip c-purple"><svg class="ic"><use href="#i-layers"/></svg></div><div><h2 id="h-sn">ServiceNow footprint</h2><p>The ServiceNow agents use the most energy because of the volume of content they process.</p></div></div>
     <div class="em-sn" id="em-sn">

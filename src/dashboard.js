@@ -244,6 +244,37 @@ dash.draw('heat',box=>{
  box.append(lg,nt,tip.el);
 });
 
+// ---- All agents: simulated fleet + live oceanv2 agents ----
+// An agent counts as active when it made calls in the last 7 days of its own data source.
+dash.calc('agents',{title:'All agents',description:'Every agent the dashboard tracks, simulated and live, with platform, model, region, last activity, calls and energy.',inputs:['daily','totals','region','oceanv2'],
+ fn:(daily,totals,region,ocean)=>{
+  const DAY=864e5,iso=t=>new Date(t).toISOString().slice(0,10);
+  const regionOf=new Map();region.forEach(r=>{if(r.agents)r.agents.split(', ').forEach(a=>regionOf.set(a,r.region));});
+  const lastOf=(rows,agent)=>rows.filter(r=>r.agent===agent&&r.calls>0).reduce((m,r)=>r.date>m?r.date:m,'');
+  const simEnd=daily.reduce((m,r)=>r.date>m?r.date:m,''),ocEnd=ocean.reduce((m,r)=>r.date>m?r.date:m,'');
+  const active=(last,end)=>!!last&&(Date.parse(end)-Date.parse(last))/DAY<7;
+  const sim=totals.map(t=>{const last=lastOf(daily,t.agent);return {agent:t.agent,platform:t.platform,model:'—',region:regionOf.get(t.agent)||'—',source:'Simulated',last_seen:last,calls:t.calls,kwh:t.kwh,status:active(last,simEnd)?'Active':'Idle'};});
+  const om=new Map();ocean.forEach(r=>{const o=om.get(r.agent)||{agent:r.agent,platform:'oceanv2',model:r.model,region:r.region,source:'Live',last_seen:'',calls:0,kwh:0};o.calls+=r.calls;o.kwh+=r.kwh;if(r.calls>0&&r.date>o.last_seen)o.last_seen=r.date;om.set(r.agent,o);});
+  const live=[...om.values()].map(o=>({...o,kwh:Math.round(o.kwh*1e6)/1e6,status:active(o.last_seen,ocEnd)?'Active':'Idle'}));
+  const by=(a,b)=>b.kwh-a.kwh;
+  return live.sort(by).concat(sim.sort(by));
+ }});
+const fmtEnergy=k=>k>=1?f1(k)+' kWh':f1(k*1000)+' Wh';
+dash.draw('agentsSummary',el=>{
+ const a=rows('agents');el.replaceChildren();if(!a)return;
+ const n=s=>a.filter(s).length,chip=(txt,cls)=>{const c=mk('span','em-pill '+cls,txt);return c;};
+ el.append(chip(n(x=>x.status==='Active')+' active of '+a.length,'p-High'),chip(n(x=>x.source==='Live')+' live','p-live'),chip(n(x=>x.source==='Simulated')+' simulated','p-gap'));
+});
+dash.draw('agentsBody',tb=>{
+ tb.replaceChildren();const a=rows('agents');if(!a)return;
+ a.forEach(x=>{const tr=mk('tr');tr.dataset.key=enc(x.source)+','+enc(x.agent);
+  const st=mk('td'),src=mk('td'),nm=mk('td');
+  const dot=mk('span','em-dot');dot.style.background=x.status==='Active'?'var(--em-green)':'var(--cds-chart-muted)';st.append(dot,x.status);
+  src.appendChild(mk('span','em-pill '+(x.source==='Live'?'p-live':'p-gap'),x.source));
+  nm.append(mk('div',null,x.agent),mk('div','em-plat',x.platform+(x.model!=='—'?' · '+x.model:'')));
+  tr.append(st,nm,src,mk('td',null,x.region),mk('td',null,x.last_seen?dShort(parse(x.last_seen)):'—'),mk('td','num',f0(x.calls)),mk('td','num',fmtEnergy(x.kwh)));tb.appendChild(tr);});
+});
+
 // ---- Live pilot: oceanv2 agents (real usage logs, estimated energy) ----
 dash.calc('ocean',{title:'oceanv2 agents',description:'Real model calls, tokens and cost logged by the oceanv2 agents, summed per agent, with estimated energy and CO₂e.',inputs:['oceanv2'],
  fn:(rows)=>{

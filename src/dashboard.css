@@ -89,3 +89,7 @@
 #tbl-esrs td{vertical-align:top}#tbl-esrs .em-plat{margin-top:2px}
 [hidden]{display:none!important}
 .em-badge-live{background:rgba(64,200,224,.2);color:var(--color-fg);white-space:nowrap}
+.p-live{background:rgba(64,200,224,.2);color:var(--color-fg)}
+.em-sum{align-items:center}
+#tbl-agents td{white-space:nowrap}#tbl-agents td:nth-child(2){white-space:normal}
+#tbl-agents .em-dot{vertical-align:middle}

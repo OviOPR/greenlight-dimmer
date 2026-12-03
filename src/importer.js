@@ -2,7 +2,7 @@
 // Reads usage CSVs in the browser, checks them, previews the change, and can show the merged data in the
 // dashboard for this visit (dash.set). Nothing is written to disk.
 (function(){
-const f0=d3.format(',.0f'),f1=d3.format(',.1f'),pc=d3.format('+.0%');
+const f0=d3.format(',.0f'),f1=window.glFq||d3.format(',.1f'),pc=d3.format('+.0%');
 const dLong=d3.utcFormat('%b %-d, %Y'),parse=d3.utcParse('%Y-%m-%d');
 const rows=id=>{const s=dash.data(id);return s.status==='ok'?s.data:null;};
 const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};

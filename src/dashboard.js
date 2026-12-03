@@ -2,6 +2,8 @@
 // Ported from the Claude dashboard artifact; runs on the local `dash` runtime in dash-runtime.js.
 (function(){
 const f0=d3.format(',.0f'),f1=d3.format(',.1f'),f2=d3.format(',.2f'),f3=d3.format(',.3f'),s1=d3.format('+,.1f');
+const fq=v=>{const a=Math.abs(v);return a>=100?f0(v):a>=1||a===0?f1(v):f2(v);}; // kWh, Wh, kg, g: one rule everywhere
+window.glFq=fq;
 const dShort=d3.utcFormat('%b %-d'),dLong=d3.utcFormat('%b %-d, %Y'),parse=d3.utcParse('%Y-%m-%d');
 const enc=encodeURIComponent,NS='http://www.w3.org/2000/svg';
 const rows=id=>{const s=dash.data(id);return s.status==='ok'?s.data:null;};
@@ -56,8 +58,8 @@ dash.calc('heat',{title:'Weekly energy by agent',description:'kWh per agent in c
  }});
 
 const K=(name,field,fn)=>dash.draw(name,el=>{const r=rows('kpi');el.textContent=r&&r.length?fn(r[0][field]):'—';});
-K('t_n','n_agents',f0);K('t_total','total_kwh',f1);K('t_co2','total_co2',f1);K('t_top','top_agent',String);K('t_share','top_share',f0);K('t_saved','saved_kwh',f1);K('t_pct','saved_pct',f0);
-K('k_total','total_kwh',f1);K('k_co2','total_co2',f1);K('k_saved','saved_kwh',f1);K('k_pct','saved_pct',f0);K('k_cost','cost_eur',f0);K('k_retry','retry_pct',f1);K('k_anom','n_anom',f0);
+K('t_n','n_agents',f0);K('t_total','total_kwh',fq);K('t_co2','total_co2',fq);K('t_top','top_agent',String);K('t_share','top_share',f0);K('t_saved','saved_kwh',fq);K('t_pct','saved_pct',f0);
+K('k_total','total_kwh',fq);K('k_co2','total_co2',fq);K('k_saved','saved_kwh',fq);K('k_pct','saved_pct',f0);K('k_cost','cost_eur',f0);K('k_retry','retry_pct',f1);K('k_anom','n_anom',f0);
 dash.draw('k_d30',el=>{const r=rows('kpi');if(!r||!r.length){el.textContent='—';return;}const v=r[0].delta30_pct;el.textContent=s1(v);el.classList.toggle('em-bad',v>0);el.classList.toggle('em-ok',v<=0);});
 
 dash.calc('sn',{title:'ServiceNow footprint',description:'Energy share and reduction potential of the ServiceNow agents, with the scale of the content they process.',inputs:['eff','scale'],
@@ -69,7 +71,7 @@ dash.calc('sn',{title:'ServiceNow footprint',description:'Energy share and reduc
   return [{now_kwh:Math.round(now*10)/10,share_pct:Math.round(now/all*100),saved_kwh:Math.round(saved*10)/10,red_pct:Math.round(saved/now*100),live_articles:art,duplicate_articles:dup,dup_pct:Math.round(dup/art*100),incidents_m:inc/1e6}];
  }});
 const KS=(name,field,fn)=>dash.draw(name,el=>{const r=rows('sn');el.textContent=r&&r.length?fn(r[0][field]):'—';});
-KS('sn_share','share_pct',f0);KS('sn_kwh','now_kwh',f1);KS('sn_art','live_articles',f0);KS('sn_dup','duplicate_articles',f0);KS('sn_duppct','dup_pct',f0);KS('sn_inc','incidents_m',f0);KS('sn_red','red_pct',f0);KS('sn_saved','saved_kwh',f1);
+KS('sn_share','share_pct',f0);KS('sn_kwh','now_kwh',fq);KS('sn_art','live_articles',f0);KS('sn_dup','duplicate_articles',f0);KS('sn_duppct','dup_pct',f0);KS('sn_inc','incidents_m',f0);KS('sn_red','red_pct',f0);KS('sn_saved','saved_kwh',fq);
 
 dash.draw('bridge',box=>{
  const t=rows('bytype'),k=rows('kpi');if(!t||!k||!k.length){box.textContent=stat('bytype');return;}
@@ -81,10 +83,10 @@ dash.draw('bridge',box=>{
   row.append(lab,tr,mk('div','em-wf-val',text));box.appendChild(row);
   row.addEventListener('pointermove',e=>{const b=box.getBoundingClientRect();tip.show(lines,e.clientX-b.left,e.clientY-b.top);});
   row.addEventListener('pointerleave',()=>tip.hide());};
- add('Today','bolt',0,total,'var(--cds-chart-muted)',f1(total)+' kWh',['Today',f1(total)+' kWh in 90 days']);
+ add('Today','bolt',0,total,'var(--cds-chart-muted)',fq(total)+' kWh',['Today',fq(total)+' kWh in 90 days']);
  t.forEach(d=>{const from=rem-d.kwh_saved;
-  add(d.action,actIcon(d.action),from,rem,'var(--em-green)','−'+f1(d.kwh_saved)+' kWh · '+f0(d.kwh_saved/total*100)+'% of today',[d.action,'−'+f1(d.kwh_saved)+' kWh','Leaves '+f1(from)+' kWh']);rem=from;});
- add('Optimized','check',0,rem,'var(--em-blue)',f1(rem)+' kWh · −'+f0((total-rem)/total*100)+'%',['Optimized',f1(rem)+' kWh','−'+f0((total-rem)/total*100)+'% vs today']);
+  add(d.action,actIcon(d.action),from,rem,'var(--em-green)','−'+fq(d.kwh_saved)+' kWh · '+f0(d.kwh_saved/total*100)+'% of today',[d.action,'−'+fq(d.kwh_saved)+' kWh','Leaves '+fq(from)+' kWh']);rem=from;});
+ add('Optimized','check',0,rem,'var(--em-blue)',fq(rem)+' kWh · −'+f0((total-rem)/total*100)+'%',['Optimized',fq(rem)+' kWh','−'+f0((total-rem)/total*100)+'% vs today']);
  box.appendChild(tip.el);
 });
 
@@ -119,7 +121,7 @@ dash.draw('bars',box=>{
  const t=rows('totals');if(!t){box.textContent=stat('totals');return;}
  const names=t.slice().sort((a,b)=>b.kwh-a.kwh);box.replaceChildren();
  box.setAttribute('role','img');box.setAttribute('aria-label','Energy consumption in kWh for each agent over the last 90 days');
- hbars(box,names.map((d,i)=>({label:d.agent,sub:d.platform,v:d.kwh,text:f1(d.kwh)+' kWh',color:col(i),tip:[d.agent,f1(d.kwh)+' kWh · '+f1(d.co2_kg)+' kg CO₂e',f0(d.calls)+' calls, '+f0(d.retries)+' retries','€'+f0(d.cost_eur)+' API cost']})),d3.max(names,d=>d.kwh));
+ hbars(box,names.map((d,i)=>({label:d.agent,sub:d.platform,v:d.kwh,text:fq(d.kwh)+' kWh',color:col(i),tip:[d.agent,fq(d.kwh)+' kWh · '+fq(d.co2_kg)+' kg CO₂e',f0(d.calls)+' calls, '+f0(d.retries)+' retries','€'+f0(d.cost_eur)+' API cost']})),d3.max(names,d=>d.kwh));
 });
 
 dash.draw('eff',box=>{
@@ -134,7 +136,7 @@ dash.draw('ba',box=>{
  const e=rows('eff');if(!e){box.textContent=stat('eff');return;}
  box.replaceChildren();
  box.setAttribute('role','img');box.setAttribute('aria-label','Energy per agent now versus after applying all recommendations');
- hbars(box,e.map(d=>({label:d.agent,thin:true,tip:[d.agent,'Now '+f1(d.kwh)+' kWh','Optimized '+f1(d.after_kwh)+' kWh','Saves '+f1(d.saved_kwh)+' kWh'],bars:[{v:d.kwh,text:f1(d.kwh)+' kWh',color:'var(--cds-chart-muted)'},{v:d.after_kwh,text:f1(d.after_kwh)+' kWh',color:'var(--em-green)'}]})),d3.max(e,d=>d.kwh));
+ hbars(box,e.map(d=>({label:d.agent,thin:true,tip:[d.agent,'Now '+fq(d.kwh)+' kWh','Optimized '+fq(d.after_kwh)+' kWh','Saves '+fq(d.saved_kwh)+' kWh'],bars:[{v:d.kwh,text:fq(d.kwh)+' kWh',color:'var(--cds-chart-muted)'},{v:d.after_kwh,text:fq(d.after_kwh)+' kWh',color:'var(--em-green)'}]})),d3.max(e,d=>d.kwh));
  const lg=mk('div','em-leg'),a=mk('span');a.append(mk('span','em-dot'),'Now');a.firstChild.style.background='var(--cds-chart-muted)';const b=mk('span');b.append(mk('span','em-dot'),'Optimized');b.firstChild.style.background='var(--em-green)';lg.append(a,b);box.appendChild(lg);
 });
 
@@ -142,7 +144,7 @@ dash.draw('types',box=>{
  const t=rows('bytype');if(!t){box.textContent=stat('bytype');return;}
  box.replaceChildren();
  box.setAttribute('role','img');box.setAttribute('aria-label','Estimated energy savings by recommended action');
- hbars(box,t.map(d=>({label:d.action,ic:actIcon(d.action),v:d.kwh_saved,text:f1(d.kwh_saved)+' kWh',color:'var(--em-green)',tip:[d.action,f1(d.kwh_saved)+' kWh saved','Applies to '+d.agents+(d.agents===1?' agent':' agents')]})),d3.max(t,d=>d.kwh_saved));
+ hbars(box,t.map(d=>({label:d.action,ic:actIcon(d.action),v:d.kwh_saved,text:fq(d.kwh_saved)+' kWh',color:'var(--em-green)',tip:[d.action,fq(d.kwh_saved)+' kWh saved','Applies to '+d.agents+(d.agents===1?' agent':' agents')]})),d3.max(t,d=>d.kwh_saved));
 });
 
 dash.draw('donut',box=>{
@@ -153,12 +155,12 @@ dash.draw('donut',box=>{
  const g=svg.append('g').attr('transform','translate('+R+','+R+')');
  const arcs=d3.pie().value(d=>d.kwh).sort(null).padAngle(.025)(p),arc=d3.arc().innerRadius(R*.64).outerRadius(R-2).cornerRadius(5);
  g.selectAll('path').data(arcs).join('path').attr('d',arc).style('fill',(d,i)=>col(i))
-  .on('pointermove',(e,d)=>{const b=box.getBoundingClientRect();tip.show([d.data.platform,f1(d.data.kwh)+' kWh · '+d.data.share+'%',f1(d.data.co2_kg)+' kg CO₂e'],e.clientX-b.left,e.clientY-b.top);})
+  .on('pointermove',(e,d)=>{const b=box.getBoundingClientRect();tip.show([d.data.platform,fq(d.data.kwh)+' kWh · '+d.data.share+'%',fq(d.data.co2_kg)+' kg CO₂e'],e.clientX-b.left,e.clientY-b.top);})
   .on('pointerleave',()=>tip.hide());
  g.append('text').attr('text-anchor','middle').attr('y',2).style('font-size','24px').style('font-weight',700).style('fill','var(--color-fg)').text(p.length);
  g.append('text').attr('text-anchor','middle').attr('y',20).attr('class','em-tick').text(p.length===1?'platform':'platforms');
  const dl=mk('div','em-dl');
- p.forEach((d,i)=>{const r=mk('div');const dot=mk('span','em-dot');dot.style.background=col(i);r.append(dot,mk('span',null,d.platform),mk('span',null,f1(d.kwh)+' kWh · '+d.share+'%'));dl.appendChild(r);});
+ p.forEach((d,i)=>{const r=mk('div');const dot=mk('span','em-dot');dot.style.background=col(i);r.append(dot,mk('span',null,d.platform),mk('span',null,fq(d.kwh)+' kWh · '+d.share+'%'));dl.appendChild(r);});
  wrap.appendChild(dl);box.append(wrap,tip.el);
 });
 
@@ -182,7 +184,7 @@ dash.draw('stack',box=>{
  const ymax=d3.max(vis,s=>d3.max(s.pts,p=>p.v))||1;
  const y=d3.scaleLinear().domain([0,ymax*1.08]).nice().range([H-mb,mt]);
  const yt=y.ticks(5),step=yt.length>1?yt[1]-yt[0]:1;
- const yf=mode==='idx'?(v=>(step>=1?f0(v):f1(v))+'×'):(step>=1?f0:f1);
+ const yf=mode==='idx'?(v=>(step>=1?f0(v):fq(v))+'×'):(step>=1?f0:f1);
  const probe=svg.append('text').attr('class','em-tick');let ml=0;
  yt.forEach(v=>{probe.text(yf(v));ml=Math.max(ml,probe.node().getComputedTextLength());});probe.remove();ml=Math.ceil(ml)+10;
  const x=d3.scaleUtc().domain(d3.extent(dts)).range([ml,W-mr]);
@@ -203,7 +205,7 @@ dash.draw('stack',box=>{
   .on('pointermove',e=>{const [mx]=d3.pointer(e);const i=bis(dts,x.invert(mx)),dt=dates[i];
    rule.attr('x1',x(dts[i])).attr('x2',x(dts[i])).attr('visibility','visible');
    const list=vis.map(s=>[s,s.by.get(dt)]).filter(q=>q[1]).sort((u,v)=>v[1].v-u[1].v).slice(0,5);
-   const lines=list.map(([s,p])=>s.name+': '+(mode==='idx'?f1(p.v)+'× · ':'')+f2(p.kwh)+' kWh'+(flag.has(s.name+'|'+dt)?' · anomaly':''));
+   const lines=list.map(([s,p])=>s.name+': '+(mode==='idx'?f1(p.v)+'× · ':'')+fq(p.kwh)+' kWh'+(flag.has(s.name+'|'+dt)?' · anomaly':''));
    const b=box.getBoundingClientRect(),sb=svg.node().getBoundingClientRect(),top=list.length?list[0][1].v:0;
    tip.show([dLong(dts[i])].concat(lines),x(dts[i])+sb.left-b.left,y(top)+sb.top-b.top);})
   .on('pointerleave',()=>{rule.attr('visibility','hidden');tip.hide();});
@@ -233,12 +235,12 @@ dash.draw('heat',box=>{
   svg.append('text').attr('class','em-tick').attr('x',ml-8).attr('y',mt+r*ch+ch/2+3).attr('text-anchor','end').text(lab(a));
   weeks.forEach((w,c)=>{const v=cell.get(a+'|'+w)||0,k=v/ref(a);
    svg.append('rect').attr('x',ml+c*cw+1.5).attr('y',mt+r*ch+1.5).attr('width',Math.max(2,cw-3)).attr('height',ch-3).attr('rx',6).style('fill',base).attr('fill-opacity',.08+.92*k)
-    .on('pointermove',e=>{const b=box.getBoundingClientRect();tip.show([a,'Week of '+dShort(parse(ws.get(w))),f2(v)+' kWh',Math.round(v/rmax.get(a)*100)+'% of this agent\'s peak week'],e.clientX-b.left,e.clientY-b.top);})
+    .on('pointermove',e=>{const b=box.getBoundingClientRect();tip.show([a,'Week of '+dShort(parse(ws.get(w))),fq(v)+' kWh',Math.round(v/rmax.get(a)*100)+'% of this agent\'s peak week'],e.clientX-b.left,e.clientY-b.top);})
     .on('pointerleave',()=>tip.hide());
-   if(cw>=34)svg.append('text').attr('class','em-tick').attr('x',ml+c*cw+cw/2).attr('y',mt+r*ch+ch/2+3).attr('text-anchor','middle').attr('pointer-events','none').style('fill',k>.55?'#fff':'var(--color-fg)').text(v>=10?f0(v):f1(v));});
+   if(cw>=34)svg.append('text').attr('class','em-tick').attr('x',ml+c*cw+cw/2).attr('y',mt+r*ch+ch/2+3).attr('text-anchor','middle').attr('pointer-events','none').style('fill',k>.55?'#fff':'var(--color-fg)').text(v>=10?f0(v):fq(v));});
  });
  const lg=mk('div','em-leg'),g=mk('span','em-grad');g.style.background='linear-gradient(90deg,color-mix(in srgb,'+base+' 8%,transparent),'+base+')';
- lg.append(hscale==='agent'?'Lightest: quiet week':'0 kWh',g,hscale==='agent'?'Darkest: this agent\'s peak week':f2(gmax)+' kWh, the busiest cell');
+ lg.append(hscale==='agent'?'Lightest: quiet week':'0 kWh',g,hscale==='agent'?'Darkest: this agent\'s peak week':fq(gmax)+' kWh, the busiest cell');
  const nt=mk('div','em-note',hscale==='agent'?'Each row is compared with itself, so a row getting darker over time means that agent is using more energy. Numbers in the cells are kWh per week.':'All rows share one scale, so the biggest consumers look darkest. Numbers in the cells are kWh per week.');
  nt.style.marginTop='6px';
  box.append(lg,nt,tip.el);
@@ -259,7 +261,7 @@ dash.calc('agents',{title:'All agents',description:'Every agent the dashboard tr
   const by=(a,b)=>b.kwh-a.kwh;
   return live.sort(by).concat(sim.sort(by));
  }});
-const fmtEnergy=k=>k>=1?f1(k)+' kWh':f1(k*1000)+' Wh';
+const fmtEnergy=k=>k>=1?fq(k)+' kWh':fq(k*1000)+' Wh';
 // Overview equivalents (rough comparisons; sources in Methodology).
 dash.calc('equiv',{title:'Energy equivalents',description:'The 90-day total compared with EU homes (300 kWh a month each, ODYSSEE-MURE) and electric-car driving (19 kWh per 100 km, ICCT).',inputs:['kpi'],
  fn:([k])=>[{total_kwh:k.total_kwh,home_months:Math.round(k.total_kwh/300),ev_km:Math.round(k.total_kwh/0.19/100)*100}]});
@@ -302,14 +304,14 @@ dash.calc('oceanKpi',{title:'oceanv2 totals',description:'Totals over all logged
    wh:Math.round(kwh*1e4)/10,co2_g:Math.round(s('co2_kg')*1e4)/10,wh_per_call:calls?Math.round(kwh*1e5/calls)/100:0,first:dates[0]||null,last:dates[dates.length-1]||null,region:rows[0]?rows[0].region:'—'}];
  }});
 const KO=(name,field,fn)=>dash.draw(name,el=>{const r=rows('oceanKpi');el.textContent=r&&r.length&&r[0][field]!=null?fn(r[0][field]):'—';});
-KO('o_runs','runs',f0);KO('o_calls','calls',f0);KO('o_tok','tokens_out',f0);KO('o_cost','cost_usd',f2);KO('o_wh','wh',f1);KO('o_co2','co2_g',f1);KO('o_whc','wh_per_call',f2);KO('o_n','n_agents',f0);KO('o_fail','failed_runs',f0);KO('o_region','region',String);
+KO('o_runs','runs',f0);KO('o_calls','calls',f0);KO('o_tok','tokens_out',f0);KO('o_cost','cost_usd',f2);KO('o_wh','wh',fq);KO('o_co2','co2_g',fq);KO('o_whc','wh_per_call',f2);KO('o_n','n_agents',f0);KO('o_fail','failed_runs',f0);KO('o_region','region',String);
 dash.draw('o_period',el=>{const r=rows('oceanKpi');if(!r||!r.length||!r[0].first){el.textContent='—';return;}const a=dLong(parse(r[0].first)),b=dLong(parse(r[0].last));el.textContent=a===b?a:a+' – '+b;});
 dash.draw('oceanBars',box=>{
  const o=rows('ocean');if(!o){box.textContent=stat('oceanv2');return;}
  box.replaceChildren();if(!o.length){box.textContent='No oceanv2 runs logged yet.';return;}
  box.setAttribute('role','img');box.setAttribute('aria-label','Estimated energy per oceanv2 agent, in watt-hours');
- hbars(box,o.map(d=>({label:d.agent,sub:d.model,v:d.wh,text:f1(d.wh)+' Wh · '+f0(d.calls)+(d.calls===1?' call':' calls')+' · $'+f2(d.cost_usd),color:'var(--em-teal)',
-  tip:[d.agent,f1(d.wh)+' Wh · '+f1(d.co2_g)+' g CO₂e (estimated)',f0(d.runs)+' runs, '+f0(d.calls)+' model calls'+(d.failed_runs?', '+d.failed_runs+' failed':''),f0(d.tokens_out)+' output tokens · $'+f2(d.cost_usd)+' (logged)']})),d3.max(o,d=>d.wh));
+ hbars(box,o.map(d=>({label:d.agent,sub:d.model,v:d.wh,text:fq(d.wh)+' Wh · '+f0(d.calls)+(d.calls===1?' call':' calls')+' · $'+f2(d.cost_usd),color:'var(--em-teal)',
+  tip:[d.agent,fq(d.wh)+' Wh · '+fq(d.co2_g)+' g CO₂e (estimated)',f0(d.runs)+' runs, '+f0(d.calls)+' model calls'+(d.failed_runs?', '+d.failed_runs+' failed':''),f0(d.tokens_out)+' output tokens · $'+f2(d.cost_usd)+' (logged)']})),d3.max(o,d=>d.wh));
 });
 
 // ---- Regions and ESRS E1 ----
@@ -352,8 +354,8 @@ dash.draw('regionBars',box=>{
  box.setAttribute('role','img');box.setAttribute('aria-label','Energy per hosting region now versus after applying all recommendations');
  const max=d3.max(r,d=>d.kwh)||1;
  hbars(box,r.map(d=>({label:d.region,sub:d.g_per_kwh+' g CO₂e/kWh',thin:true,
-  tip:d.kwh?[d.region,f1(d.kwh)+' kWh · '+f1(d.co2_kg)+' kg CO₂e · '+d.share+'%','Optimized '+f1(d.after_kwh)+' kWh · '+f1(d.after_co2_kg)+' kg CO₂e',d.n_agents+(d.n_agents===1?' agent: ':' agents: ')+d.agents]:[d.region,'No agents hosted here today',d.g_per_kwh+' g CO₂e/kWh: the cleanest grid for shifting batch work'],
-  bars:d.kwh?[{v:d.kwh,text:f1(d.kwh)+' kWh · '+f1(d.co2_kg)+' kg CO₂e',color:'var(--cds-chart-muted)'},{v:d.after_kwh,text:f1(d.after_kwh)+' kWh · '+f1(d.after_co2_kg)+' kg CO₂e',color:'var(--em-green)'}]:[{v:0,text:'No agents today',color:'var(--cds-chart-muted)'}]})),max);
+  tip:d.kwh?[d.region,fq(d.kwh)+' kWh · '+fq(d.co2_kg)+' kg CO₂e · '+d.share+'%','Optimized '+fq(d.after_kwh)+' kWh · '+fq(d.after_co2_kg)+' kg CO₂e',d.n_agents+(d.n_agents===1?' agent: ':' agents: ')+d.agents]:[d.region,'No agents hosted here today',d.g_per_kwh+' g CO₂e/kWh: the cleanest grid for shifting batch work'],
+  bars:d.kwh?[{v:d.kwh,text:fq(d.kwh)+' kWh · '+fq(d.co2_kg)+' kg CO₂e',color:'var(--cds-chart-muted)'},{v:d.after_kwh,text:fq(d.after_kwh)+' kWh · '+fq(d.after_co2_kg)+' kg CO₂e',color:'var(--em-green)'}]:[{v:0,text:'No agents today',color:'var(--cds-chart-muted)'}]})),max);
  const lg=mk('div','em-leg'),a=mk('span');a.append(mk('span','em-dot'),'Now');a.firstChild.style.background='var(--cds-chart-muted)';const b=mk('span');b.append(mk('span','em-dot'),'Optimized');b.firstChild.style.background='var(--em-green)';lg.append(a,b);box.appendChild(lg);
 });
 
@@ -394,14 +396,14 @@ dash.draw('anomBody',tb=>{
  tb.replaceChildren();const r=rows('anom');if(!r)return;
  if(!r.length){const tr=mk('tr'),td=mk('td',null,'No anomalies detected.');td.colSpan=5;tr.appendChild(td);tb.appendChild(tr);return;}
  r.forEach(x=>{const tr=mk('tr');tr.dataset.key=enc(x.agent)+','+enc(x.date);const dt=parse(x.date),rt=mk('td','num');rt.appendChild(mk('span','em-pill p-x',f1(x.ratio)));
-  tr.append(mk('td',null,x.agent),mk('td',null,dt?dLong(dt):x.date),mk('td','num',f2(x.kwh)),mk('td','num',f2(x.baseline)),rt);tb.appendChild(tr);});
+  tr.append(mk('td',null,x.agent),mk('td',null,dt?dLong(dt):x.date),mk('td','num',fq(x.kwh)),mk('td','num',fq(x.baseline)),rt);tb.appendChild(tr);});
 });
 
 dash.draw('recsBody',tb=>{
  tb.replaceChildren();const r=rows('recs');if(!r)return;
  const max=d3.max(r,x=>x.kwh_saved)||1;
  r.forEach(x=>{const tr=mk('tr');tr.dataset.key=enc(x.agent)+','+enc(x.action);
-  const w=Math.round(x.kwh_saved/max*100),n=mk('td','num',f1(x.kwh_saved));
+  const w=Math.round(x.kwh_saved/max*100),n=mk('td','num',fq(x.kwh_saved));
   n.style.background='linear-gradient(90deg,color-mix(in srgb,'+col(0)+' 28%,transparent) '+w+'%,transparent '+w+'%)';
   const ac=mk('td'),box=mk('div','em-act');box.append(icon(actIcon(x.action)),x.action);ac.appendChild(box);
   const ef=mk('td'),cf=mk('td');ef.appendChild(mk('span','em-pill p-'+x.effort,x.effort));cf.appendChild(mk('span','em-pill p-'+x.confidence,x.confidence));

@@ -245,3 +245,17 @@
 .em-present-bar button:focus-visible{outline:2px solid var(--em-blue);outline-offset:2px}
 body.em-presenting{padding-left:max(20px,env(safe-area-inset-left,0px));padding-bottom:96px}
 body.em-presenting .em-rail,body.em-presenting .ai-fab,body.em-presenting .em-ask,body.em-presenting .imp-banner{display:none}
+/* Loading skeleton: grey shapes instead of "—" until the data is drawn */
+@keyframes em-shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+.em-loading [data-draw]:not(.em-chart):not(tbody):not(.em-ring):not(.em-period-main):not(ul),
+.em-loading .em-chart[data-draw],.em-loading .em-ring,.em-loading .em-wrap{
+  color:transparent!important;border-radius:7px;
+  background:linear-gradient(90deg,rgba(120,120,128,.12) 25%,rgba(120,120,128,.26) 50%,rgba(120,120,128,.12) 75%);background-size:200% 100%;
+  animation:em-shimmer 1.3s linear infinite}
+.em-loading [data-draw]:not(.em-chart):not(tbody):not(.em-ring):not(.em-period-main):not(ul){display:inline-block;min-width:3.5ch;line-height:1}
+.em-loading .em-headline{display:block!important;min-height:2.4em;max-width:20ch}
+.em-loading .em-chart[data-draw]{border-radius:14px;min-height:180px}
+.em-loading .em-ring{border-radius:50%}
+.em-loading .em-wrap{min-height:140px;border-radius:12px}
+.em-loading .em-wrap table{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.em-loading *{animation:none!important}}

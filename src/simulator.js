@@ -1,7 +1,7 @@
 // Simulator tab: a ServiceNow scenario model, the in-page twin of scripts/simulate-servicenow.py.
 // It never changes the datasets: the scenario is a calc derived from `daily`, so "Today" equals the dashboard.
 (function(){
-const f0=d3.format(',.0f'),f1=d3.format(',.1f'),f2=d3.format(',.2f'),pc=d3.format('+.0%');
+const f0=d3.format(',.0f'),f1=window.glFq||d3.format(',.1f'),f2=d3.format(',.2f'),pc=d3.format('+.0%');
 const parse=d3.utcParse('%Y-%m-%d'),dShort=d3.utcFormat('%b %-d'),dLong=d3.utcFormat('%b %-d, %Y');
 const rows=id=>{const s=dash.data(id);return s.status==='ok'?s.data:null;};
 const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
@@ -99,7 +99,7 @@ dash.draw('simLine',box=>{
  svg.append('rect').attr('x',ml).attr('y',0).attr('width',W-ml-mr).attr('height',H-mb).attr('fill','transparent')
   .on('pointermove',e=>{const [mx]=d3.pointer(e),i=bis(dts,x.invert(mx)),r=d[i];
    rule.attr('x1',x(dts[i])).attr('x2',x(dts[i])).attr('visibility','visible');
-   tip.replaceChildren(mk('b',null,dLong(dts[i])),mk('div',null,'Today: '+f2(r.kwh_now)+' kWh'),mk('div',null,'Scenario: '+f2(r.kwh_sim)+' kWh'));tip.hidden=false;
+   tip.replaceChildren(mk('b',null,dLong(dts[i])),mk('div',null,'Today: '+f1(r.kwh_now)+' kWh'),mk('div',null,'Scenario: '+f1(r.kwh_sim)+' kWh'));tip.hidden=false;
    const sb=svg.node().getBoundingClientRect(),bb=box.getBoundingClientRect(),w=tip.offsetWidth;
    tip.style.left=Math.max(0,Math.min(x(dts[i])*sb.width/W+12,bb.width-w))+'px';tip.style.top=Math.max(0,y(Math.max(r.kwh_now,r.kwh_sim))*sb.height/H-tip.offsetHeight-8)+'px';})
   .on('pointerleave',()=>{rule.attr('visibility','hidden');tip.hidden=true;});

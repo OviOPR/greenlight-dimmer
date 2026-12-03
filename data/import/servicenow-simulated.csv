@@ -1,0 +1,271 @@
+date,agent,platform,model,model_class,calls,retries,tokens_in,tokens_out,cost_eur,region,source
+2026-08-23,ServiceNow KB AI,ServiceNow,now-llm-large,large,4963,138,15782956,2196105,73.7,EU-West,simulated
+2026-08-23,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,9008,185,21482352,2574275,28.95,EU-West,simulated
+2026-08-23,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,5876,163,5527303,388148,6.3,EU-West,simulated
+2026-08-24,ServiceNow KB AI,ServiceNow,now-llm-large,large,12819,366,43302323,5977875,201.64,EU-West,simulated
+2026-08-24,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,23691,481,55794625,6677028,75.16,EU-West,simulated
+2026-08-24,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17832,552,17115572,1112037,19.34,EU-West,simulated
+2026-08-25,ServiceNow KB AI,ServiceNow,now-llm-large,large,14885,435,45904023,6447062,215.08,EU-West,simulated
+2026-08-25,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,26179,532,61632469,8305227,85.72,EU-West,simulated
+2026-08-25,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17099,552,16515189,1137931,18.79,EU-West,simulated
+2026-08-26,ServiceNow KB AI,ServiceNow,now-llm-large,large,14601,446,50954331,6843930,234.99,EU-West,simulated
+2026-08-26,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,25612,475,54971153,7573172,76.93,EU-West,simulated
+2026-08-26,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,15857,455,14622022,1009384,16.64,EU-West,simulated
+2026-08-27,ServiceNow KB AI,ServiceNow,now-llm-large,large,14171,416,45777247,6256217,212.41,EU-West,simulated
+2026-08-27,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,23875,511,54844471,7433315,76.4,EU-West,simulated
+2026-08-27,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,16105,501,15009091,1042429,17.09,EU-West,simulated
+2026-08-28,ServiceNow KB AI,ServiceNow,now-llm-large,large,14956,459,49787433,7129170,234.91,EU-West,simulated
+2026-08-28,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,26160,546,56158128,7405677,77.63,EU-West,simulated
+2026-08-28,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,16498,477,15499061,1166031,17.83,EU-West,simulated
+2026-08-29,ServiceNow KB AI,ServiceNow,now-llm-large,large,5147,150,17401551,2343267,80.32,EU-West,simulated
+2026-08-29,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,9256,184,19989096,2717514,27.87,EU-West,simulated
+2026-08-29,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,6008,173,5997971,421768,6.84,EU-West,simulated
+2026-08-30,ServiceNow KB AI,ServiceNow,now-llm-large,large,4776,137,17009617,2214658,77.6,EU-West,simulated
+2026-08-30,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,8112,150,17066418,2532889,24.41,EU-West,simulated
+2026-08-30,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,6228,185,5706168,403262,6.51,EU-West,simulated
+2026-08-31,ServiceNow KB AI,ServiceNow,now-llm-large,large,14971,451,53109802,7331696,247.31,EU-West,simulated
+2026-08-31,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,22862,473,52793874,7037154,73.2,EU-West,simulated
+2026-08-31,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,16366,502,15118594,1068882,17.26,EU-West,simulated
+2026-09-01,ServiceNow KB AI,ServiceNow,now-llm-large,large,13767,443,48146643,6132811,218.03,EU-West,simulated
+2026-09-01,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,24802,471,59330102,8039335,82.64,EU-West,simulated
+2026-09-01,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,16452,505,16487762,1025519,18.54,EU-West,simulated
+2026-09-02,ServiceNow KB AI,ServiceNow,now-llm-large,large,14453,436,49804059,6724238,230.1,EU-West,simulated
+2026-09-02,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,22818,444,47266869,7461684,68.91,EU-West,simulated
+2026-09-02,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,18030,570,17212596,1105810,19.42,EU-West,simulated
+2026-09-03,ServiceNow KB AI,ServiceNow,now-llm-large,large,14709,473,45306191,6795002,217.46,EU-West,simulated
+2026-09-03,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,23091,481,54020129,6645729,73.29,EU-West,simulated
+2026-09-03,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,16933,512,16052026,1184174,18.42,EU-West,simulated
+2026-09-04,ServiceNow KB AI,ServiceNow,now-llm-large,large,13699,392,45475326,6575976,215.34,EU-West,simulated
+2026-09-04,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,23614,458,57187876,7399164,78.65,EU-West,simulated
+2026-09-04,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,16832,506,15574149,1061978,17.7,EU-West,simulated
+2026-09-05,ServiceNow KB AI,ServiceNow,now-llm-large,large,4729,144,14926698,2091512,69.88,EU-West,simulated
+2026-09-05,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,8084,165,17353755,2634166,24.99,EU-West,simulated
+2026-09-05,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,6292,176,5937820,426499,6.79,EU-West,simulated
+2026-09-06,ServiceNow KB AI,ServiceNow,now-llm-large,large,4633,131,16348655,2169462,75.08,EU-West,simulated
+2026-09-06,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,8642,181,20346757,2513461,27.64,EU-West,simulated
+2026-09-06,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,5566,165,5415473,365418,6.15,EU-West,simulated
+2026-09-07,ServiceNow KB AI,ServiceNow,now-llm-large,large,14378,443,51105443,6229280,228.07,EU-West,simulated
+2026-09-07,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,24414,476,57955294,7170251,78.75,EU-West,simulated
+2026-09-07,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,16157,481,15715729,1028578,17.77,EU-West,simulated
+2026-09-08,ServiceNow KB AI,ServiceNow,now-llm-large,large,13315,426,43524755,6521271,208.83,EU-West,simulated
+2026-09-08,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,25000,464,60581559,8061298,83.96,EU-West,simulated
+2026-09-08,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,18276,586,19006207,1141816,21.29,EU-West,simulated
+2026-09-09,ServiceNow KB AI,ServiceNow,now-llm-large,large,13838,396,44926937,5954543,206.24,EU-West,simulated
+2026-09-09,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,24320,524,52523868,7780165,75.09,EU-West,simulated
+2026-09-09,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,16878,500,17841282,1202248,20.25,EU-West,simulated
+2026-09-10,ServiceNow KB AI,ServiceNow,now-llm-large,large,13994,434,43614584,6268474,206.07,EU-West,simulated
+2026-09-10,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,26660,540,60228933,8481636,84.83,EU-West,simulated
+2026-09-10,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,15795,480,15565170,1101302,17.77,EU-West,simulated
+2026-09-11,ServiceNow KB AI,ServiceNow,now-llm-large,large,13110,422,40342654,5764807,190.21,EU-West,simulated
+2026-09-11,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,25177,518,54103550,7235609,75.09,EU-West,simulated
+2026-09-11,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,18062,520,18060126,1214862,20.49,EU-West,simulated
+2026-09-12,ServiceNow KB AI,ServiceNow,now-llm-large,large,4792,146,15865800,2373013,76.07,EU-West,simulated
+2026-09-12,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,8269,171,17779820,2488123,25.0,EU-West,simulated
+2026-09-12,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,6113,178,5844208,419717,6.68,EU-West,simulated
+2026-09-13,ServiceNow KB AI,ServiceNow,now-llm-large,large,4522,135,16107190,2259873,75.44,EU-West,simulated
+2026-09-13,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,8087,154,17465474,2646167,25.14,EU-West,simulated
+2026-09-13,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,6313,201,6088494,393842,6.88,EU-West,simulated
+2026-09-14,ServiceNow KB AI,ServiceNow,now-llm-large,large,14611,453,49061014,7292266,234.69,EU-West,simulated
+2026-09-14,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,25411,468,59915404,7526169,81.74,EU-West,simulated
+2026-09-14,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17444,560,16176942,1080463,18.34,EU-West,simulated
+2026-09-15,ServiceNow KB AI,ServiceNow,now-llm-large,large,12998,393,41316860,6119014,197.38,EU-West,simulated
+2026-09-15,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,25663,489,58824646,7556333,80.74,EU-West,simulated
+2026-09-15,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,16969,542,17640055,1046897,19.73,EU-West,simulated
+2026-09-16,ServiceNow KB AI,ServiceNow,now-llm-large,large,13700,396,41604571,6618258,204.23,EU-West,simulated
+2026-09-16,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,25344,488,59067019,7819391,81.74,EU-West,simulated
+2026-09-16,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,16803,465,15426136,1176976,17.78,EU-West,simulated
+2026-09-17,ServiceNow KB AI,ServiceNow,now-llm-large,large,14766,446,51318842,6926912,237.08,EU-West,simulated
+2026-09-17,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,23404,440,50907376,7618801,73.0,EU-West,simulated
+2026-09-17,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17805,565,18657335,1120618,20.9,EU-West,simulated
+2026-09-18,ServiceNow KB AI,ServiceNow,now-llm-large,large,13314,374,45889611,6543254,216.19,EU-West,simulated
+2026-09-18,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,24429,498,51788767,7989431,74.96,EU-West,simulated
+2026-09-18,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17992,581,18603325,1259939,21.12,EU-West,simulated
+2026-09-19,ServiceNow KB AI,ServiceNow,now-llm-large,large,4485,140,14398161,2219693,69.83,EU-West,simulated
+2026-09-19,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,9100,193,21435700,2680704,29.21,EU-West,simulated
+2026-09-19,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,6224,175,6495699,434353,7.36,EU-West,simulated
+2026-09-20,ServiceNow KB AI,ServiceNow,now-llm-large,large,4639,146,15206249,2080909,70.59,EU-West,simulated
+2026-09-20,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,9090,174,18843356,2644969,26.51,EU-West,simulated
+2026-09-20,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,5787,184,6126012,368444,6.86,EU-West,simulated
+2026-09-21,ServiceNow KB AI,ServiceNow,now-llm-large,large,14184,419,50393310,6605246,230.44,EU-West,simulated
+2026-09-21,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,26543,498,64045409,7704442,86.39,EU-West,simulated
+2026-09-21,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,18258,527,16857324,1192412,19.24,EU-West,simulated
+2026-09-22,ServiceNow KB AI,ServiceNow,now-llm-large,large,14377,418,48233785,6668717,224.73,EU-West,simulated
+2026-09-22,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,24344,493,52484095,7698111,74.81,EU-West,simulated
+2026-09-22,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,15645,501,15505134,1068822,17.64,EU-West,simulated
+2026-09-23,ServiceNow KB AI,ServiceNow,now-llm-large,large,14407,444,46494291,6211487,214.02,EU-West,simulated
+2026-09-23,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,25452,495,55413796,8221984,79.26,EU-West,simulated
+2026-09-23,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17598,511,16805092,1144444,19.09,EU-West,simulated
+2026-09-24,ServiceNow KB AI,ServiceNow,now-llm-large,large,13653,396,42353564,6240877,201.95,EU-West,simulated
+2026-09-24,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,26547,546,63410783,8273521,87.4,EU-West,simulated
+2026-09-24,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,16459,498,14916199,1049258,17.01,EU-West,simulated
+2026-09-25,ServiceNow KB AI,ServiceNow,now-llm-large,large,13714,417,46360513,6314012,214.85,EU-West,simulated
+2026-09-25,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,24570,469,54898539,8001019,78.1,EU-West,simulated
+2026-09-25,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17805,506,16372833,1178035,18.73,EU-West,simulated
+2026-09-26,ServiceNow KB AI,ServiceNow,now-llm-large,large,4958,145,17189078,2387794,80.22,EU-West,simulated
+2026-09-26,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,8920,171,19052902,2521826,26.37,EU-West,simulated
+2026-09-26,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,5707,171,5935957,350918,6.64,EU-West,simulated
+2026-09-27,ServiceNow KB AI,ServiceNow,now-llm-large,large,4788,147,15022757,2286490,72.51,EU-West,simulated
+2026-09-27,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,8672,166,19945869,2443696,27.03,EU-West,simulated
+2026-09-27,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,6189,194,5712436,403582,6.52,EU-West,simulated
+2026-09-28,ServiceNow KB AI,ServiceNow,now-llm-large,large,13151,423,43508063,5650724,198.33,EU-West,simulated
+2026-09-28,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,23805,503,53046302,7635629,75.19,EU-West,simulated
+2026-09-28,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17456,565,17456756,1235054,19.93,EU-West,simulated
+2026-09-29,ServiceNow KB AI,ServiceNow,now-llm-large,large,14739,450,50327861,6829374,232.94,EU-West,simulated
+2026-09-29,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,26112,526,62319254,8301772,86.39,EU-West,simulated
+2026-09-29,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,16931,488,16002588,1142059,18.29,EU-West,simulated
+2026-09-30,ServiceNow KB AI,ServiceNow,now-llm-large,large,14460,435,48669007,6453530,223.45,EU-West,simulated
+2026-09-30,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,23123,447,49992772,6871531,69.92,EU-West,simulated
+2026-09-30,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17109,484,16127744,1164235,18.46,EU-West,simulated
+2026-10-01,ServiceNow KB AI,ServiceNow,now-llm-large,large,14328,400,46567392,6679092,219.85,EU-West,simulated
+2026-10-01,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,24466,466,54200223,7971534,77.32,EU-West,simulated
+2026-10-01,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17229,533,17939196,1185436,20.31,EU-West,simulated
+2026-10-02,ServiceNow KB AI,ServiceNow,now-llm-large,large,13605,376,43816582,6554582,210.1,EU-West,simulated
+2026-10-02,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,26202,562,58035475,8335337,82.21,EU-West,simulated
+2026-10-02,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17125,522,16113887,1079510,18.27,EU-West,simulated
+2026-10-03,ServiceNow KB AI,ServiceNow,now-llm-large,large,4805,133,15435457,2288481,73.77,EU-West,simulated
+2026-10-03,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,8547,162,19079398,2459559,26.21,EU-West,simulated
+2026-10-03,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,6066,168,5873693,404481,6.68,EU-West,simulated
+2026-10-04,ServiceNow KB AI,ServiceNow,now-llm-large,large,4487,138,13939239,2064750,66.59,EU-West,simulated
+2026-10-04,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,8055,158,17241522,2396543,24.19,EU-West,simulated
+2026-10-04,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,6199,182,6352219,430862,7.21,EU-West,simulated
+2026-10-05,ServiceNow KB AI,ServiceNow,now-llm-large,large,13320,373,40561922,6206057,196.16,EU-West,simulated
+2026-10-05,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,26784,523,61547161,8564697,86.38,EU-West,simulated
+2026-10-05,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17413,544,18385669,1093976,20.57,EU-West,simulated
+2026-10-06,ServiceNow KB AI,ServiceNow,now-llm-large,large,12806,363,39718837,6089938,192.24,EU-West,simulated
+2026-10-06,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,25054,478,58015441,7993913,81.2,EU-West,simulated
+2026-10-06,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,16096,491,16483480,996817,18.48,EU-West,simulated
+2026-10-07,ServiceNow KB AI,ServiceNow,now-llm-large,large,14579,470,45078487,6237804,210.09,EU-West,simulated
+2026-10-07,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,24054,495,57934116,7238816,78.93,EU-West,simulated
+2026-10-07,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17585,492,17849493,1184239,20.22,EU-West,simulated
+2026-10-08,ServiceNow KB AI,ServiceNow,now-llm-large,large,12987,407,45243582,6109585,209.05,EU-West,simulated
+2026-10-08,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,23296,502,54640241,6954301,74.81,EU-West,simulated
+2026-10-08,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,16805,494,16568712,1080955,18.73,EU-West,simulated
+2026-10-09,ServiceNow KB AI,ServiceNow,now-llm-large,large,14646,462,45265863,7281041,223.17,EU-West,simulated
+2026-10-09,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,25338,533,58744432,7673397,81.0,EU-West,simulated
+2026-10-09,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17636,568,16732419,1221374,19.18,EU-West,simulated
+2026-10-10,ServiceNow KB AI,ServiceNow,now-llm-large,large,4884,146,15945591,2344879,75.98,EU-West,simulated
+2026-10-10,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,8358,177,19747828,2388407,26.67,EU-West,simulated
+2026-10-10,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,6313,182,6183192,424013,7.03,EU-West,simulated
+2026-10-11,ServiceNow KB AI,ServiceNow,now-llm-large,large,4761,132,16587836,2092130,74.87,EU-West,simulated
+2026-10-11,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,8280,173,18105671,2687857,25.9,EU-West,simulated
+2026-10-11,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,6142,178,5575706,434433,6.44,EU-West,simulated
+2026-10-12,ServiceNow KB AI,ServiceNow,now-llm-large,large,12950,402,42642266,6243517,202.85,EU-West,simulated
+2026-10-12,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,25556,523,57263444,8186660,81.0,EU-West,simulated
+2026-10-12,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,15893,456,16134981,1016414,18.17,EU-West,simulated
+2026-10-13,ServiceNow KB AI,ServiceNow,now-llm-large,large,14051,420,46581722,6428070,216.88,EU-West,simulated
+2026-10-13,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,25776,502,59718688,7598354,81.75,EU-West,simulated
+2026-10-13,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,16324,460,15288263,1011802,17.31,EU-West,simulated
+2026-10-14,ServiceNow KB AI,ServiceNow,now-llm-large,large,13950,436,43700943,6165757,205.09,EU-West,simulated
+2026-10-14,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,24737,513,59742848,7599360,81.78,EU-West,simulated
+2026-10-14,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,16410,461,15372772,1035836,17.44,EU-West,simulated
+2026-10-15,ServiceNow KB AI,ServiceNow,now-llm-large,large,13159,364,43646891,5872611,201.41,EU-West,simulated
+2026-10-15,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,26682,538,61765648,7676482,84.03,EU-West,simulated
+2026-10-15,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,18002,539,18789419,1202212,21.19,EU-West,simulated
+2026-10-16,ServiceNow KB AI,ServiceNow,now-llm-large,large,13802,410,43231578,5931630,200.87,EU-West,simulated
+2026-10-16,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,26550,529,62648771,7995231,85.83,EU-West,simulated
+2026-10-16,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,15842,485,14489866,986886,16.46,EU-West,simulated
+2026-10-17,ServiceNow KB AI,ServiceNow,now-llm-large,large,4903,142,17452558,2131505,77.94,EU-West,simulated
+2026-10-17,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,9047,184,21245863,2646878,28.92,EU-West,simulated
+2026-10-17,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,5971,178,5827534,416796,6.66,EU-West,simulated
+2026-10-18,ServiceNow KB AI,ServiceNow,now-llm-large,large,5235,152,17603988,2466321,82.41,EU-West,simulated
+2026-10-18,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,9013,193,19279566,2630460,26.91,EU-West,simulated
+2026-10-18,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,6103,173,5697718,375412,6.45,EU-West,simulated
+2026-10-19,ServiceNow KB AI,ServiceNow,now-llm-large,large,12766,380,42745460,5713251,196.8,EU-West,simulated
+2026-10-19,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,23734,490,54988845,7209188,75.9,EU-West,simulated
+2026-10-19,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17510,561,18041633,1178784,20.4,EU-West,simulated
+2026-10-20,ServiceNow KB AI,ServiceNow,now-llm-large,large,14228,456,46374101,6634533,218.74,EU-West,simulated
+2026-10-20,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,25386,541,59943293,7235422,80.93,EU-West,simulated
+2026-10-20,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,16091,468,16480977,1073766,18.63,EU-West,simulated
+2026-10-21,ServiceNow KB AI,ServiceNow,now-llm-large,large,13401,378,45542705,6402948,213.46,EU-West,simulated
+2026-10-21,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,26557,531,59534745,7580920,81.52,EU-West,simulated
+2026-10-21,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,15748,467,15070803,997854,17.07,EU-West,simulated
+2026-10-22,ServiceNow KB AI,ServiceNow,now-llm-large,large,12963,418,45061893,6074083,208.07,EU-West,simulated
+2026-10-22,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,26589,574,61310405,7836184,84.04,EU-West,simulated
+2026-10-22,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,15749,492,15439547,1064631,17.57,EU-West,simulated
+2026-10-23,ServiceNow KB AI,ServiceNow,now-llm-large,large,14793,421,49466409,6996865,232.36,EU-West,simulated
+2026-10-23,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,24767,463,54225165,7376573,75.62,EU-West,simulated
+2026-10-23,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17463,554,16732646,1188273,19.11,EU-West,simulated
+2026-10-24,ServiceNow KB AI,ServiceNow,now-llm-large,large,4690,151,16247914,2188875,75.01,EU-West,simulated
+2026-10-24,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,8617,167,18789784,2835167,27.01,EU-West,simulated
+2026-10-24,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,10546,6253,10649849,700779,12.05,EU-West,simulated
+2026-10-25,ServiceNow KB AI,ServiceNow,now-llm-large,large,4787,136,15442443,2307321,74.02,EU-West,simulated
+2026-10-25,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,8854,184,18926005,2730660,26.84,EU-West,simulated
+2026-10-25,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,11443,6493,10588628,812412,12.21,EU-West,simulated
+2026-10-26,ServiceNow KB AI,ServiceNow,now-llm-large,large,14112,406,44009027,6587004,211.07,EU-West,simulated
+2026-10-26,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,25007,468,60535445,8157710,84.19,EU-West,simulated
+2026-10-26,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,30411,17615,29947049,2076686,34.1,EU-West,simulated
+2026-10-27,ServiceNow KB AI,ServiceNow,now-llm-large,large,13890,402,48275272,6925228,227.93,EU-West,simulated
+2026-10-27,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,23783,480,52374987,7768828,74.9,EU-West,simulated
+2026-10-27,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,30640,17834,29099929,2116074,33.33,EU-West,simulated
+2026-10-28,ServiceNow KB AI,ServiceNow,now-llm-large,large,13681,439,45187687,6659176,215.47,EU-West,simulated
+2026-10-28,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,23938,463,54464076,7909744,77.4,EU-West,simulated
+2026-10-28,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,30549,16906,29345111,2032982,33.41,EU-West,simulated
+2026-10-29,ServiceNow KB AI,ServiceNow,now-llm-large,large,13966,416,44758218,6144137,208.0,EU-West,simulated
+2026-10-29,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,25584,518,54963086,8173849,78.67,EU-West,simulated
+2026-10-29,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,15759,491,16032323,1091917,18.22,EU-West,simulated
+2026-10-30,ServiceNow KB AI,ServiceNow,now-llm-large,large,13617,419,47225996,6789695,223.15,EU-West,simulated
+2026-10-30,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,24781,459,55628949,7692400,77.94,EU-West,simulated
+2026-10-30,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,18006,573,17566514,1193330,19.95,EU-West,simulated
+2026-10-31,ServiceNow KB AI,ServiceNow,now-llm-large,large,4821,150,15674773,2287402,74.47,EU-West,simulated
+2026-10-31,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,8200,163,19782196,2444387,26.87,EU-West,simulated
+2026-10-31,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,6133,188,6381008,427597,7.24,EU-West,simulated
+2026-11-01,ServiceNow KB AI,ServiceNow,now-llm-large,large,5134,151,16439572,2460226,78.84,EU-West,simulated
+2026-11-01,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,9040,192,18779418,2575224,26.25,EU-West,simulated
+2026-11-01,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,6075,195,6460121,416781,7.29,EU-West,simulated
+2026-11-02,ServiceNow KB AI,ServiceNow,now-llm-large,large,13723,385,46239135,6732513,219.51,EU-West,simulated
+2026-11-02,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,24577,507,58710653,6974258,78.94,EU-West,simulated
+2026-11-02,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17806,517,17187686,1108552,19.4,EU-West,simulated
+2026-11-03,ServiceNow KB AI,ServiceNow,now-llm-large,large,13939,423,48135064,6112982,217.76,EU-West,simulated
+2026-11-03,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,23129,490,52895579,6783991,72.57,EU-West,simulated
+2026-11-03,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,18123,513,17740192,1149034,20.04,EU-West,simulated
+2026-11-04,ServiceNow KB AI,ServiceNow,now-llm-large,large,13327,368,46106876,6566501,217.12,EU-West,simulated
+2026-11-04,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,25505,482,56699621,7611684,78.77,EU-West,simulated
+2026-11-04,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17238,529,16773799,1092218,18.96,EU-West,simulated
+2026-11-05,ServiceNow KB AI,ServiceNow,now-llm-large,large,14636,418,47391468,6758262,223.27,EU-West,simulated
+2026-11-05,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,23757,481,53948832,7842713,76.69,EU-West,simulated
+2026-11-05,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,16443,531,16606394,1046079,18.7,EU-West,simulated
+2026-11-06,ServiceNow KB AI,ServiceNow,now-llm-large,large,14016,433,48046971,6021178,216.4,EU-West,simulated
+2026-11-06,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,25222,504,60258080,7453910,81.87,EU-West,simulated
+2026-11-06,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17813,544,17131221,1201357,19.53,EU-West,simulated
+2026-11-07,ServiceNow KB AI,ServiceNow,now-llm-large,large,4948,153,16899786,2349272,78.89,EU-West,simulated
+2026-11-07,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,9150,187,21857868,2865458,30.17,EU-West,simulated
+2026-11-07,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,5768,171,5753816,394841,6.54,EU-West,simulated
+2026-11-08,ServiceNow KB AI,ServiceNow,now-llm-large,large,4536,132,15556180,1991174,70.56,EU-West,simulated
+2026-11-08,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,8169,164,19714114,2512054,27.0,EU-West,simulated
+2026-11-08,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,6344,200,6005855,440456,6.89,EU-West,simulated
+2026-11-09,ServiceNow KB AI,ServiceNow,now-llm-large,large,13830,435,47423161,6238050,217.13,EU-West,simulated
+2026-11-09,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,23273,500,49222800,7653090,71.42,EU-West,simulated
+2026-11-09,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17980,559,19070287,1275400,21.62,EU-West,simulated
+2026-11-10,ServiceNow KB AI,ServiceNow,now-llm-large,large,14546,427,50217088,6211012,225.18,EU-West,simulated
+2026-11-10,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,24945,495,57524475,7843651,80.27,EU-West,simulated
+2026-11-10,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17230,544,18167140,1065919,20.3,EU-West,simulated
+2026-11-11,ServiceNow KB AI,ServiceNow,now-llm-large,large,13279,368,46498733,6208584,214.0,EU-West,simulated
+2026-11-11,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,26448,505,55201669,8512446,79.89,EU-West,simulated
+2026-11-11,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,18114,526,17580496,1126619,19.83,EU-West,simulated
+2026-11-12,ServiceNow KB AI,ServiceNow,now-llm-large,large,14860,432,48963329,6436757,224.13,EU-West,simulated
+2026-11-12,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,26337,496,58661882,8278957,82.67,EU-West,simulated
+2026-11-12,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17661,568,17170985,1210809,19.59,EU-West,simulated
+2026-11-13,ServiceNow KB AI,ServiceNow,now-llm-large,large,13103,388,40451896,6056348,194.03,EU-West,simulated
+2026-11-13,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,24435,524,50732593,7322220,71.97,EU-West,simulated
+2026-11-13,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,16846,542,17537005,1040564,19.62,EU-West,simulated
+2026-11-14,ServiceNow KB AI,ServiceNow,now-llm-large,large,4999,151,17751860,2262200,80.4,EU-West,simulated
+2026-11-14,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,8539,162,18003117,2758436,26.0,EU-West,simulated
+2026-11-14,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,5907,182,5950314,395922,6.74,EU-West,simulated
+2026-11-15,ServiceNow KB AI,ServiceNow,now-llm-large,large,4483,141,14182055,1951398,65.96,EU-West,simulated
+2026-11-15,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,8770,163,20514802,2557879,27.93,EU-West,simulated
+2026-11-15,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,5680,180,5441332,353740,6.15,EU-West,simulated
+2026-11-16,ServiceNow KB AI,ServiceNow,now-llm-large,large,14759,408,51480004,6444938,231.78,EU-West,simulated
+2026-11-16,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,23332,448,49630231,7323574,70.87,EU-West,simulated
+2026-11-16,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,15710,435,16192322,993383,18.18,EU-West,simulated
+2026-11-17,ServiceNow KB AI,ServiceNow,now-llm-large,large,13479,383,41280997,6482138,201.63,EU-West,simulated
+2026-11-17,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,24904,518,55672179,7959610,78.76,EU-West,simulated
+2026-11-17,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,17036,479,16790766,1204506,19.2,EU-West,simulated
+2026-11-18,ServiceNow KB AI,ServiceNow,now-llm-large,large,12857,403,44903939,5973222,206.39,EU-West,simulated
+2026-11-18,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,24634,529,51394376,7512654,73.18,EU-West,simulated
+2026-11-18,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,16732,517,16455359,1176702,18.81,EU-West,simulated
+2026-11-19,ServiceNow KB AI,ServiceNow,now-llm-large,large,12923,362,43369967,5567561,196.92,EU-West,simulated
+2026-11-19,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,23907,488,54062379,7110924,74.68,EU-West,simulated
+2026-11-19,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,18345,553,17936008,1231194,20.4,EU-West,simulated
+2026-11-20,ServiceNow KB AI,ServiceNow,now-llm-large,large,12980,402,45236320,6154855,209.57,EU-West,simulated
+2026-11-20,ServiceNow LEAP,ServiceNow,now-llm-medium,medium,25867,536,55398885,7853949,78.18,EU-West,simulated
+2026-11-20,ServiceNow Duplicate Incidents,ServiceNow,now-llm-small,small,16262,475,15898893,1058865,18.02,EU-West,simulated

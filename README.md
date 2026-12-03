@@ -30,6 +30,9 @@ Open http://localhost:8080. No build step; open it through a server, not as a fi
 | `data/regions.json` | Grid intensity per hosting region (g CO₂e/kWh) |
 | `data/oceanv2.json` | **Real** usage of the oceanv2 agents (calls, tokens, cost per day and agent), from `scripts/import-oceanv2.py` |
 | `vendor/d3.min.js` | d3 v7, vendored so the page works offline |
+| `scripts/simulate-servicenow.py` | ServiceNow usage simulator: writes a usage CSV for scenarios (see `docs/usage-csv.md`) |
+| `scripts/import-usage.py` | Imports usage CSVs (simulator, ServiceNow export, other platforms) into `data/`; preview by default, `--apply` to write |
+| `data/import/` | Sample simulator output (baseline, matches today's data within about 1%) |
 | `scripts/build-artifact.py` | `npm run build:artifact`: single-file page in `dist/` for publishing as a Claude artifact |
 | `docs/` | Demo script, deck figures, and the comparison of energy coefficients with published figures |
 
@@ -50,6 +53,18 @@ cd /Users/opreaovidiu/Claude/greenlight-dimmer && python3 scripts/import-oceanv2
 
 The Nereus chat assistant is imported as `nereus-chat` from `public.chat_usage` (oceanv2 migration `20261203000012_usage_logging.sql`), together with cached input tokens. Calls, tokens and cost are measured; energy is estimated from output tokens (large class, 1.5 Wh per 1k × PUE 1.2) and CO₂e assumes US-East. These figures are shown in their own section and are not added to the simulated totals.
 
+## ServiceNow simulator and CSV import
+
+All platforms share one CSV format (one row per day and agent: calls, tokens, cost, model class, region), described in `docs/usage-csv.md`.
+
+```bash
+python3 scripts/simulate-servicenow.py --duplicates 0 --no-retry-loop --out data/import/sn-scenario.csv
+python3 scripts/import-usage.py data/import/sn-scenario.csv           # preview: old vs new per agent
+python3 scripts/import-usage.py data/import/sn-scenario.csv --apply   # write data/*.json
+```
+
+The agents in the CSV replace their rows; the others are kept. Without `--apply` nothing changes. After an apply, update the key figures in `CLAUDE.md` and the deck, or revert with `git checkout data/`. A real ServiceNow export in the same columns is imported the same way.
+
 ## ESRS E1 view
 
 - AI services run in the providers' data centres, so their emissions are reported as Scope 3, category 1 (purchased services), location-based.
@@ -65,5 +80,5 @@ The Nereus chat assistant is imported as `nereus-chat` from `public.chat_usage` 
 
 1. Replace `data/*.json` with real usage logs and billing exports (keep the same columns).
 2. Swap the coefficients for AI Energy Score / EcoLogits values once real token counts are in. Reviewed in `docs/energy-coefficients.md`: the current average (0.32 Wh per request) sits between Google's and OpenAI's published figures, so the data was left as is.
-3. Add a connector to ServiceNow (KB AI, LEAP, Duplicate Incidents first).
+3. Add a connector to ServiceNow (KB AI, LEAP, Duplicate Incidents first). The CSV format, simulator and import are ready; what is left is a script that pulls the AI usage logs through the REST Table API and writes that CSV (table name to confirm with the ServiceNow admin).
 4. ~~Add region / ESRS E1 reporting views.~~ Done: "Energy and emissions by region" and "ESRS E1 reporting view" (E1-3 to E1-6, CSV export). Renewable share and market-based emissions stay empty until the providers share that data.

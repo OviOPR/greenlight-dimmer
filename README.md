@@ -88,6 +88,18 @@ The published version is a single page built with `npm run build:artifact` (`dis
 
 ---
 
+## Use it as an AI skill (APM)
+
+The same method ships as an [APM](https://microsoft.github.io/apm/) skill for Claude Code, GitHub Copilot and OpenCode. Your assistant learns to estimate the energy and CO₂e of AI agents from a usage CSV, find anomalies, rank reductions and prepare ESRS E1 datapoints.
+
+```bash
+apm install https://assets.engine.capgemini.com/engine_ooprea/greenlight_dimmer
+```
+
+Add `--target claude` (or `copilot`, `opencode`) if no assistant is detected. Then ask, for example: *"How much energy did our AI agents use last quarter?"* with your usage CSV. The skill lives in `.apm/skills/greenlight-dimmer/`: instructions, the `estimate.py` script (Python 3, standard library only), the methodology, the reduction levers and a CSV template.
+
+---
+
 ## Bring your own data
 
 All platforms share one CSV format: one row per day and agent, with calls, tokens, cost, model class and region. See [docs/usage-csv.md](docs/usage-csv.md).
@@ -129,6 +141,7 @@ The agents in the CSV replace their rows; the others stay. Without `--apply` not
 | `data/` | Daily usage, totals, recommendations, ServiceNow volumes, regions, energy models, provider mix, oceanv2 usage |
 | `scripts/` | Simulator, CSV import, energy coefficients, oceanv2 import, artifact build |
 | `docs/` | CSV format, demo script, deck figures, energy coefficients, screenshots |
+| `apm.yml` · `.apm/skills/greenlight-dimmer/` | The APM skill: instructions, estimator script, methodology, reduction levers |
 
 Charts keep their `data-source` and `data-field` marks, so the page can move back into a Claude dashboard.
 

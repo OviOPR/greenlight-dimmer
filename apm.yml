@@ -1,0 +1,10 @@
+name: greenlight-dimmer
+version: 1.0.0
+description: "Turn AI down, not off: estimate AI agents' energy and CO2e, cut it, report ESRS E1"
+author: OviOPR, Capgemini Engineering
+targets:
+  - claude
+  - copilot
+  - opencode
+includes:
+  - .apm/skills/greenlight-dimmer/

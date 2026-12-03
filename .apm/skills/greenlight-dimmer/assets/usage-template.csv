@@ -1,0 +1,3 @@
+date,agent,platform,model,model_class,calls,retries,tokens_in,tokens_out,cost_eur,region,source
+2026-11-20,ServiceNow KB AI,ServiceNow,now-llm-large,large,13870,416,45700000,6420000,214.10,EU-West,servicenow-export
+2026-11-20,Claude – Code Review,Claude,claude-sonnet-5-5,large,1200,24,9600000,840000,38.90,EU-West,billing-export

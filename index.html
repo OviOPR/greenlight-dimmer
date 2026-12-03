@@ -30,6 +30,9 @@
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
 <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></symbol>
 <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
 </defs></svg>
 
   <div class="em-head">
@@ -174,13 +177,39 @@
     <p>Live pilot (oceanv2): model calls, tokens, cost and run status are real, read from the agent_runs and agent_steps tables of the oceanv2 database with scripts/import-oceanv2.py. Steps are summed rather than runs, because a parent run's cost includes its sub-agents. Energy is estimated as output tokens × 1.5 Wh per 1,000 (large model class) × PUE 1.2. Output tokens are used because most input is served from the prompt cache; cached input is now logged too and kept in data/oceanv2.json. The Nereus chat assistant appears as nereus-chat once questions are logged (counts and cost only, no text). CO₂e assumes the model is served from US-East.</p>
     <p>The figures are estimates, not direct measurements, because SaaS providers do not publish real energy consumption.</p>
   </details>
+
+  <button type="button" class="ai-fab" id="ai-fab" aria-expanded="false" aria-controls="ai-panel"><svg class="ic"><use href="#i-chat"/></svg>Ask the data</button>
+  <section class="ai-panel" id="ai-panel" role="dialog" aria-labelledby="ai-title" hidden>
+    <div class="ai-head">
+      <div class="em-chip c-green"><svg class="ic"><use href="#i-leaf"/></svg></div>
+      <div><h2 id="ai-title">Ask the data</h2><p>Where a number comes from, what it means, how it is calculated, ESRS E1.</p></div>
+      <button type="button" class="ai-icon" id="ai-close" aria-label="Close the assistant"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="ai-log" id="ai-log" aria-live="polite">
+      <div class="ai-msg ai-assistant"><p>Ask me about any number on this page. I answer from the dashboard's own data and say whether a figure is simulated, measured or estimated.</p></div>
+    </div>
+    <div class="ai-chips" id="ai-chips">
+      <button type="button">How is the 1,493 kWh calculated?</button>
+      <button type="button">Where does the oceanv2 data come from?</button>
+      <button type="button">Why are AI services Scope 3 under ESRS E1?</button>
+      <button type="button">Ce înseamnă E1-5 și E1-6 pentru noi?</button>
+    </div>
+    <p class="ai-note" id="ai-note" hidden></p>
+    <form class="ai-form" id="ai-form">
+      <label class="ai-sr" for="ai-input">Your question</label>
+      <textarea id="ai-input" rows="2" placeholder="Ask about the data…" maxlength="2000"></textarea>
+      <button type="submit" class="ai-icon ai-go" id="ai-send" aria-label="Send"><svg class="ic"><use href="#i-send"/></svg></button>
+      <button type="button" class="em-btn" id="ai-stop" hidden>Stop</button>
+    </form>
+    <p class="ai-foot">Answers use your Claude account and can be wrong. Figures are estimates; the fleet data is simulated.</p>
+  </section>
 </div>
 <script src="vendor/d3.min.js"></script>
 <script src="src/dash-runtime.js"></script>
 <script>
 // Load the datasets, then run the dashboard code.
 dash.load({daily:'data/daily.json',totals:'data/totals.json',recs:'data/recs.json',scale:'data/scale.json',regions:'data/regions.json',oceanv2:'data/oceanv2.json'})
-  .then(()=>{const s=document.createElement('script');s.src='src/dashboard.js';document.body.appendChild(s);});
+  .then(()=>{const s=document.createElement('script');s.src='src/dashboard.js';s.onload=()=>{const a=document.createElement('script');a.src='src/assistant.js';document.body.appendChild(a);};document.body.appendChild(s);});
 </script>
 </body>
 </html>

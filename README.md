@@ -48,7 +48,7 @@ cd "/Users/opreaovidiu/ocean 2" && corepack pnpm db:start   # local oceanv2 data
 cd /Users/opreaovidiu/Claude/greenlight-dimmer && python3 scripts/import-oceanv2.py
 ```
 
-Calls, tokens and cost are measured; energy is estimated from output tokens (large class, 1.5 Wh per 1k × PUE 1.2) and CO₂e assumes US-East. These figures are shown in their own section and are not added to the simulated totals.
+The Nereus chat assistant is imported as `nereus-chat` from `public.chat_usage` (oceanv2 migration `20261203000012_usage_logging.sql`), together with cached input tokens. Calls, tokens and cost are measured; energy is estimated from output tokens (large class, 1.5 Wh per 1k × PUE 1.2) and CO₂e assumes US-East. These figures are shown in their own section and are not added to the simulated totals.
 
 ## ESRS E1 view
 

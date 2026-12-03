@@ -1,0 +1,631 @@
+date,agent,platform,model_class,calls,retries,tokens_in,tokens_out,cost_eur,region
+2026-08-23,ServiceNow KB AI,ServiceNow,large,4761,143,15692256,2206723,73.56,EU-West
+2026-08-23,ServiceNow LEAP,ServiceNow,medium,8261,165,18537684,2527866,25.78,EU-West
+2026-08-23,ServiceNow Duplicate Incidents,ServiceNow,small,6452,323,6097140,406476,6.95,EU-West
+2026-08-23,Claude – Code Review,Claude,large,228,5,1511640,209304,7.05,US-East
+2026-08-23,Claude – Customer Q&A,Claude,medium,528,11,807840,215424,1.5,EU-West
+2026-08-23,GPT – Reporting,GPT,large,171,7,924768,213408,5.34,US-East
+2026-08-23,Copilot – M365 Summaries,Copilot,large,715,21,2209350,368225,11.05,EU-West
+2026-08-24,ServiceNow KB AI,ServiceNow,large,14016,420,46196736,6496416,216.55,EU-West
+2026-08-24,ServiceNow LEAP,ServiceNow,medium,23149,463,51946356,7083594,72.25,EU-West
+2026-08-24,ServiceNow Duplicate Incidents,ServiceNow,small,17808,890,16828560,1121904,19.18,EU-West
+2026-08-24,Claude – Code Review,Claude,large,651,13,4337710,597618,20.18,US-East
+2026-08-24,Claude – Customer Q&A,Claude,medium,1401,28,2143530,571608,3.99,EU-West
+2026-08-24,GPT – Reporting,GPT,large,790,32,4272320,985920,24.65,US-East
+2026-08-24,Copilot – M365 Summaries,Copilot,large,2315,69,7153350,1192225,35.77,EU-West
+2026-08-25,ServiceNow KB AI,ServiceNow,large,13157,395,43365472,6098269,203.28,EU-West
+2026-08-25,ServiceNow LEAP,ServiceNow,medium,23892,478,53613648,7310952,74.57,EU-West
+2026-08-25,ServiceNow Duplicate Incidents,ServiceNow,small,18367,918,17356815,1157121,19.79,EU-West
+2026-08-25,Claude – Code Review,Claude,large,750,15,5022225,688500,23.33,US-East
+2026-08-25,Claude – Customer Q&A,Claude,medium,1518,30,2322540,619344,4.32,EU-West
+2026-08-25,GPT – Reporting,GPT,large,491,20,2655328,612768,15.32,US-East
+2026-08-25,Copilot – M365 Summaries,Copilot,large,2367,71,7314030,1219005,36.57,EU-West
+2026-08-26,ServiceNow KB AI,ServiceNow,large,12984,390,42795264,6018084,200.6,EU-West
+2026-08-26,ServiceNow LEAP,ServiceNow,medium,26433,529,59315652,8088498,82.5,EU-West
+2026-08-26,ServiceNow Duplicate Incidents,ServiceNow,small,17394,870,16437330,1095822,18.74,EU-West
+2026-08-26,Claude – Code Review,Claude,large,660,13,4441437,605880,20.59,US-East
+2026-08-26,Claude – Customer Q&A,Claude,medium,1408,28,2154240,574464,4.01,EU-West
+2026-08-26,GPT – Reporting,GPT,large,484,19,2617472,604032,15.1,US-East
+2026-08-26,Copilot – M365 Summaries,Copilot,large,2311,69,7140990,1190165,35.7,EU-West
+2026-08-27,ServiceNow KB AI,ServiceNow,large,13284,399,43784064,6157134,205.24,EU-West
+2026-08-27,ServiceNow LEAP,ServiceNow,medium,25326,507,56831544,7749756,79.05,EU-West
+2026-08-27,ServiceNow Duplicate Incidents,ServiceNow,small,18400,920,17388000,1159200,19.82,EU-West
+2026-08-27,Claude – Code Review,Claude,large,685,14,4632381,628830,21.44,US-East
+2026-08-27,Claude – Customer Q&A,Claude,medium,1511,30,2311830,616488,4.3,EU-West
+2026-08-27,GPT – Reporting,GPT,large,465,19,2514720,580320,14.51,US-East
+2026-08-27,Copilot – M365 Summaries,Copilot,large,2044,61,6315960,1052660,31.58,EU-West
+2026-08-28,ServiceNow KB AI,ServiceNow,large,13341,400,43971936,6183553,206.12,EU-West
+2026-08-28,ServiceNow LEAP,ServiceNow,medium,25721,514,57717924,7870626,80.28,EU-West
+2026-08-28,ServiceNow Duplicate Incidents,ServiceNow,small,17791,890,16812495,1120833,19.17,EU-West
+2026-08-28,Claude – Code Review,Claude,large,679,14,4614314,623322,21.32,US-East
+2026-08-28,Claude – Customer Q&A,Claude,medium,1520,30,2325600,620160,4.33,EU-West
+2026-08-28,GPT – Reporting,GPT,large,496,20,2682368,619008,15.48,US-East
+2026-08-28,Copilot – M365 Summaries,Copilot,large,2129,64,6578610,1096435,32.89,EU-West
+2026-08-29,ServiceNow KB AI,ServiceNow,large,5130,154,16908480,2377755,79.26,EU-West
+2026-08-29,ServiceNow LEAP,ServiceNow,medium,9028,181,20258832,2762568,28.18,EU-West
+2026-08-29,ServiceNow Duplicate Incidents,ServiceNow,small,6042,302,5709690,380646,6.51,EU-West
+2026-08-29,Claude – Code Review,Claude,large,247,5,1686738,226746,7.78,US-East
+2026-08-29,Claude – Customer Q&A,Claude,medium,527,11,806310,215016,1.5,EU-West
+2026-08-29,GPT – Reporting,GPT,large,185,7,1000480,230880,5.77,US-East
+2026-08-29,Copilot – M365 Summaries,Copilot,large,798,24,2465820,410970,12.33,EU-West
+2026-08-30,ServiceNow KB AI,ServiceNow,large,4733,142,15599968,2193745,73.12,EU-West
+2026-08-30,ServiceNow LEAP,ServiceNow,medium,9422,188,21142968,2883132,29.41,EU-West
+2026-08-30,ServiceNow Duplicate Incidents,ServiceNow,small,5915,296,5589675,372645,6.37,EU-West
+2026-08-30,Claude – Code Review,Claude,large,241,5,1653754,221238,7.62,US-East
+2026-08-30,Claude – Customer Q&A,Claude,medium,546,11,835379,222767,1.55,EU-West
+2026-08-30,GPT – Reporting,GPT,large,165,7,892320,205920,5.15,US-East
+2026-08-30,Copilot – M365 Summaries,Copilot,large,768,23,2373120,395520,11.87,EU-West
+2026-08-31,ServiceNow KB AI,ServiceNow,large,12967,389,42739232,6010204,200.34,EU-West
+2026-08-31,ServiceNow LEAP,ServiceNow,medium,25672,513,57607968,7855632,80.13,EU-West
+2026-08-31,ServiceNow Duplicate Incidents,ServiceNow,small,18761,938,17729145,1181943,20.21,EU-West
+2026-08-31,Claude – Code Review,Claude,large,708,14,4881801,649944,22.44,US-East
+2026-08-31,Claude – Customer Q&A,Claude,medium,1590,32,2432700,648720,4.52,EU-West
+2026-08-31,GPT – Reporting,GPT,large,776,31,4196608,968448,24.21,US-East
+2026-08-31,Copilot – M365 Summaries,Copilot,large,2268,68,7008120,1168020,35.04,EU-West
+2026-09-01,ServiceNow KB AI,ServiceNow,large,14211,426,46839456,6586798,219.56,EU-West
+2026-09-01,ServiceNow LEAP,ServiceNow,medium,25319,506,56815836,7747614,79.03,EU-West
+2026-09-01,ServiceNow Duplicate Incidents,ServiceNow,small,17873,894,16889985,1125999,19.25,EU-West
+2026-09-01,Claude – Code Review,Claude,large,738,15,5113122,677484,23.47,US-East
+2026-09-01,Claude – Customer Q&A,Claude,medium,1606,32,2457180,655248,4.57,EU-West
+2026-09-01,GPT – Reporting,GPT,large,497,20,2687776,620256,15.51,US-East
+2026-09-01,Copilot – M365 Summaries,Copilot,large,2257,68,6974130,1162355,34.87,EU-West
+2026-09-02,ServiceNow KB AI,ServiceNow,large,13015,390,42897440,6032452,201.08,EU-West
+2026-09-02,ServiceNow LEAP,ServiceNow,medium,25805,516,57906420,7896330,80.54,EU-West
+2026-09-02,ServiceNow Duplicate Incidents,ServiceNow,small,18423,921,17409735,1160649,19.85,EU-West
+2026-09-02,Claude – Code Review,Claude,large,755,15,5255932,693090,24.08,US-East
+2026-09-02,Claude – Customer Q&A,Claude,medium,1577,32,2412810,643416,4.49,EU-West
+2026-09-02,GPT – Reporting,GPT,large,482,19,2606656,601536,15.04,US-East
+2026-09-02,Copilot – M365 Summaries,Copilot,large,2159,65,6671310,1111885,33.36,EU-West
+2026-09-03,ServiceNow KB AI,ServiceNow,large,14377,431,47386592,6663739,222.12,EU-West
+2026-09-03,ServiceNow LEAP,ServiceNow,medium,23090,462,51813960,7065540,72.07,EU-West
+2026-09-03,ServiceNow Duplicate Incidents,ServiceNow,small,17889,894,16905105,1127007,19.27,EU-West
+2026-09-03,Claude – Code Review,Claude,large,662,13,4630458,607716,21.18,US-East
+2026-09-03,Claude – Customer Q&A,Claude,medium,1408,28,2154240,574464,4.01,EU-West
+2026-09-03,GPT – Reporting,GPT,large,464,19,2509312,579072,14.48,US-East
+2026-09-03,Copilot – M365 Summaries,Copilot,large,2294,69,7088460,1181410,35.44,EU-West
+2026-09-04,ServiceNow KB AI,ServiceNow,large,13169,395,43405024,6103831,203.46,EU-West
+2026-09-04,ServiceNow LEAP,ServiceNow,medium,23990,480,53833560,7340940,74.88,EU-West
+2026-09-04,ServiceNow Duplicate Incidents,ServiceNow,small,17685,884,16712325,1114155,19.05,EU-West
+2026-09-04,Claude – Code Review,Claude,large,741,15,5207599,680238,23.79,US-East
+2026-09-04,Claude – Customer Q&A,Claude,medium,1399,28,2140470,570792,3.98,EU-West
+2026-09-04,GPT – Reporting,GPT,large,495,20,2676960,617760,15.44,US-East
+2026-09-04,Copilot – M365 Summaries,Copilot,large,2217,67,6850530,1141755,34.25,EU-West
+2026-09-05,ServiceNow KB AI,ServiceNow,large,5200,156,17139200,2410200,80.34,EU-West
+2026-09-05,ServiceNow LEAP,ServiceNow,medium,9196,184,20635824,2813976,28.7,EU-West
+2026-09-05,ServiceNow Duplicate Incidents,ServiceNow,small,6666,333,6299370,419958,7.18,EU-West
+2026-09-05,Claude – Code Review,Claude,large,236,5,1666384,216648,7.6,US-East
+2026-09-05,Claude – Customer Q&A,Claude,medium,517,10,791010,210936,1.47,EU-West
+2026-09-05,GPT – Reporting,GPT,large,171,7,924768,213408,5.34,US-East
+2026-09-05,Copilot – M365 Summaries,Copilot,large,817,25,2524530,420755,12.62,EU-West
+2026-09-06,ServiceNow KB AI,ServiceNow,large,5258,158,17330368,2437083,81.24,EU-West
+2026-09-06,ServiceNow LEAP,ServiceNow,medium,8261,165,18537684,2527866,25.78,EU-West
+2026-09-06,ServiceNow Duplicate Incidents,ServiceNow,small,5973,299,5644485,376299,6.43,EU-West
+2026-09-06,Claude – Code Review,Claude,large,234,5,1660019,214812,7.56,US-East
+2026-09-06,Claude – Customer Q&A,Claude,medium,502,10,768060,204816,1.43,EU-West
+2026-09-06,GPT – Reporting,GPT,large,174,7,940992,217152,5.43,US-East
+2026-09-06,Copilot – M365 Summaries,Copilot,large,780,23,2410200,401700,12.05,EU-West
+2026-09-07,ServiceNow KB AI,ServiceNow,large,13468,404,44390528,6242418,208.08,EU-West
+2026-09-07,ServiceNow LEAP,ServiceNow,medium,23016,460,51647904,7042896,71.84,EU-West
+2026-09-07,ServiceNow Duplicate Incidents,ServiceNow,small,17766,888,16788870,1119258,19.14,EU-West
+2026-09-07,Claude – Code Review,Claude,large,685,14,4882166,628830,22.19,US-East
+2026-09-07,Claude – Customer Q&A,Claude,medium,1515,30,2317950,618120,4.31,EU-West
+2026-09-07,GPT – Reporting,GPT,large,857,34,4634656,1069536,26.74,US-East
+2026-09-07,Copilot – M365 Summaries,Copilot,large,2267,68,7005030,1167505,35.03,EU-West
+2026-09-08,ServiceNow KB AI,ServiceNow,large,14034,421,46256064,6504759,216.83,EU-West
+2026-09-08,ServiceNow LEAP,ServiceNow,medium,25470,509,57154680,7793820,79.5,EU-West
+2026-09-08,ServiceNow Duplicate Incidents,ServiceNow,small,18507,925,17489115,1165941,19.94,EU-West
+2026-09-08,Claude – Code Review,Claude,large,650,13,4654260,596700,21.12,US-East
+2026-09-08,Claude – Customer Q&A,Claude,medium,1595,32,2440350,650760,4.54,EU-West
+2026-09-08,GPT – Reporting,GPT,large,522,21,2822976,651456,16.29,US-East
+2026-09-08,Copilot – M365 Summaries,Copilot,large,2331,70,7202789,1200465,36.01,EU-West
+2026-09-09,ServiceNow KB AI,ServiceNow,large,14667,440,48342432,6798154,226.61,EU-West
+2026-09-09,ServiceNow LEAP,ServiceNow,medium,24569,491,55132836,7518114,76.68,EU-West
+2026-09-09,ServiceNow Duplicate Incidents,ServiceNow,small,17709,885,16735005,1115667,19.08,EU-West
+2026-09-09,Claude – Code Review,Claude,large,655,13,4711775,601290,21.35,US-East
+2026-09-09,Claude – Customer Q&A,Claude,medium,1532,31,2343960,625056,4.36,EU-West
+2026-09-09,GPT – Reporting,GPT,large,464,19,2509312,579072,14.48,US-East
+2026-09-09,Copilot – M365 Summaries,Copilot,large,2047,61,6325230,1054205,31.63,EU-West
+2026-09-10,ServiceNow KB AI,ServiceNow,large,13347,400,43991712,6186334,206.21,EU-West
+2026-09-10,ServiceNow LEAP,ServiceNow,medium,23649,473,53068356,7236594,73.81,EU-West
+2026-09-10,ServiceNow Duplicate Incidents,ServiceNow,small,17539,877,16574355,1104957,18.89,EU-West
+2026-09-10,Claude – Code Review,Claude,large,649,13,4690128,595782,21.22,US-East
+2026-09-10,Claude – Customer Q&A,Claude,medium,1380,28,2111400,563040,3.93,EU-West
+2026-09-10,GPT – Reporting,GPT,large,472,19,2552576,589056,14.73,US-East
+2026-09-10,Copilot – M365 Summaries,Copilot,large,2059,62,6362310,1060385,31.81,EU-West
+2026-09-11,ServiceNow KB AI,ServiceNow,large,13694,411,45135424,6347169,211.57,EU-West
+2026-09-11,ServiceNow LEAP,ServiceNow,medium,23102,462,51840888,7069212,72.11,EU-West
+2026-09-11,ServiceNow Duplicate Incidents,ServiceNow,small,19078,954,18028710,1201914,20.55,EU-West
+2026-09-11,Claude – Code Review,Claude,large,712,14,5169013,653616,23.35,US-East
+2026-09-11,Claude – Customer Q&A,Claude,medium,1415,28,2164950,577320,4.03,EU-West
+2026-09-11,GPT – Reporting,GPT,large,480,19,2595840,599040,14.98,US-East
+2026-09-11,Copilot – M365 Summaries,Copilot,large,2146,64,6631140,1105190,33.16,EU-West
+2026-09-12,ServiceNow KB AI,ServiceNow,large,4793,144,15797728,2221555,74.05,EU-West
+2026-09-12,ServiceNow LEAP,ServiceNow,medium,8221,164,18447924,2515626,25.66,EU-West
+2026-09-12,ServiceNow Duplicate Incidents,ServiceNow,small,6651,333,6285195,419013,7.17,EU-West
+2026-09-12,Claude – Code Review,Claude,large,264,5,1925352,242352,8.68,US-East
+2026-09-12,Claude – Customer Q&A,Claude,medium,522,10,798660,212976,1.49,EU-West
+2026-09-12,GPT – Reporting,GPT,large,174,7,940992,217152,5.43,US-East
+2026-09-12,Copilot – M365 Summaries,Copilot,large,718,22,2218620,369770,11.09,EU-West
+2026-09-13,ServiceNow KB AI,ServiceNow,large,4588,138,15122048,2126538,70.88,EU-West
+2026-09-13,ServiceNow LEAP,ServiceNow,medium,8529,171,19139076,2609874,26.62,EU-West
+2026-09-13,ServiceNow Duplicate Incidents,ServiceNow,small,6062,303,5728590,381906,6.53,EU-West
+2026-09-13,Claude – Code Review,Claude,large,257,5,1882820,235926,8.48,US-East
+2026-09-13,Claude – Customer Q&A,Claude,medium,496,10,758880,202368,1.41,EU-West
+2026-09-13,GPT – Reporting,GPT,large,161,6,870688,200928,5.02,US-East
+2026-09-13,Copilot – M365 Summaries,Copilot,large,825,25,2549250,424875,12.75,EU-West
+2026-09-14,ServiceNow KB AI,ServiceNow,large,14063,422,46351648,6518200,217.27,EU-West
+2026-09-14,ServiceNow LEAP,ServiceNow,medium,23586,472,52926984,7217316,73.62,EU-West
+2026-09-14,ServiceNow Duplicate Incidents,ServiceNow,small,18124,906,17127180,1141812,19.52,EU-West
+2026-09-14,Claude – Code Review,Claude,large,647,13,4761467,593946,21.41,US-East
+2026-09-14,Claude – Customer Q&A,Claude,medium,1506,30,2304180,614448,4.29,EU-West
+2026-09-14,GPT – Reporting,GPT,large,861,34,4656288,1074528,26.86,US-East
+2026-09-14,Copilot – M365 Summaries,Copilot,large,2327,70,7190430,1198405,35.95,EU-West
+2026-09-15,ServiceNow KB AI,ServiceNow,large,14439,433,47590944,6692476,223.08,EU-West
+2026-09-15,ServiceNow LEAP,ServiceNow,medium,24044,481,53954736,7357464,75.05,EU-West
+2026-09-15,ServiceNow Duplicate Incidents,ServiceNow,small,17616,881,16647120,1109808,18.98,EU-West
+2026-09-15,Claude – Code Review,Claude,large,662,13,4893801,607716,21.97,US-East
+2026-09-15,Claude – Customer Q&A,Claude,medium,1565,31,2394450,638520,4.45,EU-West
+2026-09-15,GPT – Reporting,GPT,large,502,20,2714816,626496,15.66,US-East
+2026-09-15,Copilot – M365 Summaries,Copilot,large,2298,69,7100820,1183470,35.5,EU-West
+2026-09-16,ServiceNow KB AI,ServiceNow,large,13618,409,44884928,6311943,210.4,EU-West
+2026-09-16,ServiceNow LEAP,ServiceNow,medium,23892,478,53613648,7310952,74.57,EU-West
+2026-09-16,ServiceNow Duplicate Incidents,ServiceNow,small,18897,945,17857665,1190511,20.36,EU-West
+2026-09-16,Claude – Code Review,Claude,large,754,15,5598902,692172,25.1,US-East
+2026-09-16,Claude – Customer Q&A,Claude,medium,1584,32,2423520,646272,4.51,EU-West
+2026-09-16,GPT – Reporting,GPT,large,524,21,2833792,653952,16.35,US-East
+2026-09-16,Copilot – M365 Summaries,Copilot,large,2312,69,7144080,1190680,35.72,EU-West
+2026-09-17,ServiceNow KB AI,ServiceNow,large,14537,436,47913952,6737899,224.6,EU-West
+2026-09-17,ServiceNow LEAP,ServiceNow,medium,23906,478,53645064,7315236,74.62,EU-West
+2026-09-17,ServiceNow Duplicate Incidents,ServiceNow,small,18050,902,17057250,1137150,19.45,EU-West
+2026-09-17,Claude – Code Review,Claude,large,683,14,5094326,626994,22.81,US-East
+2026-09-17,Claude – Customer Q&A,Claude,medium,1386,28,2120580,565488,3.94,EU-West
+2026-09-17,GPT – Reporting,GPT,large,462,18,2498496,576576,14.41,US-East
+2026-09-17,Copilot – M365 Summaries,Copilot,large,2122,64,6556980,1092830,32.78,EU-West
+2026-09-18,ServiceNow KB AI,ServiceNow,large,13460,404,44364160,6238710,207.96,EU-West
+2026-09-18,ServiceNow LEAP,ServiceNow,medium,25770,515,57827880,7885620,80.43,EU-West
+2026-09-18,ServiceNow Duplicate Incidents,ServiceNow,small,19314,966,18251730,1216782,20.81,EU-West
+2026-09-18,Claude – Code Review,Claude,large,694,14,5199378,637092,23.24,US-East
+2026-09-18,Claude – Customer Q&A,Claude,medium,1604,32,2454120,654432,4.56,EU-West
+2026-09-18,GPT – Reporting,GPT,large,539,22,2914912,672672,16.82,US-East
+2026-09-18,Copilot – M365 Summaries,Copilot,large,2360,71,7292400,1215400,36.46,EU-West
+2026-09-19,ServiceNow KB AI,ServiceNow,large,4793,144,15797728,2221555,74.05,EU-West
+2026-09-19,ServiceNow LEAP,ServiceNow,medium,8358,167,18755352,2557548,26.09,EU-West
+2026-09-19,ServiceNow Duplicate Incidents,ServiceNow,small,6024,301,5692680,379512,6.49,EU-West
+2026-09-19,Claude – Code Review,Claude,large,233,5,1753336,213894,7.83,US-East
+2026-09-19,Claude – Customer Q&A,Claude,medium,500,10,765000,204000,1.42,EU-West
+2026-09-19,GPT – Reporting,GPT,large,178,7,962624,222144,5.55,US-East
+2026-09-19,Copilot – M365 Summaries,Copilot,large,819,25,2530710,421785,12.65,EU-West
+2026-09-20,ServiceNow KB AI,ServiceNow,large,5166,155,17027136,2394441,79.81,EU-West
+2026-09-20,ServiceNow LEAP,ServiceNow,medium,8721,174,19569924,2668626,27.22,EU-West
+2026-09-20,ServiceNow Duplicate Incidents,ServiceNow,small,6454,323,6099030,406602,6.95,EU-West
+2026-09-20,Claude – Code Review,Claude,large,256,5,1934899,235008,8.62,US-East
+2026-09-20,Claude – Customer Q&A,Claude,medium,490,10,749700,199920,1.39,EU-West
+2026-09-20,GPT – Reporting,GPT,large,179,7,968032,223392,5.58,US-East
+2026-09-20,Copilot – M365 Summaries,Copilot,large,820,25,2533800,422300,12.67,EU-West
+2026-09-21,ServiceNow KB AI,ServiceNow,large,14632,439,48227072,6781932,226.06,EU-West
+2026-09-21,ServiceNow LEAP,ServiceNow,medium,26000,520,58344000,7956000,81.15,EU-West
+2026-09-21,ServiceNow Duplicate Incidents,ServiceNow,small,17936,897,16949520,1129968,19.32,EU-West
+2026-09-21,Claude – Code Review,Claude,large,663,13,5033065,608634,22.4,US-East
+2026-09-21,Claude – Customer Q&A,Claude,medium,1569,31,2400570,640152,4.47,EU-West
+2026-09-21,GPT – Reporting,GPT,large,778,31,4207424,970944,24.27,US-East
+2026-09-21,Copilot – M365 Summaries,Copilot,large,2305,69,7122450,1187075,35.61,EU-West
+2026-09-22,ServiceNow KB AI,ServiceNow,large,15056,452,49624576,6978456,232.62,EU-West
+2026-09-22,ServiceNow LEAP,ServiceNow,medium,24583,492,55164252,7522398,76.73,EU-West
+2026-09-22,ServiceNow Duplicate Incidents,ServiceNow,small,17715,886,16740675,1116045,19.08,EU-West
+2026-09-22,Claude – Code Review,Claude,large,750,15,5718374,688500,25.42,US-East
+2026-09-22,Claude – Customer Q&A,Claude,medium,1553,31,2376090,633624,4.42,EU-West
+2026-09-22,GPT – Reporting,GPT,large,473,19,2557984,590304,14.76,US-East
+2026-09-22,Copilot – M365 Summaries,Copilot,large,2068,62,6390120,1065020,31.95,EU-West
+2026-09-23,ServiceNow KB AI,ServiceNow,large,13218,397,43566528,6126543,204.22,EU-West
+2026-09-23,ServiceNow LEAP,ServiceNow,medium,26619,532,59733036,8145414,83.08,EU-West
+2026-09-23,ServiceNow Duplicate Incidents,ServiceNow,small,18882,944,17843490,1189566,20.34,EU-West
+2026-09-23,Claude – Code Review,Claude,large,660,13,5054049,605880,22.43,US-East
+2026-09-23,Claude – Customer Q&A,Claude,medium,1578,32,2414340,643824,4.49,EU-West
+2026-09-23,GPT – Reporting,GPT,large,538,22,2909504,671424,16.79,US-East
+2026-09-23,Copilot – M365 Summaries,Copilot,large,2255,68,6967950,1161325,34.84,EU-West
+2026-09-24,ServiceNow KB AI,ServiceNow,large,13664,410,45036544,6333264,211.11,EU-West
+2026-09-24,ServiceNow LEAP,ServiceNow,medium,25194,504,56535336,7709364,78.64,EU-West
+2026-09-24,ServiceNow Duplicate Incidents,ServiceNow,small,16937,847,16005465,1067031,18.25,EU-West
+2026-09-24,Claude – Code Review,Claude,large,645,13,4960565,592110,21.99,US-East
+2026-09-24,Claude – Customer Q&A,Claude,medium,1613,32,2467890,658104,4.59,EU-West
+2026-09-24,GPT – Reporting,GPT,large,511,20,2763488,637728,15.94,US-East
+2026-09-24,Copilot – M365 Summaries,Copilot,large,2209,66,6825810,1137635,34.13,EU-West
+2026-09-25,ServiceNow KB AI,ServiceNow,large,14971,449,49344416,6939058,231.3,EU-West
+2026-09-25,ServiceNow LEAP,ServiceNow,medium,24735,495,55505340,7568910,77.2,EU-West
+2026-09-25,ServiceNow Duplicate Incidents,ServiceNow,small,19070,954,18021150,1201410,20.54,EU-West
+2026-09-25,Claude – Code Review,Claude,large,736,15,5684827,675648,25.16,US-East
+2026-09-25,Claude – Customer Q&A,Claude,medium,1430,29,2187900,583440,4.07,EU-West
+2026-09-25,GPT – Reporting,GPT,large,480,19,2595840,599040,14.98,US-East
+2026-09-25,Copilot – M365 Summaries,Copilot,large,2127,64,6572430,1095405,32.86,EU-West
+2026-09-26,ServiceNow KB AI,ServiceNow,large,4696,141,15478016,2176596,72.55,EU-West
+2026-09-26,ServiceNow LEAP,ServiceNow,medium,8871,177,19906524,2714526,27.69,EU-West
+2026-09-26,ServiceNow Duplicate Incidents,ServiceNow,small,6057,303,5723865,381591,6.53,EU-West
+2026-09-26,Claude – Code Review,Claude,large,241,5,1869461,221238,8.26,US-East
+2026-09-26,Claude – Customer Q&A,Claude,medium,494,10,755820,201552,1.41,EU-West
+2026-09-26,GPT – Reporting,GPT,large,186,7,1005888,232128,5.8,US-East
+2026-09-26,Copilot – M365 Summaries,Copilot,large,751,23,2320590,386765,11.6,EU-West
+2026-09-27,ServiceNow KB AI,ServiceNow,large,4867,146,16041632,2255854,75.2,EU-West
+2026-09-27,ServiceNow LEAP,ServiceNow,medium,8866,177,19895304,2712996,27.67,EU-West
+2026-09-27,ServiceNow Duplicate Incidents,ServiceNow,small,6707,335,6338115,422541,7.23,EU-West
+2026-09-27,Claude – Code Review,Claude,large,241,5,1877450,221238,8.29,US-East
+2026-09-27,Claude – Customer Q&A,Claude,medium,560,11,856800,228480,1.59,EU-West
+2026-09-27,GPT – Reporting,GPT,large,175,7,946400,218400,5.46,US-East
+2026-09-27,Copilot – M365 Summaries,Copilot,large,773,23,2388570,398095,11.94,EU-West
+2026-09-28,ServiceNow KB AI,ServiceNow,large,14052,422,46315392,6513102,217.1,EU-West
+2026-09-28,ServiceNow LEAP,ServiceNow,medium,23074,461,51778056,7060644,72.02,EU-West
+2026-09-28,ServiceNow Duplicate Incidents,ServiceNow,small,17827,891,16846515,1123101,19.21,EU-West
+2026-09-28,Claude – Code Review,Claude,large,664,13,5194737,609552,22.9,US-East
+2026-09-28,Claude – Customer Q&A,Claude,medium,1380,28,2111400,563040,3.93,EU-West
+2026-09-28,GPT – Reporting,GPT,large,838,34,4531904,1045824,26.15,US-East
+2026-09-28,Copilot – M365 Summaries,Copilot,large,2084,63,6439560,1073260,32.2,EU-West
+2026-09-29,ServiceNow KB AI,ServiceNow,large,13940,418,45946240,6461190,215.37,EU-West
+2026-09-29,ServiceNow LEAP,ServiceNow,medium,25900,518,58119600,7925400,80.84,EU-West
+2026-09-29,ServiceNow Duplicate Incidents,ServiceNow,small,18162,908,17163090,1144206,19.57,EU-West
+2026-09-29,Claude – Code Review,Claude,large,680,14,5342454,624240,23.52,US-East
+2026-09-29,Claude – Customer Q&A,Claude,medium,1504,30,2301120,613632,4.28,EU-West
+2026-09-29,GPT – Reporting,GPT,large,504,20,2725632,628992,15.72,US-East
+2026-09-29,Copilot – M365 Summaries,Copilot,large,2300,69,7107000,1184500,35.53,EU-West
+2026-09-30,ServiceNow KB AI,ServiceNow,large,13117,394,43233632,6079729,202.66,EU-West
+2026-09-30,ServiceNow LEAP,ServiceNow,medium,25241,505,56640804,7723746,78.78,EU-West
+2026-09-30,ServiceNow Duplicate Incidents,ServiceNow,small,17275,864,16324875,1088325,18.61,EU-West
+2026-09-30,Claude – Code Review,Claude,large,675,14,5325547,619650,23.41,US-East
+2026-09-30,Claude – Customer Q&A,Claude,medium,1565,31,2394450,638520,4.45,EU-West
+2026-09-30,GPT – Reporting,GPT,large,500,20,2704000,624000,15.6,US-East
+2026-09-30,Copilot – M365 Summaries,Copilot,large,2221,67,6862890,1143815,34.31,EU-West
+2026-10-01,ServiceNow KB AI,ServiceNow,large,14582,437,48062272,6758757,225.29,EU-West
+2026-10-01,ServiceNow LEAP,ServiceNow,medium,26649,533,59800356,8154594,83.18,EU-West
+2026-10-01,ServiceNow Duplicate Incidents,ServiceNow,small,17836,892,16855020,1123668,19.21,EU-West
+2026-10-01,Claude – Code Review,Claude,large,712,14,5641069,653616,24.77,US-East
+2026-10-01,Claude – Customer Q&A,Claude,medium,1501,30,2296530,612408,4.27,EU-West
+2026-10-01,GPT – Reporting,GPT,large,500,20,2704000,624000,15.6,US-East
+2026-10-01,Copilot – M365 Summaries,Copilot,large,2267,68,7005030,1167505,35.03,EU-West
+2026-10-02,ServiceNow KB AI,ServiceNow,large,13893,417,45791328,6439405,214.65,EU-West
+2026-10-02,ServiceNow LEAP,ServiceNow,medium,25133,503,56398452,7690698,78.45,EU-West
+2026-10-02,ServiceNow Duplicate Incidents,ServiceNow,small,17936,897,16949520,1129968,19.32,EU-West
+2026-10-02,Claude – Code Review,Claude,large,749,15,5959044,687582,26.13,US-East
+2026-10-02,Claude – Customer Q&A,Claude,medium,1547,31,2366910,631176,4.4,EU-West
+2026-10-02,GPT – Reporting,GPT,large,530,21,2866240,661440,16.54,US-East
+2026-10-02,Copilot – M365 Summaries,Copilot,large,2355,71,7276950,1212825,36.38,EU-West
+2026-10-03,ServiceNow KB AI,ServiceNow,large,4711,141,15527456,2183548,72.78,EU-West
+2026-10-03,ServiceNow LEAP,ServiceNow,medium,8833,177,19821252,2702898,27.57,EU-West
+2026-10-03,ServiceNow Duplicate Incidents,ServiceNow,small,6746,337,6374970,424998,7.27,EU-West
+2026-10-03,Claude – Code Review,Claude,large,258,5,2061200,236844,9.03,US-East
+2026-10-03,Claude – Customer Q&A,Claude,medium,494,10,755820,201552,1.41,EU-West
+2026-10-03,GPT – Reporting,GPT,large,164,7,886912,204672,5.12,US-East
+2026-10-03,Copilot – M365 Summaries,Copilot,large,762,23,2354580,392430,11.77,EU-West
+2026-10-04,ServiceNow KB AI,ServiceNow,large,4564,137,15042944,2115414,70.51,EU-West
+2026-10-04,ServiceNow LEAP,ServiceNow,medium,8386,168,18818184,2566116,26.17,EU-West
+2026-10-04,ServiceNow Duplicate Incidents,ServiceNow,small,5869,293,5546205,369747,6.32,EU-West
+2026-10-04,Claude – Code Review,Claude,large,251,5,2013597,230417,8.81,US-East
+2026-10-04,Claude – Customer Q&A,Claude,medium,548,11,838440,223584,1.56,EU-West
+2026-10-04,GPT – Reporting,GPT,large,186,7,1005888,232128,5.8,US-East
+2026-10-04,Copilot – M365 Summaries,Copilot,large,727,22,2246430,374405,11.23,EU-West
+2026-10-05,ServiceNow KB AI,ServiceNow,large,14484,435,47739264,6713334,223.78,EU-West
+2026-10-05,ServiceNow LEAP,ServiceNow,medium,25641,513,57538404,7846146,80.03,EU-West
+2026-10-05,ServiceNow Duplicate Incidents,ServiceNow,small,16971,849,16037595,1069173,18.28,EU-West
+2026-10-05,Claude – Code Review,Claude,large,742,15,5977143,681156,26.11,US-East
+2026-10-05,Claude – Customer Q&A,Claude,medium,1612,32,2466360,657696,4.59,EU-West
+2026-10-05,GPT – Reporting,GPT,large,764,31,4131712,953472,23.84,US-East
+2026-10-05,Copilot – M365 Summaries,Copilot,large,2359,71,7289310,1214885,36.45,EU-West
+2026-10-06,ServiceNow KB AI,ServiceNow,large,13772,413,45392512,6383322,212.78,EU-West
+2026-10-06,ServiceNow LEAP,ServiceNow,medium,24949,499,55985556,7634394,77.87,EU-West
+2026-10-06,ServiceNow Duplicate Incidents,ServiceNow,small,19410,970,18342450,1222830,20.91,EU-West
+2026-10-06,Claude – Code Review,Claude,large,737,15,5961298,676566,26.0,US-East
+2026-10-06,Claude – Customer Q&A,Claude,medium,1418,28,2169540,578544,4.04,EU-West
+2026-10-06,GPT – Reporting,GPT,large,494,20,2671552,616512,15.41,US-East
+2026-10-06,Copilot – M365 Summaries,Copilot,large,2205,66,6813450,1135575,34.07,EU-West
+2026-10-07,ServiceNow KB AI,ServiceNow,large,13639,409,44954144,6321676,210.72,EU-West
+2026-10-07,ServiceNow LEAP,ServiceNow,medium,23782,476,53366808,7277292,74.23,EU-West
+2026-10-07,ServiceNow Duplicate Incidents,ServiceNow,small,17477,874,16515765,1101051,18.83,EU-West
+2026-10-07,Claude – Code Review,Claude,large,724,14,5880147,664632,25.62,US-East
+2026-10-07,Claude – Customer Q&A,Claude,medium,1384,28,2117520,564672,3.94,EU-West
+2026-10-07,GPT – Reporting,GPT,large,504,20,2725632,628992,15.72,US-East
+2026-10-07,Copilot – M365 Summaries,Copilot,large,2179,65,6733110,1122185,33.67,EU-West
+2026-10-08,ServiceNow KB AI,ServiceNow,large,12920,388,42584320,5988420,199.61,EU-West
+2026-10-08,ServiceNow LEAP,ServiceNow,medium,24325,486,54585300,7443450,75.92,EU-West
+2026-10-08,ServiceNow Duplicate Incidents,ServiceNow,small,18356,918,17346420,1156428,19.77,EU-West
+2026-10-08,Claude – Code Review,Claude,large,701,14,5716584,643518,24.87,US-East
+2026-10-08,Claude – Customer Q&A,Claude,medium,1395,28,2134350,569160,3.97,EU-West
+2026-10-08,GPT – Reporting,GPT,large,538,22,2909504,671424,16.79,US-East
+2026-10-08,Copilot – M365 Summaries,Copilot,large,2301,69,7110090,1185015,35.55,EU-West
+2026-10-09,ServiceNow KB AI,ServiceNow,large,15056,452,49624576,6978456,232.62,EU-West
+2026-10-09,ServiceNow LEAP,ServiceNow,medium,23419,468,52552236,7166214,73.1,EU-West
+2026-10-09,ServiceNow Duplicate Incidents,ServiceNow,small,17324,866,16371180,1091412,18.66,EU-West
+2026-10-09,Claude – Code Review,Claude,large,648,13,5305856,594864,23.06,US-East
+2026-10-09,Claude – Customer Q&A,Claude,medium,1566,31,2395980,638928,4.46,EU-West
+2026-10-09,GPT – Reporting,GPT,large,481,19,2601248,600288,15.01,US-East
+2026-10-09,Copilot – M365 Summaries,Copilot,large,2069,62,6393210,1065535,31.97,EU-West
+2026-10-10,ServiceNow KB AI,ServiceNow,large,4839,145,15949344,2242876,74.76,EU-West
+2026-10-10,ServiceNow LEAP,ServiceNow,medium,9325,186,20925300,2853450,29.11,EU-West
+2026-10-10,ServiceNow Duplicate Incidents,ServiceNow,small,6621,331,6256845,417123,7.13,EU-West
+2026-10-10,Claude – Code Review,Claude,large,235,5,1931982,215730,8.38,US-East
+2026-10-10,Claude – Customer Q&A,Claude,medium,495,10,757350,201960,1.41,EU-West
+2026-10-10,GPT – Reporting,GPT,large,186,7,1005888,232128,5.8,US-East
+2026-10-10,Copilot – M365 Summaries,Copilot,large,778,23,2404020,400670,12.02,EU-West
+2026-10-11,ServiceNow KB AI,ServiceNow,large,5057,152,16667872,2343919,78.13,EU-West
+2026-10-11,ServiceNow LEAP,ServiceNow,medium,8175,164,18344700,2501550,25.52,EU-West
+2026-10-11,ServiceNow Duplicate Incidents,ServiceNow,small,5853,293,5531085,368739,6.31,EU-West
+2026-10-11,Claude – Code Review,Claude,large,252,5,2080096,231336,9.02,US-East
+2026-10-11,Claude – Customer Q&A,Claude,medium,518,10,792540,211344,1.47,EU-West
+2026-10-11,GPT – Reporting,GPT,large,163,7,881504,203424,5.09,US-East
+2026-10-11,Copilot – M365 Summaries,Copilot,large,824,25,2546160,424360,12.73,EU-West
+2026-10-12,ServiceNow KB AI,ServiceNow,large,14301,429,47136096,6628513,220.95,EU-West
+2026-10-12,ServiceNow LEAP,ServiceNow,medium,26206,524,58806264,8019036,81.79,EU-West
+2026-10-12,ServiceNow Duplicate Incidents,ServiceNow,small,16801,840,15876945,1058463,18.1,EU-West
+2026-10-12,Claude – Code Review,Claude,large,739,15,6124462,678402,26.51,US-East
+2026-10-12,Claude – Customer Q&A,Claude,medium,1395,28,2134350,569160,3.97,EU-West
+2026-10-12,GPT – Reporting,GPT,large,846,34,4575168,1055808,26.4,US-East
+2026-10-12,Copilot – M365 Summaries,Copilot,large,2183,65,6745470,1124245,33.73,EU-West
+2026-10-13,ServiceNow KB AI,ServiceNow,large,13639,409,44954144,6321676,210.72,EU-West
+2026-10-13,ServiceNow LEAP,ServiceNow,medium,25212,504,56575728,7714872,78.69,EU-West
+2026-10-13,ServiceNow Duplicate Incidents,ServiceNow,small,19228,961,18170460,1211364,20.71,EU-West
+2026-10-13,Claude – Code Review,Claude,large,674,13,5608118,618732,24.25,US-East
+2026-10-13,Claude – Customer Q&A,Claude,medium,1411,28,2158830,575688,4.02,EU-West
+2026-10-13,GPT – Reporting,GPT,large,502,20,2714816,626496,15.66,US-East
+2026-10-13,Copilot – M365 Summaries,Copilot,large,2107,63,6510630,1085105,32.55,EU-West
+2026-10-14,ServiceNow KB AI,ServiceNow,large,13125,394,43260000,6083437,202.78,EU-West
+2026-10-14,ServiceNow LEAP,ServiceNow,medium,23645,473,53059380,7235370,73.8,EU-West
+2026-10-14,ServiceNow Duplicate Incidents,ServiceNow,small,16705,835,15786225,1052415,18.0,EU-West
+2026-10-14,Claude – Code Review,Claude,large,666,13,5563630,611388,24.03,US-East
+2026-10-14,Claude – Customer Q&A,Claude,medium,1454,29,2224620,593232,4.14,EU-West
+2026-10-14,GPT – Reporting,GPT,large,484,19,2617472,604032,15.1,US-East
+2026-10-14,Copilot – M365 Summaries,Copilot,large,2291,69,7079190,1179865,35.4,EU-West
+2026-10-15,ServiceNow KB AI,ServiceNow,large,13529,406,44591584,6270691,209.02,EU-West
+2026-10-15,ServiceNow LEAP,ServiceNow,medium,25000,500,56100000,7650000,78.03,EU-West
+2026-10-15,ServiceNow Duplicate Incidents,ServiceNow,small,17072,854,16133040,1075536,18.39,EU-West
+2026-10-15,Claude – Code Review,Claude,large,682,14,5719899,626076,24.67,US-East
+2026-10-15,Claude – Customer Q&A,Claude,medium,1384,28,2117520,564672,3.94,EU-West
+2026-10-15,GPT – Reporting,GPT,large,480,19,2595840,599040,14.98,US-East
+2026-10-15,Copilot – M365 Summaries,Copilot,large,2029,61,6269610,1044935,31.35,EU-West
+2026-10-16,ServiceNow KB AI,ServiceNow,large,14522,436,47864512,6730947,224.36,EU-West
+2026-10-16,ServiceNow LEAP,ServiceNow,medium,25204,504,56557776,7712424,78.67,EU-West
+2026-10-16,ServiceNow Duplicate Incidents,ServiceNow,small,17105,855,16164225,1077615,18.43,EU-West
+2026-10-16,Claude – Code Review,Claude,large,697,14,5868809,639846,25.28,US-East
+2026-10-16,Claude – Customer Q&A,Claude,medium,1604,32,2454120,654432,4.56,EU-West
+2026-10-16,GPT – Reporting,GPT,large,468,19,2530944,584064,14.6,US-East
+2026-10-16,Copilot – M365 Summaries,Copilot,large,2312,69,7144080,1190680,35.72,EU-West
+2026-10-17,ServiceNow KB AI,ServiceNow,large,4846,145,15972416,2246121,74.87,EU-West
+2026-10-17,ServiceNow LEAP,ServiceNow,medium,8743,175,19619292,2675358,27.29,EU-West
+2026-10-17,ServiceNow Duplicate Incidents,ServiceNow,small,6637,332,6271965,418131,7.15,EU-West
+2026-10-17,Claude – Code Review,Claude,large,240,5,2028780,220320,8.73,US-East
+2026-10-17,Claude – Customer Q&A,Claude,medium,525,10,803250,214200,1.49,EU-West
+2026-10-17,GPT – Reporting,GPT,large,180,7,973440,224640,5.62,US-East
+2026-10-17,Copilot – M365 Summaries,Copilot,large,829,25,2561610,426935,12.81,EU-West
+2026-10-18,ServiceNow KB AI,ServiceNow,large,4776,143,15741696,2213676,73.79,EU-West
+2026-10-18,ServiceNow LEAP,ServiceNow,medium,9215,184,20678460,2819790,28.76,EU-West
+2026-10-18,ServiceNow Duplicate Incidents,ServiceNow,small,6508,325,6150060,410004,7.01,EU-West
+2026-10-18,Claude – Code Review,Claude,large,250,5,2121600,229500,9.12,US-East
+2026-10-18,Claude – Customer Q&A,Claude,medium,516,10,789480,210528,1.47,EU-West
+2026-10-18,GPT – Reporting,GPT,large,170,7,919360,212160,5.3,US-East
+2026-10-18,Copilot – M365 Summaries,Copilot,large,715,21,2209350,368225,11.05,EU-West
+2026-10-19,ServiceNow KB AI,ServiceNow,large,13170,395,43408320,6104295,203.48,EU-West
+2026-10-19,ServiceNow LEAP,ServiceNow,medium,23282,466,52244808,7124292,72.67,EU-West
+2026-10-19,ServiceNow Duplicate Incidents,ServiceNow,small,18693,935,17664885,1177659,20.14,EU-West
+2026-10-19,Claude – Code Review,Claude,large,672,13,5725137,616896,24.58,US-East
+2026-10-19,Claude – Customer Q&A,Claude,medium,1419,28,2171070,578952,4.04,EU-West
+2026-10-19,GPT – Reporting,GPT,large,746,30,4034368,931008,23.28,US-East
+2026-10-19,Copilot – M365 Summaries,Copilot,large,2320,70,7168800,1194800,35.84,EU-West
+2026-10-20,ServiceNow KB AI,ServiceNow,large,14830,445,48879680,6873705,229.12,EU-West
+2026-10-20,ServiceNow LEAP,ServiceNow,medium,25682,514,57630408,7858692,80.16,EU-West
+2026-10-20,ServiceNow Duplicate Incidents,ServiceNow,small,17371,869,16415595,1094373,18.71,EU-West
+2026-10-20,Claude – Code Review,Claude,large,671,13,5738861,615978,24.61,US-East
+2026-10-20,Claude – Customer Q&A,Claude,medium,1450,29,2218500,591600,4.13,EU-West
+2026-10-20,GPT – Reporting,GPT,large,496,20,2682368,619008,15.48,US-East
+2026-10-20,Copilot – M365 Summaries,Copilot,large,2079,62,6424110,1070685,32.12,EU-West
+2026-10-21,ServiceNow KB AI,ServiceNow,large,13878,416,45741888,6432453,214.42,EU-West
+2026-10-21,ServiceNow LEAP,ServiceNow,medium,24052,481,53972688,7359912,75.07,EU-West
+2026-10-21,ServiceNow Duplicate Incidents,ServiceNow,small,19329,966,18265905,1217727,20.82,EU-West
+2026-10-21,Claude – Code Review,Claude,large,752,15,6456559,690336,27.65,US-East
+2026-10-21,Claude – Customer Q&A,Claude,medium,1511,30,2311830,616488,4.3,EU-West
+2026-10-21,GPT – Reporting,GPT,large,479,19,2590432,597792,14.94,US-East
+2026-10-21,Copilot – M365 Summaries,Copilot,large,2363,71,7301670,1216945,36.51,EU-West
+2026-10-22,ServiceNow KB AI,ServiceNow,large,13573,407,44736608,6291085,209.7,EU-West
+2026-10-22,ServiceNow LEAP,ServiceNow,medium,24426,489,54811944,7474356,76.24,EU-West
+2026-10-22,ServiceNow Duplicate Incidents,ServiceNow,small,16563,828,15652035,1043469,17.84,EU-West
+2026-10-22,Claude – Code Review,Claude,large,686,14,5912634,629748,25.29,US-East
+2026-10-22,Claude – Customer Q&A,Claude,medium,1493,30,2284290,609144,4.25,EU-West
+2026-10-22,GPT – Reporting,GPT,large,500,20,2704000,624000,15.6,US-East
+2026-10-22,Copilot – M365 Summaries,Copilot,large,2094,63,6470460,1078410,32.35,EU-West
+2026-10-23,ServiceNow KB AI,ServiceNow,large,14010,420,46176960,6493635,216.45,EU-West
+2026-10-23,ServiceNow LEAP,ServiceNow,medium,23019,460,51654636,7043814,71.85,EU-West
+2026-10-23,ServiceNow Duplicate Incidents,ServiceNow,small,17320,866,16367400,1091160,18.66,EU-West
+2026-10-23,Claude – Code Review,Claude,large,654,13,5658506,600372,24.18,US-East
+2026-10-23,Claude – Customer Q&A,Claude,medium,1475,30,2256750,601800,4.2,EU-West
+2026-10-23,GPT – Reporting,GPT,large,463,19,2503904,577824,14.45,US-East
+2026-10-23,Copilot – M365 Summaries,Copilot,large,2031,61,6275789,1045964,31.38,EU-West
+2026-10-24,ServiceNow KB AI,ServiceNow,large,4746,142,15642816,2199771,73.33,EU-West
+2026-10-24,ServiceNow LEAP,ServiceNow,medium,8375,168,18793500,2562750,26.14,EU-West
+2026-10-24,ServiceNow Duplicate Incidents,ServiceNow,small,11495,6322,16035525,1069035,18.28,EU-West
+2026-10-24,Claude – Code Review,Claude,large,246,5,2136583,225828,9.12,US-East
+2026-10-24,Claude – Customer Q&A,Claude,medium,546,11,835379,222767,1.55,EU-West
+2026-10-24,GPT – Reporting,GPT,large,179,7,968032,223392,5.58,US-East
+2026-10-24,Copilot – M365 Summaries,Copilot,large,796,24,2459640,409940,12.3,EU-West
+2026-10-25,ServiceNow KB AI,ServiceNow,large,5197,156,17129312,2408809,80.29,EU-West
+2026-10-25,ServiceNow LEAP,ServiceNow,medium,8595,172,19287180,2630070,26.83,EU-West
+2026-10-25,ServiceNow Duplicate Incidents,ServiceNow,small,11024,6063,15378480,1025232,17.53,EU-West
+2026-10-25,Claude – Code Review,Claude,large,264,5,2301670,242352,9.81,US-East
+2026-10-25,Claude – Customer Q&A,Claude,medium,495,10,757350,201960,1.41,EU-West
+2026-10-25,GPT – Reporting,GPT,large,181,7,978848,225888,5.65,US-East
+2026-10-25,Copilot – M365 Summaries,Copilot,large,787,24,2431830,405305,12.16,EU-West
+2026-10-26,ServiceNow KB AI,ServiceNow,large,12978,389,42775488,6015303,200.51,EU-West
+2026-10-26,ServiceNow LEAP,ServiceNow,medium,26341,527,59109204,8060346,82.22,EU-West
+2026-10-26,ServiceNow Duplicate Incidents,ServiceNow,small,34431,18937,48031245,3202083,54.76,EU-West
+2026-10-26,Claude – Code Review,Claude,large,714,14,6248642,655452,26.61,US-East
+2026-10-26,Claude – Customer Q&A,Claude,medium,1556,31,2380680,634848,4.43,EU-West
+2026-10-26,GPT – Reporting,GPT,large,839,34,4537312,1047072,26.18,US-East
+2026-10-26,Copilot – M365 Summaries,Copilot,large,2073,62,6405570,1067595,32.03,EU-West
+2026-10-27,ServiceNow KB AI,ServiceNow,large,14053,422,46318688,6513565,217.12,EU-West
+2026-10-27,ServiceNow LEAP,ServiceNow,medium,25017,500,56138148,7655202,78.08,EU-West
+2026-10-27,ServiceNow Duplicate Incidents,ServiceNow,small,34136,18775,47619720,3174648,54.29,EU-West
+2026-10-27,Claude – Code Review,Claude,large,734,15,6448006,673812,27.43,US-East
+2026-10-27,Claude – Customer Q&A,Claude,medium,1578,32,2414340,643824,4.49,EU-West
+2026-10-27,GPT – Reporting,GPT,large,506,20,2736448,631488,15.79,US-East
+2026-10-27,Copilot – M365 Summaries,Copilot,large,2338,70,7224420,1204070,36.12,EU-West
+2026-10-28,ServiceNow KB AI,ServiceNow,large,14409,432,47492064,6678571,222.62,EU-West
+2026-10-28,ServiceNow LEAP,ServiceNow,medium,25773,515,57834612,7886538,80.44,EU-West
+2026-10-28,ServiceNow Duplicate Incidents,ServiceNow,small,31000,17050,43245000,2883000,49.3,EU-West
+2026-10-28,Claude – Code Review,Claude,large,647,13,5705181,593946,24.24,US-East
+2026-10-28,Claude – Customer Q&A,Claude,medium,1411,28,2158830,575688,4.02,EU-West
+2026-10-28,GPT – Reporting,GPT,large,488,20,2639104,609024,15.23,US-East
+2026-10-28,Copilot – M365 Summaries,Copilot,large,2060,62,6365400,1060900,31.83,EU-West
+2026-10-29,ServiceNow KB AI,ServiceNow,large,14752,443,48622592,6837552,227.92,EU-West
+2026-10-29,ServiceNow LEAP,ServiceNow,medium,25234,505,56625096,7721604,78.76,EU-West
+2026-10-29,ServiceNow Duplicate Incidents,ServiceNow,small,18367,918,17356815,1157121,19.79,EU-West
+2026-10-29,Claude – Code Review,Claude,large,714,14,6319649,655452,26.82,US-East
+2026-10-29,Claude – Customer Q&A,Claude,medium,1543,31,2360790,629544,4.39,EU-West
+2026-10-29,GPT – Reporting,GPT,large,499,20,2698592,622752,15.57,US-East
+2026-10-29,Copilot – M365 Summaries,Copilot,large,2025,61,6257250,1042875,31.29,EU-West
+2026-10-30,ServiceNow KB AI,ServiceNow,large,14666,440,48339136,6797691,226.59,EU-West
+2026-10-30,ServiceNow LEAP,ServiceNow,medium,25993,520,58328292,7953858,81.13,EU-West
+2026-10-30,ServiceNow Duplicate Incidents,ServiceNow,small,18008,900,17017560,1134504,19.4,EU-West
+2026-10-30,Claude – Code Review,Claude,large,703,14,6245592,645354,26.48,US-East
+2026-10-30,Claude – Customer Q&A,Claude,medium,1538,31,2353140,627504,4.38,EU-West
+2026-10-30,GPT – Reporting,GPT,large,465,19,2514720,580320,14.51,US-East
+2026-10-30,Copilot – M365 Summaries,Copilot,large,2283,68,7054470,1175745,35.27,EU-West
+2026-10-31,ServiceNow KB AI,ServiceNow,large,4705,141,15507680,2180767,72.69,EU-West
+2026-10-31,ServiceNow LEAP,ServiceNow,medium,8154,163,18297576,2495124,25.45,EU-West
+2026-10-31,ServiceNow Duplicate Incidents,ServiceNow,small,6063,303,5729535,381969,6.53,EU-West
+2026-10-31,Claude – Code Review,Claude,large,253,5,2256089,232254,9.56,US-East
+2026-10-31,Claude – Customer Q&A,Claude,medium,500,10,765000,204000,1.42,EU-West
+2026-10-31,GPT – Reporting,GPT,large,181,7,978848,225888,5.65,US-East
+2026-10-31,Copilot – M365 Summaries,Copilot,large,828,25,2558520,426420,12.79,EU-West
+2026-11-01,ServiceNow KB AI,ServiceNow,large,4895,147,16133920,2268832,75.63,EU-West
+2026-11-01,ServiceNow LEAP,ServiceNow,medium,8585,172,19264740,2627010,26.8,EU-West
+2026-11-01,ServiceNow Duplicate Incidents,ServiceNow,small,6278,314,5932710,395514,6.76,EU-West
+2026-11-01,Claude – Code Review,Claude,large,252,5,2255526,231336,9.54,US-East
+2026-11-01,Claude – Customer Q&A,Claude,medium,547,11,836910,223176,1.56,EU-West
+2026-11-01,GPT – Reporting,GPT,large,178,7,962624,222144,5.55,US-East
+2026-11-01,Copilot – M365 Summaries,Copilot,large,787,24,2431830,405305,12.16,EU-West
+2026-11-02,ServiceNow KB AI,ServiceNow,large,13053,392,43022688,6050065,201.67,EU-West
+2026-11-02,ServiceNow LEAP,ServiceNow,medium,23589,472,52933716,7218234,73.63,EU-West
+2026-11-02,ServiceNow Duplicate Incidents,ServiceNow,small,17291,865,16339995,1089333,18.63,EU-West
+2026-11-02,Claude – Code Review,Claude,large,727,15,6531113,667386,27.6,US-East
+2026-11-02,Claude – Customer Q&A,Claude,medium,1453,29,2223090,592824,4.13,EU-West
+2026-11-02,GPT – Reporting,GPT,large,808,32,4369664,1008384,25.21,US-East
+2026-11-02,Copilot – M365 Summaries,Copilot,large,2028,61,6266520,1044420,31.33,EU-West
+2026-11-03,ServiceNow KB AI,ServiceNow,large,13015,390,42897440,6032452,201.08,EU-West
+2026-11-03,ServiceNow LEAP,ServiceNow,medium,24075,482,54024300,7366950,75.14,EU-West
+2026-11-03,ServiceNow Duplicate Incidents,ServiceNow,small,18495,925,17477775,1165185,19.92,EU-West
+2026-11-03,Claude – Code Review,Claude,large,721,14,6501112,661878,27.45,US-East
+2026-11-03,Claude – Customer Q&A,Claude,medium,1542,31,2359260,629136,4.39,EU-West
+2026-11-03,GPT – Reporting,GPT,large,483,19,2612064,602784,15.07,US-East
+2026-11-03,Copilot – M365 Summaries,Copilot,large,2205,66,6813450,1135575,34.07,EU-West
+2026-11-04,ServiceNow KB AI,ServiceNow,large,13920,418,45880320,6451920,215.06,EU-West
+2026-11-04,ServiceNow LEAP,ServiceNow,medium,24865,497,55797060,7608690,77.61,EU-West
+2026-11-04,ServiceNow Duplicate Incidents,ServiceNow,small,16901,845,15971445,1064763,18.21,EU-West
+2026-11-04,Claude – Code Review,Claude,large,744,15,6733162,682992,28.4,US-East
+2026-11-04,Claude – Customer Q&A,Claude,medium,1427,29,2183310,582216,4.06,EU-West
+2026-11-04,GPT – Reporting,GPT,large,538,22,2909504,671424,16.79,US-East
+2026-11-04,Copilot – M365 Summaries,Copilot,large,2353,71,7270770,1211795,36.35,EU-West
+2026-11-05,ServiceNow KB AI,ServiceNow,large,12919,388,42581024,5987956,199.6,EU-West
+2026-11-05,ServiceNow LEAP,ServiceNow,medium,24835,497,55729740,7599510,77.52,EU-West
+2026-11-05,ServiceNow Duplicate Incidents,ServiceNow,small,18921,946,17880345,1192023,20.38,EU-West
+2026-11-05,Claude – Code Review,Claude,large,752,15,6830491,690336,28.78,US-East
+2026-11-05,Claude – Customer Q&A,Claude,medium,1487,30,2275110,606696,4.23,EU-West
+2026-11-05,GPT – Reporting,GPT,large,481,19,2601248,600288,15.01,US-East
+2026-11-05,Copilot – M365 Summaries,Copilot,large,2097,63,6479730,1079955,32.4,EU-West
+2026-11-06,ServiceNow KB AI,ServiceNow,large,14998,450,49433408,6951573,231.72,EU-West
+2026-11-06,ServiceNow LEAP,ServiceNow,medium,23842,477,53501448,7295652,74.42,EU-West
+2026-11-06,ServiceNow Duplicate Incidents,ServiceNow,small,18234,912,17231130,1148742,19.64,EU-West
+2026-11-06,Claude – Code Review,Claude,large,659,13,6007608,604962,25.28,US-East
+2026-11-06,Claude – Customer Q&A,Claude,medium,1505,30,2302650,614040,4.28,EU-West
+2026-11-06,GPT – Reporting,GPT,large,536,21,2898688,668928,16.72,US-East
+2026-11-06,Copilot – M365 Summaries,Copilot,large,2070,62,6396300,1066050,31.98,EU-West
+2026-11-07,ServiceNow KB AI,ServiceNow,large,5151,155,16977696,2387488,79.58,EU-West
+2026-11-07,ServiceNow LEAP,ServiceNow,medium,8762,175,19661928,2681172,27.35,EU-West
+2026-11-07,ServiceNow Duplicate Incidents,ServiceNow,small,6689,334,6321105,421407,7.21,EU-West
+2026-11-07,Claude – Code Review,Claude,large,252,5,2305648,231336,9.69,US-East
+2026-11-07,Claude – Customer Q&A,Claude,medium,502,10,768060,204816,1.43,EU-West
+2026-11-07,GPT – Reporting,GPT,large,186,7,1005888,232128,5.8,US-East
+2026-11-07,Copilot – M365 Summaries,Copilot,large,768,23,2373120,395520,11.87,EU-West
+2026-11-08,ServiceNow KB AI,ServiceNow,large,4527,136,14920992,2098264,69.94,EU-West
+2026-11-08,ServiceNow LEAP,ServiceNow,medium,8055,161,18075420,2464830,25.14,EU-West
+2026-11-08,ServiceNow Duplicate Incidents,ServiceNow,small,6291,315,5944995,396333,6.78,EU-West
+2026-11-08,Claude – Code Review,Claude,large,243,5,2231359,223074,9.37,US-East
+2026-11-08,Claude – Customer Q&A,Claude,medium,508,10,777240,207264,1.45,EU-West
+2026-11-08,GPT – Reporting,GPT,large,164,7,886912,204672,5.12,US-East
+2026-11-08,Copilot – M365 Summaries,Copilot,large,750,22,2317500,386250,11.59,EU-West
+2026-11-09,ServiceNow KB AI,ServiceNow,large,13588,408,44786048,6298038,209.93,EU-West
+2026-11-09,ServiceNow LEAP,ServiceNow,medium,26360,527,59151840,8066160,82.27,EU-West
+2026-11-09,ServiceNow Duplicate Incidents,ServiceNow,small,16565,828,15653925,1043595,17.85,EU-West
+2026-11-09,Claude – Code Review,Claude,large,728,15,6709029,668304,28.15,US-East
+2026-11-09,Claude – Customer Q&A,Claude,medium,1581,32,2418930,645048,4.5,EU-West
+2026-11-09,GPT – Reporting,GPT,large,751,30,4061408,937248,23.43,US-East
+2026-11-09,Copilot – M365 Summaries,Copilot,large,2350,70,7261500,1210250,36.31,EU-West
+2026-11-10,ServiceNow KB AI,ServiceNow,large,14477,434,47716192,6710089,223.67,EU-West
+2026-11-10,ServiceNow LEAP,ServiceNow,medium,26606,532,59703864,8141436,83.04,EU-West
+2026-11-10,ServiceNow Duplicate Incidents,ServiceNow,small,17394,870,16437330,1095822,18.74,EU-West
+2026-11-10,Claude – Code Review,Claude,large,685,14,6335462,628830,26.55,US-East
+2026-11-10,Claude – Customer Q&A,Claude,medium,1474,29,2255220,601392,4.19,EU-West
+2026-11-10,GPT – Reporting,GPT,large,539,22,2914912,672672,16.82,US-East
+2026-11-10,Copilot – M365 Summaries,Copilot,large,2231,67,6893789,1148965,34.47,EU-West
+2026-11-11,ServiceNow KB AI,ServiceNow,large,13687,411,45112352,6343924,211.46,EU-West
+2026-11-11,ServiceNow LEAP,ServiceNow,medium,24712,494,55453728,7561872,77.13,EU-West
+2026-11-11,ServiceNow Duplicate Incidents,ServiceNow,small,17352,868,16397640,1093176,18.69,EU-West
+2026-11-11,Claude – Code Review,Claude,large,649,13,6024018,595782,25.22,US-East
+2026-11-11,Claude – Customer Q&A,Claude,medium,1404,28,2148120,572832,4.0,EU-West
+2026-11-11,GPT – Reporting,GPT,large,526,21,2844608,656448,16.41,US-East
+2026-11-11,Copilot – M365 Summaries,Copilot,large,2124,64,6563160,1093860,32.82,EU-West
+2026-11-12,ServiceNow KB AI,ServiceNow,large,14975,449,49357600,6940912,231.36,EU-West
+2026-11-12,ServiceNow LEAP,ServiceNow,medium,23997,480,53849268,7343082,74.9,EU-West
+2026-11-12,ServiceNow Duplicate Incidents,ServiceNow,small,17325,866,16372125,1091475,18.66,EU-West
+2026-11-12,Claude – Code Review,Claude,large,701,14,6529920,643518,27.31,US-East
+2026-11-12,Claude – Customer Q&A,Claude,medium,1425,28,2180250,581400,4.06,EU-West
+2026-11-12,GPT – Reporting,GPT,large,489,20,2644512,610272,15.26,US-East
+2026-11-12,Copilot – M365 Summaries,Copilot,large,2360,71,7292400,1215400,36.46,EU-West
+2026-11-13,ServiceNow KB AI,ServiceNow,large,14860,446,48978560,6887610,229.59,EU-West
+2026-11-13,ServiceNow LEAP,ServiceNow,medium,26247,525,58898268,8031582,81.92,EU-West
+2026-11-13,ServiceNow Duplicate Incidents,ServiceNow,small,18376,919,17365320,1157688,19.8,EU-West
+2026-11-13,Claude – Code Review,Claude,large,746,15,6973831,684828,29.14,US-East
+2026-11-13,Claude – Customer Q&A,Claude,medium,1605,32,2455650,654840,4.57,EU-West
+2026-11-13,GPT – Reporting,GPT,large,503,20,2720224,627744,15.69,US-East
+2026-11-13,Copilot – M365 Summaries,Copilot,large,2277,68,7035930,1172655,35.18,EU-West
+2026-11-14,ServiceNow KB AI,ServiceNow,large,4546,136,14983616,2107071,70.24,EU-West
+2026-11-14,ServiceNow LEAP,ServiceNow,medium,9075,182,20364300,2776950,28.32,EU-West
+2026-11-14,ServiceNow Duplicate Incidents,ServiceNow,small,6250,312,5906250,393750,6.73,EU-West
+2026-11-14,Claude – Code Review,Claude,large,254,5,2382888,233172,9.95,US-East
+2026-11-14,Claude – Customer Q&A,Claude,medium,537,11,821610,219096,1.53,EU-West
+2026-11-14,GPT – Reporting,GPT,large,169,7,913952,210912,5.27,US-East
+2026-11-14,Copilot – M365 Summaries,Copilot,large,714,21,2206260,367710,11.03,EU-West
+2026-11-15,ServiceNow KB AI,ServiceNow,large,5234,157,17251264,2425959,80.87,EU-West
+2026-11-15,ServiceNow LEAP,ServiceNow,medium,8228,165,18463632,2517768,25.68,EU-West
+2026-11-15,ServiceNow Duplicate Incidents,ServiceNow,small,6271,314,5926095,395073,6.76,EU-West
+2026-11-15,Claude – Code Review,Claude,large,238,5,2240674,218484,9.34,US-East
+2026-11-15,Claude – Customer Q&A,Claude,medium,508,10,777240,207264,1.45,EU-West
+2026-11-15,GPT – Reporting,GPT,large,181,7,978848,225888,5.65,US-East
+2026-11-15,Copilot – M365 Summaries,Copilot,large,828,25,2558520,426420,12.79,EU-West
+2026-11-16,ServiceNow KB AI,ServiceNow,large,13462,404,44370752,6239637,207.99,EU-West
+2026-11-16,ServiceNow LEAP,ServiceNow,medium,25623,512,57498012,7840638,79.97,EU-West
+2026-11-16,ServiceNow Duplicate Incidents,ServiceNow,small,17426,871,16467570,1097838,18.77,EU-West
+2026-11-16,Claude – Code Review,Claude,large,706,14,6670111,648108,27.79,US-East
+2026-11-16,Claude – Customer Q&A,Claude,medium,1474,29,2255220,601392,4.19,EU-West
+2026-11-16,GPT – Reporting,GPT,large,757,30,4093856,944736,23.62,US-East
+2026-11-16,Copilot – M365 Summaries,Copilot,large,2080,62,6427200,1071200,32.14,EU-West
+2026-11-17,ServiceNow KB AI,ServiceNow,large,13345,400,43985120,6185407,206.18,EU-West
+2026-11-17,ServiceNow LEAP,ServiceNow,medium,26623,532,59742012,8146638,83.1,EU-West
+2026-11-17,ServiceNow Duplicate Incidents,ServiceNow,small,17991,900,17001495,1133433,19.38,EU-West
+2026-11-17,Claude – Code Review,Claude,large,668,13,6333241,613224,26.36,US-East
+2026-11-17,Claude – Customer Q&A,Claude,medium,1597,32,2443410,651576,4.54,EU-West
+2026-11-17,GPT – Reporting,GPT,large,539,22,2914912,672672,16.82,US-East
+2026-11-17,Copilot – M365 Summaries,Copilot,large,2182,65,6742380,1123730,33.71,EU-West
+2026-11-18,ServiceNow KB AI,ServiceNow,large,13192,396,43480832,6114492,203.82,EU-West
+2026-11-18,ServiceNow LEAP,ServiceNow,medium,23769,475,53337636,7273314,74.19,EU-West
+2026-11-18,ServiceNow Duplicate Incidents,ServiceNow,small,16821,841,15895845,1059723,18.12,EU-West
+2026-11-18,Claude – Code Review,Claude,large,682,14,6488582,626076,26.98,US-East
+2026-11-18,Claude – Customer Q&A,Claude,medium,1401,28,2143530,571608,3.99,EU-West
+2026-11-18,GPT – Reporting,GPT,large,479,19,2590432,597792,14.94,US-East
+2026-11-18,Copilot – M365 Summaries,Copilot,large,2114,63,6532260,1088710,32.66,EU-West
+2026-11-19,ServiceNow KB AI,ServiceNow,large,14155,425,46654880,6560842,218.69,EU-West
+2026-11-19,ServiceNow LEAP,ServiceNow,medium,26549,531,59575956,8123994,82.86,EU-West
+2026-11-19,ServiceNow Duplicate Incidents,ServiceNow,small,18719,936,17689455,1179297,20.17,EU-West
+2026-11-19,Claude – Code Review,Claude,large,690,14,6587568,633420,27.36,US-East
+2026-11-19,Claude – Customer Q&A,Claude,medium,1479,30,2262870,603432,4.21,EU-West
+2026-11-19,GPT – Reporting,GPT,large,501,20,2709408,625248,15.63,US-East
+2026-11-19,Copilot – M365 Summaries,Copilot,large,2156,65,6662039,1110340,33.31,EU-West
+2026-11-20,ServiceNow KB AI,ServiceNow,large,13637,409,44947552,6320749,210.69,EU-West
+2026-11-20,ServiceNow LEAP,ServiceNow,medium,23248,465,52168512,7113888,72.56,EU-West
+2026-11-20,ServiceNow Duplicate Incidents,ServiceNow,small,17359,868,16404255,1093617,18.7,EU-West
+2026-11-20,Claude – Code Review,Claude,large,752,15,7204423,690336,29.9,US-East
+2026-11-20,Claude – Customer Q&A,Claude,medium,1410,28,2157300,575280,4.01,EU-West
+2026-11-20,GPT – Reporting,GPT,large,500,20,2704000,624000,15.6,US-East
+2026-11-20,Copilot – M365 Summaries,Copilot,large,2245,67,6937050,1156175,34.69,EU-West

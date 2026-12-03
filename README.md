@@ -2,9 +2,46 @@
 
 ### Turn AI down, not off.
 
-GreenLight Dimmer shows how much energy your AI agents use, where it goes, and how to cut it, without switching anything off. It follows each agent from the tokens it processes to the kilowatt-hours and CO₂e they cost, finds the waste, and ranks what to change. It also prepares the numbers for ESRS E1 climate reporting.
+**Know what your AI agents cost in energy and carbon, and how to cut it without switching anything off** (−72% in our simulated demo scenario). GreenLight Dimmer turns token usage into kilowatt-hours and CO₂e, finds the waste (retry loops, oversized models, full re-processing), ranks what to change, and prepares ESRS E1 datapoints for CSRD.
 
-Built by Capgemini Engineering for the AI Hackathon 2026. ESG, with the emphasis on **E**.
+Two ways to use it: as an **AI skill** for Claude Code, GitHub Copilot and OpenCode, or as a **dashboard** for demos and reviews. Built by Capgemini Engineering for the AI Hackathon 2026.
+
+## Install the skill
+
+```bash
+apm install https://assets.engine.capgemini.com/engine_ooprea/greenlight_dimmer
+```
+
+Run it from your project's root. Add `--target claude` (or `copilot`, `opencode`) if no assistant is detected; pin a release with `#v1.0.1`. Needs [APM](https://microsoft.github.io/apm/) and Python 3; nothing else to install.
+
+## Ask your assistant
+
+- *"Here is our AI usage export. How much energy and CO₂e did our agents use last quarter, and which agent is the biggest?"*
+- *"Why did ServiceNow Duplicate Incidents spike in late October? What should we change first?"*
+- *"Prepare the ESRS E1 datapoints for our AI services, location- and market-based."*
+- *"Show me what this skill does"*, which runs it on a simulated demo fleet.
+
+## What you get
+
+On the demo fleet (`assets/demo-fleet.csv`, simulated, 7 agents, 90 days):
+
+> **1,465 kWh · 385 kg CO₂e** (location-based) · 4.6 M calls · baseline energy model, estimates from tokens
+>
+> | Agent | kWh | Share | Wh / call | Retries |
+> |---|---:|---:|---:|---:|
+> | ServiceNow KB AI | 738.7 | 50% | 0.72 | 3.0% |
+> | ServiceNow LEAP | 364.0 | 25% | 0.20 | 2.0% |
+> | Copilot – M365 Summaries | 112.7 | 8% | 0.69 | 3.0% |
+>
+> **5 anomaly days** · ServiceNow Duplicate Incidents, Oct 24–28, up to 2.8× its normal: a retry loop.
+>
+> **ESRS E1** · E1-5 energy 1.47 MWh, 100% renewable (provider reports) · E1-6 Scope 3 cat. 1: 0.38 t CO₂e location-based, 0.02 t market-based.
+
+Then it ranks the reductions (smaller models for simple requests, process only changed items, retire duplicate content, cap retries…) and shows the EcoLogits figure as an upper bound. The skill uses three standard model classes, so its totals differ slightly from the dashboard below.
+
+---
+
+## The dashboard
 
 ![Overview](docs/img/overview.png)
 
@@ -85,18 +122,6 @@ Open http://localhost:8080. There is no build step. The page fetches `data/*.jso
 To check that a copy is complete, run `python3 scripts/check-site.py` (on Windows `py scripts/check-site.py`).
 
 The published version is a single page built with `npm run build:artifact` (`dist/artifact.html`). The assistant works there, through the viewer's Claude account. It does not work locally.
-
----
-
-## Use it as an AI skill (APM)
-
-The same method ships as an [APM](https://microsoft.github.io/apm/) skill for Claude Code, GitHub Copilot and OpenCode. Your assistant learns to estimate the energy and CO₂e of AI agents from a usage CSV, find anomalies, rank reductions and prepare ESRS E1 datapoints.
-
-```bash
-apm install https://assets.engine.capgemini.com/engine_ooprea/greenlight_dimmer
-```
-
-Add `--target claude` (or `copilot`, `opencode`) if no assistant is detected. Then ask, for example: *"How much energy did our AI agents use last quarter?"* with your usage CSV. The skill lives in `.apm/skills/greenlight-dimmer/`: instructions, the `estimate.py` script (Python 3, standard library only), the methodology, the reduction levers and a CSV template.
 
 ---
 

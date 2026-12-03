@@ -25,6 +25,7 @@ Estimate what AI agents cost in energy and emissions, show where it goes, and ra
    python3 scripts/estimate.py usage.csv --json
    ```
    It reports energy and CO2e per agent, share of the total, Wh per call, retry overhead, anomaly days and the ESRS E1 table.
+   To show what the skill does before the user has data, run it on `assets/demo-fleet.csv`: a simulated fleet of 7 agents over 90 days, with a retry loop on purpose. Say it is simulated.
 3. **Show a range, not one number.** Run both energy models. `baseline` (≈0.32 Wh per request) sits between Google's and OpenAI's published figures; `ecologits` is usually several times higher because it assumes very large models. Present the baseline as the working estimate and EcoLogits as the upper bound.
 4. **Explain where the energy goes.** Lead with one sentence ("X uses N% of the energy"), then the top agents, then anomalies (days above 2× the agent's median, weekdays and weekends compared separately; a run of them usually means a retry loop).
 5. **Propose reductions**, ranked by kWh saved, each with effort and confidence. See `references/reductions.md` for the usual levers and typical sizes. Apply them in order on the remaining energy so savings are not double counted.

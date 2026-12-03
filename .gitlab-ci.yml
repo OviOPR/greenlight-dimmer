@@ -1,0 +1,11 @@
+# GreenLight Dimmer is a static page (HTML, JS, JSON): there is nothing to compile.
+# Having this file turns off GitLab Auto DevOps, whose Docker build job fails on the
+# Capgemini shell runner (/build/build.sh: No such file or directory).
+stages:
+  - check
+
+check-site:
+  stage: check
+  script:
+    - python3 --version
+    - python3 scripts/check-site.py

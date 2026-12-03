@@ -75,6 +75,15 @@ npm start
 
 Open http://localhost:8080. There is no build step. The page fetches `data/*.json`, so open it through the server, not as a file.
 
+**All you need is Python 3 and a browser.** No npm packages; d3 is included in `vendor/`. Without Node, start the same server directly from the project folder:
+
+| System | Command |
+|---|---|
+| macOS, Linux | `python3 -m http.server 8080` |
+| Windows | `py -m http.server 8080` (install Python from python.org first) |
+
+To check that a copy is complete, run `python3 scripts/check-site.py` (on Windows `py scripts/check-site.py`).
+
 The published version is a single page built with `npm run build:artifact` (`dist/artifact.html`). The assistant works there, through the viewer's Claude account. It does not work locally.
 
 ---

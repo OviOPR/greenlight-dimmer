@@ -28,5 +28,47 @@ if(theme){
 }
 const plan=document.getElementById('see-plan');
 if(plan)plan.addEventListener('click',()=>{select(document.getElementById('tabbtn-savings'));window.scrollTo({top:0,behavior:'smooth'});});
+// "Ask about this": one small button per card that sends the card's question to the assistant.
+const askBtn=(q,label)=>{const b=document.createElement('button');b.type='button';b.className='em-ask';b.setAttribute('aria-label','Ask about '+label);b.title='Ask about this';
+ b.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>';
+ b.addEventListener('click',()=>{if(window.glAsk)window.glAsk(q);});return b;};
+document.querySelectorAll('.em-card .em-ch').forEach(ch=>{
+ const h=ch.querySelector('h2');if(!h)return;const name=h.textContent.trim(),sub=(ch.querySelector('p')||{}).textContent||'';
+ const b=askBtn('Explain the "'+name+'" card'+(sub?' ('+sub.trim()+')':'')+': what it shows, where the data comes from and how it is calculated. Keep it short.',name);
+ const ctl=ch.querySelector('.em-ctl');if(ctl)ctl.appendChild(b);else{b.classList.add('em-ask-end');ch.appendChild(b);}
+});
+const hero=document.getElementById('em-hero');
+if(hero){const b=askBtn('Explain the Overview headline, the 90-day total, the equivalents and the 72% that can be saved: where each number comes from and how it is calculated. Keep it short.','the overview');b.classList.add('em-ask-hero');hero.appendChild(b);}
+
+// Presentation mode: Overview → Agents → Savings → Report, one section per step.
+const SLIDES=['tabbtn-dash','tabbtn-agents','tabbtn-savings','tabbtn-report'].map(id=>document.getElementById(id)).filter(Boolean);
+const bar=document.getElementById('present-bar'),presentBtn=document.getElementById('rail-present');
+let slide=0,presenting=false,ownFs=false;
+function go(i){
+ slide=Math.max(0,Math.min(SLIDES.length-1,i));select(SLIDES[slide]);window.scrollTo({top:0,behavior:'smooth'});
+ document.getElementById('pb-step').textContent=(slide+1)+' / '+SLIDES.length;
+ document.getElementById('pb-name').textContent=SLIDES[slide].querySelector('.em-rail-label').textContent;
+ document.getElementById('pb-prev').disabled=slide===0;document.getElementById('pb-next').disabled=slide===SLIDES.length-1;
+}
+function present(on){
+ presenting=on;document.body.classList.toggle('em-presenting',on);bar.hidden=!on;
+ if(on){const cur=SLIDES.findIndex(b=>b.getAttribute('aria-selected')==='true');go(cur<0?0:cur);
+  const el=document.documentElement;if(el.requestFullscreen&&!document.fullscreenElement){el.requestFullscreen().then(()=>{ownFs=true;}).catch(()=>{});}
+  document.getElementById('pb-next').focus();}
+ else{if(ownFs&&document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});ownFs=false;if(presentBtn)presentBtn.focus();dash.refresh();}
+}
+if(presentBtn&&bar){
+ presentBtn.addEventListener('click',()=>present(true));
+ document.getElementById('pb-prev').addEventListener('click',()=>go(slide-1));
+ document.getElementById('pb-next').addEventListener('click',()=>go(slide+1));
+ document.getElementById('pb-exit').addEventListener('click',()=>present(false));
+ document.addEventListener('keydown',e=>{
+  if(!presenting||(e.target.closest&&e.target.closest('input,textarea,select,.ai-panel')))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(slide+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(slide-1);}
+  else if(e.key==='Escape'){present(false);}
+ });
+ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&ownFs&&presenting){ownFs=false;present(false);}});
+}
 const start=btns.find(b=>hash[b.id]===location.hash);if(start)select(start);
 })();

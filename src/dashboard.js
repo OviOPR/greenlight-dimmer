@@ -260,6 +260,11 @@ dash.calc('agents',{title:'All agents',description:'Every agent the dashboard tr
   return live.sort(by).concat(sim.sort(by));
  }});
 const fmtEnergy=k=>k>=1?f1(k)+' kWh':f1(k*1000)+' Wh';
+// Overview equivalents (rough comparisons; sources in Methodology).
+dash.calc('equiv',{title:'Energy equivalents',description:'The 90-day total compared with EU homes (300 kWh a month each, ODYSSEE-MURE) and electric-car driving (19 kWh per 100 km, ICCT).',inputs:['kpi'],
+ fn:([k])=>[{total_kwh:k.total_kwh,home_months:Math.round(k.total_kwh/300),ev_km:Math.round(k.total_kwh/0.19/100)*100}]});
+dash.draw('eq_homes',el=>{const r=rows('equiv');el.textContent=r&&r[0]?'≈ '+f0(r[0].home_months):'—';});
+dash.draw('eq_km',el=>{const r=rows('equiv');el.textContent=r&&r[0]?'≈ '+f0(r[0].ev_km):'—';});
 // Header pill: the period the data covers.
 dash.draw('period',el=>{const d=rows('daily');if(!d||!d.length){el.textContent='Data · last 90 days';return;}
  const ds=d.map(r=>r.date).sort(),a=parse(ds[0]),b=parse(ds[ds.length-1]),y=d3.utcFormat('%Y');

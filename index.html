@@ -41,6 +41,10 @@
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
 </defs></svg>
 
@@ -65,10 +69,18 @@
       </div>
       <span class="em-rail-sep" aria-hidden="true"></span>
       <button type="button" class="em-rail-btn" id="rail-ai"><svg class="ic"><use href="#i-chat"/></svg><span class="em-rail-label">Ask the data</span></button>
+      <button type="button" class="em-rail-btn" id="rail-present"><svg class="ic"><use href="#i-play"/></svg><span class="em-rail-label">Present</span></button>
       <button type="button" class="em-rail-btn" id="rail-help"><svg class="ic"><use href="#i-help"/></svg><span class="em-rail-label">Methodology</span></button>
     </div>
     <button type="button" class="em-rail-btn em-rail-solo" id="rail-theme" aria-pressed="false"><svg class="ic"><use href="#i-moon" id="rail-theme-ic"/></svg><span class="em-rail-label" id="rail-theme-label">Dark mode</span></button>
   </nav>
+  <div class="em-present-bar" id="present-bar" hidden>
+    <button type="button" class="em-pb-btn" id="pb-prev" aria-label="Previous section"><svg class="ic"><use href="#i-left"/></svg></button>
+    <span class="em-pb-title"><b id="pb-step">1 / 4</b> <span id="pb-name">Overview</span></span>
+    <button type="button" class="em-pb-btn" id="pb-next" aria-label="Next section"><svg class="ic"><use href="#i-chev"/></svg></button>
+    <span class="em-pb-sep" aria-hidden="true"></span>
+    <button type="button" class="em-pb-exit" id="pb-exit">Exit<kbd>esc</kbd></button>
+  </div>
 
   <div id="tab-dash" role="tabpanel" aria-labelledby="tabbtn-dash">
   <div class="em-stack">
@@ -83,6 +95,11 @@
       <div class="em-kl">Total energy · last 90 days</div>
       <div class="em-big"><span data-draw="t_total" data-source="kpi" data-field="total_kwh" data-row="0">—</span> <small>kWh</small></div>
       <div class="em-sub">Across <b data-draw="t_n" data-source="kpi" data-field="n_agents" data-row="0">—</b> AI agents · last 30 days <span data-draw="k_d30" data-source="kpi" data-field="delta30_pct" data-row="0">—</span>% vs the previous 30</div>
+      <div class="em-equiv" id="em-equiv">
+        <span class="em-eq"><svg class="ic"><use href="#i-home"/></svg><span><b data-draw="eq_homes" data-source="equiv" data-field="home_months" data-row="0">—</b> EU homes' electricity for a month</span></span>
+        <span class="em-eq"><svg class="ic"><use href="#i-car"/></svg><span><b data-draw="eq_km" data-source="equiv" data-field="ev_km" data-row="0">—</b> km in an electric car</span></span>
+        <span class="em-eq-note">Approximate equivalents · see Methodology</span>
+      </div>
       <button type="button" class="em-cta" id="see-plan">See the plan<svg class="ic"><use href="#i-chev"/></svg></button>
     </div>
     <div class="em-ring" id="em-ring" data-draw="ring" data-source="kpi" data-field="saved_pct" data-row="0"></div>
@@ -205,6 +222,7 @@
     <p>Regions: the daily data has no region column, so each agent is placed in the region whose grid intensity matches its CO₂e per kWh (data/regions.json). EU-North hosts no agents today; it is shown because it is the cleanest grid for shifting batch work. The optimized CO₂e keeps each agent in its current region.</p>
     <p>ESRS E1: energy (E1-5) and Scope 3 category 1 emissions (E1-6) are location-based estimates; annualized values scale the 90 days by 365/90. Renewable share and market-based emissions need data from the providers and are left empty. The reductions under E1-4 are the planning scenario, not an adopted target.</p>
     <p>Live pilot (oceanv2): model calls, tokens, cost and run status are real, read from the agent_runs and agent_steps tables of the oceanv2 database with scripts/import-oceanv2.py. Steps are summed rather than runs, because a parent run's cost includes its sub-agents. Energy is estimated as output tokens × 1.5 Wh per 1,000 (large model class) × PUE 1.2. Output tokens are used because most input is served from the prompt cache; cached input is now logged too and kept in data/oceanv2.json. The Nereus chat assistant appears as nereus-chat once questions are logged (counts and cost only, no text). CO₂e assumes the model is served from US-East.</p>
+    <p>Equivalents on the Overview are rough comparisons, not measurements: an EU home uses about 3,600 kWh of electricity a year, so 300 kWh a month (ODYSSEE-MURE, EU average per dwelling), and an electric car uses about 19 kWh per 100 km in real driving (ICCT owner data, 18.7 kWh/100 km).</p>
     <p>The figures are estimates, not direct measurements, because SaaS providers do not publish real energy consumption.</p>
   </details>
   </div>

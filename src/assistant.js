@@ -108,6 +108,8 @@ const open=v=>{panel.hidden=!v;fab.setAttribute('aria-expanded',String(v));if(v)
 fab.addEventListener('click',()=>open(panel.hidden));
 $('ai-close').addEventListener('click',()=>{open(false);fab.focus();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){open(false);fab.focus();}});
+// "Ask about this" buttons on the cards: open the panel and send that card's question.
+window.glAsk=q=>{open(true);if(closedFor){box.value=q;return;}if(!busy)ask(q);};
 
 (async()=>{
  if(!window.claude||typeof window.claude.use!=='function'){disable('The assistant works in the published page, where it uses your Claude account. It is not available when the dashboard runs locally.');return;}

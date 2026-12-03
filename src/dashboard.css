@@ -259,3 +259,4 @@ body.em-presenting .em-rail,body.em-presenting .ai-fab,body.em-presenting .em-as
 .em-loading .em-wrap{min-height:140px;border-radius:12px}
 .em-loading .em-wrap table{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.em-loading *{animation:none!important}}
+.em-loading,.em-loading *{transition:none!important}

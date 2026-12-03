@@ -73,7 +73,8 @@ if(presentBtn&&bar){
 // Loading skeleton: drop it once the first draws have run (or after 8 s, so it never sticks).
 const root=document.getElementById('em-root');
 const loaded=()=>{if(root){root.classList.remove('em-loading');root.removeAttribute('aria-busy');}};
-let firstCall=true;dash.onData(()=>{if(firstCall){firstCall=false;return;}loaded();}); // runs after each full redraw
 setTimeout(loaded,8000);
 const start=btns.find(b=>hash[b.id]===location.hash);if(start)select(start);
+// Every draw is registered by now: draw once, synchronously, then drop the skeleton.
+dash.refresh();loaded();
 })();

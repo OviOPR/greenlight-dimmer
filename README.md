@@ -1,84 +1,134 @@
-# GreenLight Dimmer · AI Energy Monitor
+# GreenLight Dimmer
 
-*Turn AI down, not off.*
+### Turn AI down, not off.
 
-A dashboard that watches the AI agents (ServiceNow KB AI, LEAP, Duplicate Incidents, Claude, GPT, Copilot), estimates their energy and CO₂e, flags anomalies and ranks the savings.
+GreenLight Dimmer shows how much energy your AI agents use, where it goes, and how to cut it, without switching anything off. It follows each agent from the tokens it processes to the kilowatt-hours and CO₂e they cost, finds the waste, and ranks what to change. It also prepares the numbers for ESRS E1 climate reporting.
 
-> **All data in `data/` is simulated** (90 days, 7 agents, fixed seed). Energy is estimated, not measured.
+Built by Capgemini Engineering for the AI Hackathon 2026. ESG, with the emphasis on **E**.
+
+![Overview](docs/img/overview.png)
+
+> **About the data.** The fleet of 7 agents ("Demo") is simulated over 90 days. The oceanv2 agents ("Live") are real usage. Energy and emissions are always estimated from tokens, never measured. See [Methodology](#methodology).
+
+---
+
+## At a glance
+
+| | |
+|---|---|
+| **1,493 kWh** | used by 7 AI agents in 90 days |
+| **81%** | of it from three ServiceNow agents |
+| **−72%** | possible with the recommended changes, applied in order (1,072 kWh) |
+| **5 days** | of anomalies caught, including a retry loop |
+| **≈ 7,900 km** | the same energy in an electric car |
+
+---
+
+## The pages
+
+A rail on the left takes you through the story, then to the tools.
+
+### Overview
+One sentence says what matters: *ServiceNow uses 81% of the energy. The plan cuts 72%.* Below it are the 90-day total, everyday equivalents, four key figures, the ServiceNow footprint (53,000 articles, 9,000 duplicates, 2M+ incidents), the share by platform and the anomalies found.
+
+### Agents
+Every agent on one page: status, data source (Demo or Live), region, last activity and energy. Daily energy with anomalies marked, Wh per request, a weekly heatmap, and the live oceanv2 pilot.
+
+![Agents](docs/img/agents.png)
+
+### Savings plan
+The path from today to the optimized level, one step at a time, with no double counting: route simple requests to a small model, process only changed incidents, retire duplicate articles, cap retries, and more. Each recommendation comes with its effort and confidence.
+
+![Savings plan](docs/img/savings.png)
+
+### Report
+Energy and emissions by region, and the ESRS E1 datapoints the dashboard can feed: E1-5 energy, E1-6 Scope 3 category 1 (location-based), E1-3 actions, E1-4 targets. One click copies the table as CSV. The methodology and its sources are here too.
+
+![Report](docs/img/report.png)
+
+### Simulator
+Ask "what if": retire the duplicate articles, fix the retry loop, move to smaller models, change volumes or the hosting region. Results update as you drag, against today's data. Copy the matching commands to run the same scenario with the scripts.
+
+![Simulator](docs/img/simulator.png)
+
+### Import CSV
+Drop in usage exports from ServiceNow, the simulator or any platform. The page checks every row, shows what would change per agent, and can show the result in the dashboard for this visit. Nothing is saved until you run the import script.
+
+![Import CSV](docs/img/import.png)
+
+---
+
+## Built for the demo
+
+- **Ask the data.** An assistant that answers from the dashboard's own numbers: where a figure comes from, how it is calculated, what ESRS E1 asks for. Every card has an *Ask about this* button.
+- **Present.** One click turns the page into slides: Overview, Agents, Savings plan, Report. Use the arrow keys or a clicker, and Esc to exit.
+- **Light and dark.** Follows the system, or switch from the rail.
+- **Honest numbers.** One number format everywhere, each figure shown once, and grey placeholders while data loads.
+
+---
 
 ## Run it
 
 ```bash
-npm start            # or: python3 -m http.server 8080
+npm start
 ```
 
-Open http://localhost:8080. No build step; open it through a server, not as a file, because the page fetches `data/*.json`.
+Open http://localhost:8080. There is no build step. The page fetches `data/*.json`, so open it through the server, not as a file.
 
-## Structure
+The published version is a single page built with `npm run build:artifact` (`dist/artifact.html`). The assistant works there, through the viewer's Claude account. It does not work locally.
+
+---
+
+## Bring your own data
+
+All platforms share one CSV format: one row per day and agent, with calls, tokens, cost, model class and region. See [docs/usage-csv.md](docs/usage-csv.md).
+
+```bash
+python3 scripts/simulate-servicenow.py --duplicates 0 --out data/import/sn-scenario.csv   # a scenario
+python3 scripts/import-usage.py data/import/sn-scenario.csv                              # preview
+python3 scripts/import-usage.py data/import/sn-scenario.csv --apply                      # write data/
+```
+
+The agents in the CSV replace their rows; the others stay. Without `--apply` nothing changes. To refresh the live oceanv2 agents, start their local database and run `python3 scripts/import-oceanv2.py`.
+
+---
+
+## Methodology
+
+- **Energy** = (input + output tokens) × Wh per 1,000 tokens for the model class (large 0.16, medium 0.065, small 0.053) × PUE 1.2. The simulated average is about 0.32 Wh per request, between the figures published by Google (0.24 Wh) and OpenAI (0.34 Wh). See [docs/energy-coefficients.md](docs/energy-coefficients.md).
+- **Emissions** = kWh × grid intensity of the hosting region: EU-West 250, EU-North 40, US-East 380 g CO₂e/kWh.
+- **Live agents** (oceanv2): calls, tokens and cost are logged; energy is estimated from output tokens (1.5 Wh per 1,000, large class) and shown in Wh, apart from the simulated totals.
+- **ESRS E1**: AI services run in the providers' data centres, so they count as Scope 3, category 1 (purchased services), location-based. Annual values scale the 90 days by 365/90. Renewable share and market-based emissions stay empty until the providers share that data.
+- **Equivalents**: an EU home uses about 3,600 kWh of electricity a year (ODYSSEE-MURE); an electric car about 19 kWh per 100 km in real driving (ICCT).
+- **Savings** are scenario assumptions, not measurements. Validate them with real usage before quoting them.
+
+---
+
+## Inside
 
 | Path | What it is |
 |---|---|
-| `index.html` | Page layout (hero, KPIs, ServiceNow footprint, charts, tables, regions, ESRS E1 view, methodology) |
-| `src/dashboard.js` | Calculations (`dash.calc`) and charts (`dash.draw`), built with d3 v7 |
-| `src/dash-runtime.js` | Small local stand-in for the Claude dashboard `dash` API: loads JSON, runs calcs, redraws on resize |
-| `src/dashboard.css` | Dashboard styles (Apple-style cards) |
-| `src/theme.css` | Colour tokens; dark by default, light when the OS is in light mode |
-| `data/daily.json` | Calls, tokens, kWh, CO₂e per agent per day |
-| `data/totals.json` | 90-day totals per agent |
-| `data/recs.json` | Recommended actions with kWh saved (applied one after another, no double counting) |
-| `data/scale.json` | ServiceNow volumes: 53,000 KB articles, 9,000 duplicates, 2M+ incidents |
-| `data/regions.json` | Grid intensity per hosting region (g CO₂e/kWh) |
-| `data/oceanv2.json` | **Real** usage of the oceanv2 agents (calls, tokens, cost per day and agent), from `scripts/import-oceanv2.py` |
-| `vendor/d3.min.js` | d3 v7, vendored so the page works offline |
-| `scripts/simulate-servicenow.py` | ServiceNow usage simulator: writes a usage CSV for scenarios (see `docs/usage-csv.md`) |
-| `scripts/import-usage.py` | Imports usage CSVs (simulator, ServiceNow export, other platforms) into `data/`; preview by default, `--apply` to write |
-| `data/import/` | Sample simulator output (baseline, matches today's data within about 1%) |
-| `scripts/build-artifact.py` | `npm run build:artifact`: single-file page in `dist/` for publishing as a Claude artifact |
-| `docs/` | Demo script, deck figures, and the comparison of energy coefficients with published figures |
+| `index.html` | The page: rail, Overview, Agents, Savings plan, Report, Simulator, Import CSV, assistant |
+| `src/dashboard.js` | Calculations (`dash.calc`) and charts (`dash.draw`), with d3 v7 |
+| `src/simulator.js` · `src/importer.js` | The Simulator and Import CSV tabs |
+| `src/tabs.js` | Navigation rail, presentation mode, *Ask about this*, theme, loading state |
+| `src/assistant.js` | *Ask the data*, on the Claude artifact runtime |
+| `src/dash-runtime.js` | A small stand-in for the Claude dashboard `dash` API |
+| `src/theme.css` · `src/dashboard.css` | Colour tokens and Apple-style components |
+| `data/` | Daily usage, totals, recommendations, ServiceNow volumes, regions, oceanv2 usage |
+| `scripts/` | Simulator, CSV import, oceanv2 import, artifact build |
+| `docs/` | CSV format, demo script, deck figures, energy coefficients, screenshots |
 
-## Energy model
+Charts keep their `data-source` and `data-field` marks, so the page can move back into a Claude dashboard.
 
-- kWh = tokens × Wh per 1k tokens (by model class: large, medium, small) × PUE 1.2
-- CO₂e = kWh × grid intensity (EU-West 250, EU-North 40, US-East 380 g/kWh)
-- Coefficients are illustrative. In production, replace them with AI Energy Score / EcoLogits values and token counts from the providers' usage APIs.
+---
 
-## Live pilot: oceanv2 agents
+## Business case
 
-The oceanv2 (Nereus) agents log every model call with tokens and cost in Supabase (`agent_runs`, `agent_steps`). To refresh:
+€130k to build, €12k a month to run, €10k per new agent. Break-even in month 12; +€548k net after three years with twelve more agents, at five times the simulated volume. A planning scenario, not a quote.
 
-```bash
-cd "/Users/opreaovidiu/ocean 2" && corepack pnpm db:start   # local oceanv2 database
-cd /Users/opreaovidiu/Claude/greenlight-dimmer && python3 scripts/import-oceanv2.py
-```
+## What's next
 
-The Nereus chat assistant is imported as `nereus-chat` from `public.chat_usage` (oceanv2 migration `20261203000012_usage_logging.sql`), together with cached input tokens. Calls, tokens and cost are measured; energy is estimated from output tokens (large class, 1.5 Wh per 1k × PUE 1.2) and CO₂e assumes US-East. These figures are shown in their own section and are not added to the simulated totals.
-
-## ServiceNow simulator and CSV import
-
-All platforms share one CSV format (one row per day and agent: calls, tokens, cost, model class, region), described in `docs/usage-csv.md`.
-
-```bash
-python3 scripts/simulate-servicenow.py --duplicates 0 --no-retry-loop --out data/import/sn-scenario.csv
-python3 scripts/import-usage.py data/import/sn-scenario.csv           # preview: old vs new per agent
-python3 scripts/import-usage.py data/import/sn-scenario.csv --apply   # write data/*.json
-```
-
-The agents in the CSV replace their rows; the others are kept. Without `--apply` nothing changes. After an apply, update the key figures in `CLAUDE.md` and the deck, or revert with `git checkout data/`. A real ServiceNow export in the same columns is imported the same way.
-
-## ESRS E1 view
-
-- AI services run in the providers' data centres, so their emissions are reported as Scope 3, category 1 (purchased services), location-based.
-- The region of each agent is inferred from its CO₂e/kWh ratio, matched against `data/regions.json`.
-- Annualized values scale the 90 days by 365/90. E1-4 reductions are the planning scenario, not an adopted target.
-- "Download CSV" exports the table with a simulated-data note.
-
-## Planning scenario (from the deck's ROI slide)
-
-€130k to build once, €12k a month to run, €10k per new agent; break-even in month 12; +€548k net after 3 years with 12 more agents. Assumes 5× the simulated volume. A scenario, not a quote.
-
-## Next steps
-
-1. Replace `data/*.json` with real usage logs and billing exports (keep the same columns).
-2. Swap the coefficients for AI Energy Score / EcoLogits values once real token counts are in. Reviewed in `docs/energy-coefficients.md`: the current average (0.32 Wh per request) sits between Google's and OpenAI's published figures, so the data was left as is.
-3. Add a connector to ServiceNow (KB AI, LEAP, Duplicate Incidents first). The CSV format, simulator and import are ready; what is left is a script that pulls the AI usage logs through the REST Table API and writes that CSV (table name to confirm with the ServiceNow admin).
-4. ~~Add region / ESRS E1 reporting views.~~ Done: "Energy and emissions by region" and "ESRS E1 reporting view" (E1-3 to E1-6, CSV export). Renewable share and market-based emissions stay empty until the providers share that data.
+1. Connect ServiceNow through its REST Table API. The CSV format, simulator and import are ready.
+2. Replace the coefficients with AI Energy Score or EcoLogits values once real token counts are in.
+3. Add the providers' energy mix for market-based emissions and the renewable share.

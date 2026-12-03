@@ -32,6 +32,15 @@
 <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-term" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
 </defs></svg>
 
@@ -40,91 +49,63 @@
       <div class="em-eyebrow" id="em-eyebrow"><svg class="ic"><use href="#i-leaf"/></svg>Sustainability · AI operations</div>
       <h1 id="em-title">AI Energy Monitor</h1>
     </div>
-    <span class="em-badge" id="em-badge">Simulated data · last 90 days</span>
+    <span class="em-period" id="em-badge"><span class="em-period-dot" aria-hidden="true"></span><span class="em-period-main" data-draw="period" data-source="daily" data-field="date">Data · last 90 days</span><span class="em-period-tag" id="em-badge-tag" hidden></span></span>
   </div>
 
+  <nav class="em-rail" aria-label="Main">
+    <div class="em-rail-pill">
+      <div class="em-tabs" role="tablist" aria-label="Views" aria-orientation="vertical">
+        <button type="button" role="tab" id="tabbtn-dash" aria-controls="tab-dash" aria-selected="true"><svg class="ic"><use href="#i-home"/></svg><span class="em-rail-label">Overview</span></button>
+        <button type="button" role="tab" id="tabbtn-agents" aria-controls="tab-agents" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-cpu"/></svg><span class="em-rail-label">Agents</span></button>
+        <button type="button" role="tab" id="tabbtn-savings" aria-controls="tab-savings" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-leaf"/></svg><span class="em-rail-label">Savings plan</span></button>
+        <button type="button" role="tab" id="tabbtn-report" aria-controls="tab-report" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-doc"/></svg><span class="em-rail-label">Report · ESRS E1</span></button>
+        <span class="em-rail-sep" aria-hidden="true"></span>
+        <button type="button" role="tab" id="tabbtn-sim" aria-controls="tab-sim" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-sliders"/></svg><span class="em-rail-label">Simulator</span></button>
+        <button type="button" role="tab" id="tabbtn-imp" aria-controls="tab-imp" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-upload"/></svg><span class="em-rail-label">Import CSV</span></button>
+      </div>
+      <span class="em-rail-sep" aria-hidden="true"></span>
+      <button type="button" class="em-rail-btn" id="rail-ai"><svg class="ic"><use href="#i-chat"/></svg><span class="em-rail-label">Ask the data</span></button>
+      <button type="button" class="em-rail-btn" id="rail-help"><svg class="ic"><use href="#i-help"/></svg><span class="em-rail-label">Methodology</span></button>
+    </div>
+    <button type="button" class="em-rail-btn em-rail-solo" id="rail-theme" aria-pressed="false"><svg class="ic"><use href="#i-moon" id="rail-theme-ic"/></svg><span class="em-rail-label" id="rail-theme-label">Dark mode</span></button>
+  </nav>
+
+  <div id="tab-dash" role="tabpanel" aria-labelledby="tabbtn-dash">
+  <div class="em-stack">
+  <div class="imp-banner" id="imp-banner" role="status" hidden>
+    <svg class="ic"><use href="#i-upload"/></svg>
+    <span>Showing imported data from <b id="imp-banner-files"></b>. Not saved; reload or reset to go back.</span>
+    <button type="button" class="em-btn" id="imp-reset"><svg class="ic"><use href="#i-refresh"/></svg><span>Back to original data</span></button>
+  </div>
   <div class="em-card em-hero" id="em-hero">
     <div class="em-hero-main" id="em-take">
-      <div class="em-kl" style="margin-top:0">Total energy · last 90 days</div>
+      <h2 class="em-headline" data-draw="headline" data-source="sn kpi" data-field="share_pct saved_pct">—</h2>
+      <div class="em-kl">Total energy · last 90 days</div>
       <div class="em-big"><span data-draw="t_total" data-source="kpi" data-field="total_kwh" data-row="0">—</span> <small>kWh</small></div>
-      <div class="em-sub">Across <b data-draw="t_n" data-source="kpi" data-field="n_agents" data-row="0">—</b> AI agents · about <b data-draw="t_co2" data-source="kpi" data-field="total_co2" data-row="0">—</b> kg CO₂e</div>
-      <div class="em-facts">
-        <div class="em-fact" id="fact-top"><div class="em-chip c-orange"><svg class="ic"><use href="#i-bolt"/></svg></div><div><div class="em-fl">Biggest consumer</div><div class="em-fv"><span data-draw="t_top" data-source="kpi" data-field="top_agent" data-row="0">—</span> <small><span data-draw="t_share" data-source="kpi" data-field="top_share" data-row="0">—</span>% of total</small></div></div></div>
-        <div class="em-fact" id="fact-save"><div class="em-chip c-green"><svg class="ic"><use href="#i-down"/></svg></div><div><div class="em-fl">Savings potential</div><div class="em-fv"><span data-draw="t_saved" data-source="kpi" data-field="saved_kwh" data-row="0">—</span> kWh <small>(<span data-draw="t_pct" data-source="kpi" data-field="saved_pct" data-row="0">—</span>% of total)</small></div></div></div>
-      </div>
+      <div class="em-sub">Across <b data-draw="t_n" data-source="kpi" data-field="n_agents" data-row="0">—</b> AI agents · last 30 days <span data-draw="k_d30" data-source="kpi" data-field="delta30_pct" data-row="0">—</span>% vs the previous 30</div>
+      <button type="button" class="em-cta" id="see-plan">See the plan<svg class="ic"><use href="#i-chev"/></svg></button>
     </div>
     <div class="em-ring" id="em-ring" data-draw="ring" data-source="kpi" data-field="saved_pct" data-row="0"></div>
   </div>
-
   <div class="em-kpis" id="em-kpis">
-    <div class="em-card" id="kpi-total"><div class="em-chip c-blue"><svg class="ic"><use href="#i-bolt"/></svg></div><div class="em-kl">Energy, 90 days</div><div class="em-kv"><span data-draw="k_total" data-source="kpi" data-field="total_kwh" data-row="0">—</span> <small>kWh</small></div><div class="em-ks">Last 30 days <span data-draw="k_d30" data-source="kpi" data-field="delta30_pct" data-row="0">—</span>% vs previous 30</div></div>
     <div class="em-card" id="kpi-co2"><div class="em-chip c-green"><svg class="ic"><use href="#i-leaf"/></svg></div><div class="em-kl">Emissions</div><div class="em-kv"><span data-draw="k_co2" data-source="kpi" data-field="total_co2" data-row="0">—</span> <small>kg CO₂e</small></div><div class="em-ks">Grid intensity per region</div></div>
-    <div class="em-card" id="kpi-save"><div class="em-chip c-orange"><svg class="ic"><use href="#i-down"/></svg></div><div class="em-kl">Savings potential</div><div class="em-kv"><span data-draw="k_saved" data-source="kpi" data-field="saved_kwh" data-row="0">—</span> <small>kWh</small></div><div class="em-ks"><span data-draw="k_pct" data-source="kpi" data-field="saved_pct" data-row="0">—</span>% of total</div></div>
     <div class="em-card" id="kpi-cost"><div class="em-chip c-purple"><svg class="ic"><use href="#i-coin"/></svg></div><div class="em-kl">API cost</div><div class="em-kv">€<span data-draw="k_cost" data-source="kpi" data-field="cost_eur" data-row="0">—</span></div><div class="em-ks">Simulated list prices</div></div>
     <div class="em-card" id="kpi-retry"><div class="em-chip c-teal"><svg class="ic"><use href="#i-refresh"/></svg></div><div class="em-kl">Retry overhead</div><div class="em-kv"><span data-draw="k_retry" data-source="kpi" data-field="retry_pct" data-row="0">—</span><small>% of calls</small></div><div class="em-ks">Calls repeated after errors</div></div>
     <div class="em-card" id="kpi-anom"><div class="em-chip c-red"><svg class="ic"><use href="#i-alert"/></svg></div><div class="em-kl">Anomalies</div><div class="em-kv"><span data-draw="k_anom" data-source="kpi" data-field="n_anom" data-row="0">—</span> <small>days</small></div><div class="em-ks">Above 2× the agent's normal</div></div>
   </div>
-
-  <div class="em-card em-span" id="card-agents-all" style="margin-top:16px">
-    <div class="em-ch"><div class="em-chip c-blue"><svg class="ic"><use href="#i-list"/></svg></div><div><h2 id="h-agents-all">All agents</h2><p>Every agent the dashboard tracks. Live agents come from the oceanv2 run logs; the others are the simulated fleet. Active means calls in the last 7 days of that agent's data.</p></div>
-      <div class="em-ctl em-sum" data-draw="agentsSummary" data-source="agents" data-field="status"></div></div>
-    <div class="em-wrap"><table id="tbl-agents" data-source="agents" data-row-key="source,agent">
-      <thead><tr><th data-field="status">Status</th><th data-field="agent">Agent</th><th data-field="source">Data</th><th data-field="region">Region</th><th data-field="last_seen">Last seen</th><th class="num" data-field="calls">Calls</th><th class="num" data-field="kwh">Energy</th></tr></thead>
-      <tbody data-draw="agentsBody"></tbody></table></div>
-  </div>
-
-  <div class="em-card em-span" id="card-sn" style="margin-top:16px">
+  <div class="em-card em-span" id="card-sn">
     <div class="em-ch"><div class="em-chip c-purple"><svg class="ic"><use href="#i-layers"/></svg></div><div><h2 id="h-sn">ServiceNow footprint</h2><p>The ServiceNow agents use the most energy because of the volume of content they process.</p></div></div>
     <div class="em-sn" id="em-sn">
-      <div class="em-tile" id="tile-share"><div class="em-tl"><svg class="ic"><use href="#i-bolt"/></svg>Share of all energy</div><div class="em-kv"><span data-draw="sn_share" data-source="sn" data-field="share_pct" data-row="0">—</span><small>%</small></div><div class="em-ks"><span data-draw="sn_kwh" data-source="sn" data-field="now_kwh" data-row="0">—</span> kWh in 90 days</div></div>
       <div class="em-tile" id="tile-art"><div class="em-tl"><svg class="ic"><use href="#i-db"/></svg>Live KB articles</div><div class="em-kv"><span data-draw="sn_art" data-source="sn" data-field="live_articles" data-row="0">—</span></div><div class="em-ks">ServiceNow KB AI</div></div>
       <div class="em-tile" id="tile-dup"><div class="em-tl"><svg class="ic"><use href="#i-alert"/></svg>Duplicate articles</div><div class="em-kv"><span data-draw="sn_dup" data-source="sn" data-field="duplicate_articles" data-row="0">—</span></div><div class="em-ks"><span data-draw="sn_duppct" data-source="sn" data-field="dup_pct" data-row="0">—</span>% of live articles</div></div>
       <div class="em-tile" id="tile-inc"><div class="em-tl"><svg class="ic"><use href="#i-layers"/></svg>Incidents in scope</div><div class="em-kv"><span data-draw="sn_inc" data-source="sn" data-field="incidents_m" data-row="0">—</span><small>M+</small></div><div class="em-ks">ServiceNow LEAP</div></div>
       <div class="em-tile" id="tile-red"><div class="em-tl"><svg class="ic"><use href="#i-down"/></svg>Reduction potential</div><div class="em-kv"><span data-draw="sn_red" data-source="sn" data-field="red_pct" data-row="0">—</span><small>%</small></div><div class="em-ks"><span data-draw="sn_saved" data-source="sn" data-field="saved_kwh" data-row="0">—</span> kWh saved</div></div>
     </div>
   </div>
-
-  <div class="em-card em-span" id="card-bridge" style="margin-top:16px">
-    <div class="em-ch"><div class="em-chip c-green"><svg class="ic"><use href="#i-down"/></svg></div><div><h2 id="h-bridge">Path to the reduction</h2><p>From today's energy to the optimized level. Each step applies to what remains after the previous one, so nothing is counted twice.</p></div></div>
-    <div class="em-chart" id="chart-bridge" data-draw="bridge" data-source="bytype kpi" data-field="kwh_saved">—</div>
-  </div>
-
-  <div class="em-card em-span" id="card-stack" style="margin-top:16px">
-    <div class="em-ch"><div class="em-chip c-blue"><svg class="ic"><use href="#i-layers"/></svg></div><div><h2 id="h-stack">Daily energy by agent</h2><p>One line per agent. Red dots are anomalous days. Tap a name below to show or hide it.</p></div>
-      <div class="em-ctl"><div class="em-seg" id="em-mode" role="group" aria-label="Scale"><button type="button" class="on" data-mode="kwh">kWh</button><button type="button" data-mode="idx">× normal</button></div>
-      <div class="em-seg" id="em-range" role="group" aria-label="Time range"><button type="button" data-range="30">30D</button><button type="button" data-range="60">60D</button><button type="button" class="on" data-range="90">90D</button></div></div></div>
-    <div class="em-chart" id="chart-stack" data-draw="stack" data-source="daily totals anom" data-field="kwh">—</div>
-  </div>
-
   <div class="em-grid">
     <div class="em-card" id="card-platform">
       <div class="em-ch"><div class="em-chip c-purple"><svg class="ic"><use href="#i-pie"/></svg></div><div><h2 id="h-platform">Share by platform</h2><p>Where the energy goes</p></div></div>
       <div class="em-chart" id="chart-donut" data-draw="donut" data-source="platform kpi" data-field="kwh">—</div>
-    </div>
-    <div class="em-card" id="card-agents">
-      <div class="em-ch"><div class="em-chip c-blue"><svg class="ic"><use href="#i-cpu"/></svg></div><div><h2 id="h-agents">Consumption per agent</h2><p>kWh over 90 days</p></div></div>
-      <div class="em-chart" id="chart-bars" data-draw="bars" data-source="totals" data-field="kwh">—</div>
-    </div>
-    <div class="em-card" id="card-eff">
-      <div class="em-ch"><div class="em-chip c-teal"><svg class="ic"><use href="#i-pulse"/></svg></div><div><h2 id="h-eff">Efficiency</h2><p>Watt-hours per request. Lower is better.</p></div></div>
-      <div class="em-chart" id="chart-eff" data-draw="eff" data-source="eff" data-field="wh_per_call">—</div>
-    </div>
-    <div class="em-card" id="card-ba">
-      <div class="em-ch"><div class="em-chip c-green"><svg class="ic"><use href="#i-check"/></svg></div><div><h2 id="h-ba">Now vs optimized</h2><p>kWh per agent if all recommendations are applied</p></div></div>
-      <div class="em-chart" id="chart-ba" data-draw="ba" data-source="eff" data-field="after_kwh">—</div>
-    </div>
-  </div>
-
-  <div class="em-card em-span" id="card-heat" style="margin-top:16px">
-    <div class="em-ch"><div class="em-chip c-orange"><svg class="ic"><use href="#i-grid"/></svg></div><div><h2 id="h-heat">Weekly intensity</h2><p>Darker means more energy that week. Switch the scale to compare agents with themselves or with each other.</p></div>
-      <div class="em-ctl"><div class="em-seg" id="em-hscale" role="group" aria-label="Color scale"><button type="button" class="on" data-scale="agent">Per agent</button><button type="button" data-scale="all">All agents</button></div></div></div>
-    <div class="em-chart" id="chart-heat" data-draw="heat" data-source="heat" data-field="kwh">—</div>
-  </div>
-
-  <div class="em-grid">
-    <div class="em-card" id="card-types">
-      <div class="em-ch"><div class="em-chip c-green"><svg class="ic"><use href="#i-down"/></svg></div><div><h2 id="h-types">Savings by action</h2><p>Estimated kWh over 90 days</p></div></div>
-      <div class="em-chart" id="chart-types" data-draw="types" data-source="bytype" data-field="kwh_saved">—</div>
     </div>
     <div class="em-card" id="card-anom">
       <div class="em-ch"><div class="em-chip c-red"><svg class="ic"><use href="#i-alert"/></svg></div><div><h2 id="h-anom">Detected anomalies</h2><p>Days above twice the agent's median. Weekdays and weekends are compared separately.</p></div></div>
@@ -133,29 +114,35 @@
         <tbody data-draw="anomBody"></tbody></table></div>
     </div>
   </div>
-
-  <div class="em-card em-span" id="card-recs" style="margin-top:16px">
-    <div class="em-ch"><div class="em-chip c-blue"><svg class="ic"><use href="#i-list"/></svg></div><div><h2 id="h-recs">Recommendations</h2><p>Ranked by impact. Savings are computed without double counting.</p></div></div>
-    <div class="em-wrap"><table id="tbl-recs" data-source="recs" data-row-key="agent,action">
-      <thead><tr><th data-field="agent">Agent</th><th data-field="action">Action</th><th class="num" data-field="kwh_saved">kWh saved</th><th data-field="effort">Effort</th><th data-field="confidence">Confidence</th></tr></thead>
-      <tbody data-draw="recsBody"></tbody></table></div>
+  </div>
   </div>
 
-  <div class="em-card em-span" id="card-region" style="margin-top:16px">
-    <div class="em-ch"><div class="em-chip c-teal"><svg class="ic"><use href="#i-globe"/></svg></div><div><h2 id="h-region">Energy and emissions by region</h2><p>Where the agents run, how clean that grid is, and what is left after the recommendations.</p></div></div>
-    <div class="em-chart" id="chart-region" data-draw="regionBars" data-source="region" data-field="kwh">—</div>
+  <div id="tab-agents" role="tabpanel" aria-labelledby="tabbtn-agents" hidden>
+  <div class="em-stack">
+  <div class="em-sec"><h2>Agents</h2><p>Who uses the energy, how efficiently, and when</p></div>
+  <div class="em-card em-span" id="card-agents-all">
+    <div class="em-ch"><div class="em-chip c-blue"><svg class="ic"><use href="#i-list"/></svg></div><div><h2 id="h-agents-all">All agents</h2><p>Every agent the dashboard tracks. Live agents come from the oceanv2 run logs; the others are the simulated fleet. Active means calls in the last 7 days of that agent's data.</p></div>
+      <div class="em-ctl em-sum" data-draw="agentsSummary" data-source="agents" data-field="status"></div></div>
+    <div class="em-wrap"><table id="tbl-agents" data-source="agents" data-row-key="source,agent">
+      <thead><tr><th data-field="status">Status</th><th data-field="agent">Agent</th><th data-field="source">Data</th><th data-field="region">Region</th><th data-field="last_seen">Last seen</th><th class="num" data-field="calls">Calls</th><th class="num" data-field="kwh">Energy</th></tr></thead>
+      <tbody data-draw="agentsBody"></tbody></table></div>
   </div>
-
-  <div class="em-card em-span" id="card-esrs" style="margin-top:16px">
-    <div class="em-ch"><div class="em-chip c-green"><svg class="ic"><use href="#i-doc"/></svg></div><div><h2 id="h-esrs">ESRS E1 reporting view</h2><p>CSRD climate datapoints this dashboard can feed. AI services run in the providers' data centres, so their emissions count as Scope 3, category 1 (purchased services).</p></div>
-      <div class="em-ctl"><button type="button" class="em-btn" id="esrs-copy"><svg class="ic"><use href="#i-doc"/></svg><span>Copy CSV</span></button><button type="button" class="em-btn" id="esrs-csv"><svg class="ic"><use href="#i-dl"/></svg>Download CSV</button></div></div>
-    <div class="em-wrap"><table id="tbl-esrs" data-source="esrs" data-row-key="ref,datapoint">
-      <thead><tr><th data-field="ref">ESRS</th><th data-field="datapoint">Datapoint</th><th class="num" data-field="value">Value</th><th data-field="unit">Unit</th><th data-field="basis">Basis</th></tr></thead>
-      <tbody data-draw="esrsBody"></tbody></table></div>
-    <p class="em-note" style="margin:12px 0 0">Estimates from simulated data, for preparing a disclosure, not for filing. Values marked “Needs provider data” stay empty until the providers share energy mix and market-based factors.</p>
+  <div class="em-card em-span" id="card-stack">
+    <div class="em-ch"><div class="em-chip c-blue"><svg class="ic"><use href="#i-layers"/></svg></div><div><h2 id="h-stack">Daily energy by agent</h2><p>One line per agent. Red dots are anomalous days. Tap a name below to show or hide it.</p></div>
+      <div class="em-ctl"><div class="em-seg" id="em-mode" role="group" aria-label="Scale"><button type="button" class="on" data-mode="kwh">kWh</button><button type="button" data-mode="idx">× normal</button></div>
+      <div class="em-seg" id="em-range" role="group" aria-label="Time range"><button type="button" data-range="30">30D</button><button type="button" data-range="60">60D</button><button type="button" class="on" data-range="90">90D</button></div></div></div>
+    <div class="em-chart" id="chart-stack" data-draw="stack" data-source="daily totals anom" data-field="kwh">—</div>
   </div>
-
-  <div class="em-card em-span" id="card-ocean" style="margin-top:16px">
+  <div class="em-card em-span" id="card-eff">
+      <div class="em-ch"><div class="em-chip c-teal"><svg class="ic"><use href="#i-pulse"/></svg></div><div><h2 id="h-eff">Efficiency</h2><p>Watt-hours per request. Lower is better.</p></div></div>
+      <div class="em-chart" id="chart-eff" data-draw="eff" data-source="eff" data-field="wh_per_call">—</div>
+    </div>
+  <div class="em-card em-span" id="card-heat">
+    <div class="em-ch"><div class="em-chip c-orange"><svg class="ic"><use href="#i-grid"/></svg></div><div><h2 id="h-heat">Weekly intensity</h2><p>Darker means more energy that week. Switch the scale to compare agents with themselves or with each other.</p></div>
+      <div class="em-ctl"><div class="em-seg" id="em-hscale" role="group" aria-label="Color scale"><button type="button" class="on" data-scale="agent">Per agent</button><button type="button" data-scale="all">All agents</button></div></div></div>
+    <div class="em-chart" id="chart-heat" data-draw="heat" data-source="heat" data-field="kwh">—</div>
+  </div>
+  <div class="em-card em-span" id="card-ocean">
     <div class="em-ch"><div class="em-chip c-teal"><svg class="ic"><use href="#i-pulse"/></svg></div><div><h2 id="h-ocean">Live pilot: oceanv2 agents</h2><p>Real model calls, tokens and cost from the oceanv2 run logs (<span data-draw="o_period" data-source="oceanKpi" data-field="first">—</span>). Energy and CO₂e are estimated from output tokens. Kept apart from the simulated totals above.</p></div>
       <div class="em-ctl"><span class="em-badge em-badge-live">Measured usage · estimated energy</span></div></div>
     <div class="em-sn" id="em-ocean">
@@ -167,7 +154,50 @@
     </div>
     <div class="em-chart" id="chart-ocean" data-draw="oceanBars" data-source="ocean" data-field="wh" style="margin-top:18px">—</div>
   </div>
+  </div>
+  </div>
 
+  <div id="tab-savings" role="tabpanel" aria-labelledby="tabbtn-savings" hidden>
+  <div class="em-stack">
+  <div class="em-sec"><h2>Savings plan</h2><p>What to change, in order, and how much each step saves</p></div>
+  <div class="em-card em-span" id="card-bridge">
+    <div class="em-ch"><div class="em-chip c-green"><svg class="ic"><use href="#i-down"/></svg></div><div><h2 id="h-bridge">Path to the reduction</h2><p>From today's energy to the optimized level. Each step applies to what remains after the previous one, so nothing is counted twice.</p></div></div>
+    <div class="em-chart" id="chart-bridge" data-draw="bridge" data-source="bytype kpi" data-field="kwh_saved">—</div>
+  </div>
+  <div class="em-grid">
+    <div class="em-card" id="card-ba">
+      <div class="em-ch"><div class="em-chip c-green"><svg class="ic"><use href="#i-check"/></svg></div><div><h2 id="h-ba">Now vs optimized</h2><p>kWh per agent if all recommendations are applied</p></div></div>
+      <div class="em-chart" id="chart-ba" data-draw="ba" data-source="eff" data-field="after_kwh">—</div>
+    </div>
+    <div class="em-card" id="card-types">
+      <div class="em-ch"><div class="em-chip c-green"><svg class="ic"><use href="#i-down"/></svg></div><div><h2 id="h-types">Savings by action</h2><p>Estimated kWh over 90 days</p></div></div>
+      <div class="em-chart" id="chart-types" data-draw="types" data-source="bytype" data-field="kwh_saved">—</div>
+    </div>
+  </div>
+  <div class="em-card em-span" id="card-recs">
+    <div class="em-ch"><div class="em-chip c-blue"><svg class="ic"><use href="#i-list"/></svg></div><div><h2 id="h-recs">Recommendations</h2><p>Ranked by impact. Savings are computed without double counting.</p></div></div>
+    <div class="em-wrap"><table id="tbl-recs" data-source="recs" data-row-key="agent,action">
+      <thead><tr><th data-field="agent">Agent</th><th data-field="action">Action</th><th class="num" data-field="kwh_saved">kWh saved</th><th data-field="effort">Effort</th><th data-field="confidence">Confidence</th></tr></thead>
+      <tbody data-draw="recsBody"></tbody></table></div>
+  </div>
+  </div>
+  </div>
+
+  <div id="tab-report" role="tabpanel" aria-labelledby="tabbtn-report" hidden>
+  <div class="em-stack">
+  <div class="em-sec"><h2>Report</h2><p>Regions, ESRS E1 datapoints and how the numbers are made</p></div>
+  <div class="em-card em-span" id="card-region">
+    <div class="em-ch"><div class="em-chip c-teal"><svg class="ic"><use href="#i-globe"/></svg></div><div><h2 id="h-region">Energy and emissions by region</h2><p>Where the agents run, how clean that grid is, and what is left after the recommendations.</p></div></div>
+    <div class="em-chart" id="chart-region" data-draw="regionBars" data-source="region" data-field="kwh">—</div>
+  </div>
+  <div class="em-card em-span" id="card-esrs">
+    <div class="em-ch"><div class="em-chip c-green"><svg class="ic"><use href="#i-doc"/></svg></div><div><h2 id="h-esrs">ESRS E1 reporting view</h2><p>CSRD climate datapoints this dashboard can feed. AI services run in the providers' data centres, so their emissions count as Scope 3, category 1 (purchased services).</p></div>
+      <div class="em-ctl"><button type="button" class="em-btn" id="esrs-copy"><svg class="ic"><use href="#i-doc"/></svg><span>Copy CSV</span></button><button type="button" class="em-btn" id="esrs-csv"><svg class="ic"><use href="#i-dl"/></svg>Download CSV</button></div></div>
+    <div class="em-wrap"><table id="tbl-esrs" data-source="esrs" data-row-key="ref,datapoint">
+      <thead><tr><th data-field="ref">ESRS</th><th data-field="datapoint">Datapoint</th><th class="num" data-field="value">Value</th><th data-field="unit">Unit</th><th data-field="basis">Basis</th></tr></thead>
+      <tbody data-draw="esrsBody"></tbody></table></div>
+    <p class="em-note" style="margin:12px 0 0">Estimates from simulated data, for preparing a disclosure, not for filing. Values marked “Needs provider data” stay empty until the providers share energy mix and market-based factors.</p>
+  </div>
   <details id="em-method"><summary>Methodology and limits</summary>
     <p>Simulated scenario for 7 agents (3 ServiceNow, 2 Claude, 1 GPT, 1 Copilot) over 90 days. The ServiceNow volumes come from the figures you gave: about 53,000 live KB articles, about 9,000 of them duplicates, and over 2 million incidents handled by LEAP. Problems were injected on purpose: a retry loop in ServiceNow Duplicate Incidents, prompt growth in Claude – Code Review, and large models used for simple requests.</p>
     <p>The size of each saving is a scenario assumption, not a measurement. For example, retiring duplicate KB articles is set to match their share of the knowledge base (9,000 of 53,000), and routing simple requests to a small model assumes most of that traffic can be handled by it. Validate these percentages with real usage data before quoting them.</p>
@@ -177,6 +207,152 @@
     <p>Live pilot (oceanv2): model calls, tokens, cost and run status are real, read from the agent_runs and agent_steps tables of the oceanv2 database with scripts/import-oceanv2.py. Steps are summed rather than runs, because a parent run's cost includes its sub-agents. Energy is estimated as output tokens × 1.5 Wh per 1,000 (large model class) × PUE 1.2. Output tokens are used because most input is served from the prompt cache; cached input is now logged too and kept in data/oceanv2.json. The Nereus chat assistant appears as nereus-chat once questions are logged (counts and cost only, no text). CO₂e assumes the model is served from US-East.</p>
     <p>The figures are estimates, not direct measurements, because SaaS providers do not publish real energy consumption.</p>
   </details>
+  </div>
+  </div>
+
+  <div id="tab-sim" role="tabpanel" aria-labelledby="tabbtn-sim" hidden>
+  <div class="em-card em-hero sim-hero">
+    <div class="em-hero-main">
+      <div class="em-kl" style="margin-top:0">ServiceNow scenario simulator</div>
+      <p class="sim-lead">Change the knowledge base, incident volumes, models or the retry loop, and see what the ServiceNow agents would use over the same 90 days. The dashboard's data does not change.</p>
+      <div class="sim-presets" id="sim-presets" role="group" aria-label="Scenarios">
+        <button type="button" class="em-chipbtn on" data-preset="today">Today</button>
+        <button type="button" class="em-chipbtn" data-preset="dups">Retire duplicate articles</button>
+        <button type="button" class="em-chipbtn" data-preset="loop">Fix the retry loop</button>
+        <button type="button" class="em-chipbtn" data-preset="models">Smaller models</button>
+        <button type="button" class="em-chipbtn" data-preset="all">All of these</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sim-layout">
+    <form class="em-card sim-ctl" id="sim-form" autocomplete="off">
+      <div class="em-ch"><div class="em-chip c-purple"><svg class="ic"><use href="#i-sliders"/></svg></div><div><h2>Options</h2><p>The same parameters as scripts/simulate-servicenow.py</p></div></div>
+
+      <fieldset><legend>Knowledge base · KB AI</legend>
+        <label class="sim-f"><span>Live articles <output for="s-articles" id="o-articles"></output></span><input type="range" id="s-articles" data-key="articles" min="10000" max="100000" step="1000"></label>
+        <label class="sim-f"><span>Duplicate articles <output for="s-duplicates" id="o-duplicates"></output></span><input type="range" id="s-duplicates" data-key="duplicates" min="0" max="30000" step="500"></label>
+        <label class="sim-f"><span>Questions per weekday <output for="s-kbQueries" id="o-kbQueries"></output></span><input type="range" id="s-kbQueries" data-key="kbQueries" min="0" max="30000" step="10"></label>
+        <label class="sim-f sim-sel"><span>Model</span><select id="s-kbModel" data-key="kbModel"><option value="large">Large</option><option value="medium">Medium</option><option value="small">Small</option></select></label>
+      </fieldset>
+
+      <fieldset><legend>Incidents · LEAP</legend>
+        <label class="sim-f"><span>Incidents in scope <output for="s-incidents" id="o-incidents"></output></span><input type="range" id="s-incidents" data-key="incidents" min="250000" max="4000000" step="50000"></label>
+        <label class="sim-f"><span>Re-read each weekday <output for="s-leapRescan" id="o-leapRescan"></output></span><input type="range" id="s-leapRescan" data-key="leapRescan" min="0" max="3" step="0.01"></label>
+        <label class="sim-f sim-sel"><span>Model</span><select id="s-leapModel" data-key="leapModel"><option value="large">Large</option><option value="medium">Medium</option><option value="small">Small</option></select></label>
+      </fieldset>
+
+      <fieldset><legend>Duplicate detection · Duplicate Incidents</legend>
+        <label class="sim-f"><span>New incidents per weekday <output for="s-newIncidents" id="o-newIncidents"></output></span><input type="range" id="s-newIncidents" data-key="newIncidents" min="0" max="40000" step="100"></label>
+        <label class="sim-f sim-sel"><span>Model</span><select id="s-dupModel" data-key="dupModel"><option value="large">Large</option><option value="medium">Medium</option><option value="small">Small</option></select></label>
+        <label class="sim-chk"><input type="checkbox" id="s-retryLoop" data-key="retryLoop"><span>Retry loop, Oct 24–28</span></label>
+      </fieldset>
+
+      <fieldset><legend>Hosting</legend>
+        <label class="sim-f sim-sel"><span>Region</span><select id="s-region" data-key="region"></select></label>
+      </fieldset>
+
+      <button type="button" class="em-btn" id="sim-reset"><svg class="ic"><use href="#i-refresh"/></svg><span>Back to today</span></button>
+    </form>
+
+    <div class="sim-out">
+      <div class="em-sn" id="sim-tiles">
+        <div class="em-tile"><div class="em-tl"><svg class="ic"><use href="#i-bolt"/></svg>Total energy, 90 days</div><div class="em-kv"><span data-draw="sim_total" data-source="simKpi" data-field="total_sim" data-row="0">—</span><small> kWh</small></div><div class="em-ks" data-draw="sim_total_d" data-source="simKpi" data-field="total_chg">—</div></div>
+        <div class="em-tile"><div class="em-tl"><svg class="ic"><use href="#i-layers"/></svg>ServiceNow energy</div><div class="em-kv"><span data-draw="sim_sn" data-source="simKpi" data-field="sn_sim" data-row="0">—</span><small> kWh</small></div><div class="em-ks" data-draw="sim_sn_d" data-source="simKpi" data-field="sn_chg">—</div></div>
+        <div class="em-tile"><div class="em-tl"><svg class="ic"><use href="#i-leaf"/></svg>Emissions</div><div class="em-kv"><span data-draw="sim_co2" data-source="simKpi" data-field="co2_sim" data-row="0">—</span><small> kg CO₂e</small></div><div class="em-ks" data-draw="sim_co2_d" data-source="simKpi" data-field="co2_chg">—</div></div>
+        <div class="em-tile"><div class="em-tl"><svg class="ic"><use href="#i-coin"/></svg>API cost</div><div class="em-kv">€<span data-draw="sim_cost" data-source="simKpi" data-field="cost_sim" data-row="0">—</span></div><div class="em-ks" data-draw="sim_cost_d" data-source="simKpi" data-field="cost_chg">—</div></div>
+        <div class="em-tile"><div class="em-tl"><svg class="ic"><use href="#i-globe"/></svg>ServiceNow share</div><div class="em-kv"><span data-draw="sim_share" data-source="simKpi" data-field="share_sim" data-row="0">—</span><small>%</small></div><div class="em-ks">Today <span data-draw="sim_share_now" data-source="simKpi" data-field="share_now" data-row="0">—</span>%</div></div>
+        <div class="em-tile"><div class="em-tl"><svg class="ic"><use href="#i-down"/></svg>Savings still possible</div><div class="em-kv"><span data-draw="sim_saved" data-source="simKpi" data-field="saved_sim" data-row="0">—</span><small> kWh</small></div><div class="em-ks">From the recommendations</div></div>
+      </div>
+
+      <div class="em-card" style="margin-top:16px">
+        <div class="em-ch"><div class="em-chip c-green"><svg class="ic"><use href="#i-pulse"/></svg></div><div><h2>Daily energy, all agents</h2><p>Today's data against the scenario. Only the ServiceNow agents change.</p></div></div>
+        <div class="em-chart" data-draw="simLine" data-source="simDaily" data-field="kwh_sim">—</div>
+      </div>
+
+      <div class="em-card" style="margin-top:16px">
+        <div class="em-ch"><div class="em-chip c-blue"><svg class="ic"><use href="#i-list"/></svg></div><div><h2>Per agent</h2><p>Energy over 90 days, today and in the scenario</p></div></div>
+        <div class="em-wrap"><table data-source="simAgents" data-row-key="agent">
+          <thead><tr><th data-field="agent">Agent</th><th class="num" data-field="kwh_now">Today, kWh</th><th class="num" data-field="kwh_sim">Scenario, kWh</th><th class="num" data-field="chg">Change</th></tr></thead>
+          <tbody data-draw="simBody"></tbody></table></div>
+      </div>
+
+      <div class="em-card" style="margin-top:16px">
+        <div class="em-ch"><div class="em-chip c-teal"><svg class="ic"><use href="#i-term"/></svg></div><div><h2>Use this scenario in the data</h2><p>Run the same scenario with the scripts, preview it, then apply it if you want the dashboard to show it.</p></div>
+          <div class="em-ctl"><button type="button" class="em-btn" id="sim-copy-cmd"><svg class="ic"><use href="#i-doc"/></svg><span>Copy commands</span></button><button type="button" class="em-btn" id="sim-copy-csv"><svg class="ic"><use href="#i-doc"/></svg><span>Copy CSV</span></button></div></div>
+        <pre class="sim-cmd" id="sim-cmd"></pre>
+        <p class="em-note" style="margin:10px 0 0">The script adds day-to-day noise, so its figures differ from this page by about 1%. Copy CSV gives this page's scenario in the usage CSV format (docs/usage-csv.md).</p>
+      </div>
+    </div>
+  </div>
+
+  <details class="sim-method"><summary>How the simulator works</summary>
+    <p>Each ServiceNow agent is modelled per day: calls = volume × 0.35 on weekends; KB AI input per answer = 2,820 tokens × (1 + duplicates ÷ articles), because duplicates return redundant context; LEAP re-reads a share of the incidents in scope; the retry loop raises Duplicate Incidents' calls by 1.8× and its retries to 55% for five days.</p>
+    <p>The page runs this model twice, with today's settings and with yours, and scales today's daily data by the ratio. "Today" therefore matches the dashboard exactly, and a scenario changes only what its parameters change. Energy uses the same coefficients as the import (large 0.16, medium 0.065, small 0.053 Wh per 1k tokens, PUE 1.2); emissions use the chosen region's grid intensity; cost uses simulated list prices.</p>
+    <p>Savings still possible scale each agent's recommendations to its new energy, as the import does. They are not recomputed, so a scenario without duplicates still counts part of the "retire duplicate articles" saving.</p>
+  </details>
+  </div>
+
+  <div id="tab-imp" role="tabpanel" aria-labelledby="tabbtn-imp" hidden>
+  <div class="em-card em-hero imp-hero">
+    <div class="em-hero-main">
+      <div class="em-kl" style="margin-top:0">Import usage CSV</div>
+      <p class="sim-lead">Load usage exports from ServiceNow, the simulator or any platform. The page checks them, shows what would change, and can show them in the dashboard for this visit. Nothing is saved.</p>
+      <label class="imp-drop" id="imp-drop">
+        <input type="file" id="imp-file" accept=".csv,text/csv" multiple>
+        <svg class="ic"><use href="#i-upload"/></svg>
+        <span><b>Choose CSV files</b> or drop them here</span>
+        <small>One row per day and agent · the format in docs/usage-csv.md</small>
+      </label>
+      <div class="imp-acts">
+        <button type="button" class="em-btn" id="imp-sample"><svg class="ic"><use href="#i-db"/></svg><span>Try the sample (ServiceNow simulator)</span></button>
+        <button type="button" class="em-btn" id="imp-template"><svg class="ic"><use href="#i-doc"/></svg><span>Copy a template</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="em-card" style="margin-top:16px" id="imp-format">
+    <div class="em-ch"><div class="em-chip c-purple"><svg class="ic"><use href="#i-list"/></svg></div><div><h2>Columns</h2><p>Required first; the others are optional</p></div></div>
+    <div class="imp-cols">
+      <span class="em-pill p-req">date</span><span class="em-pill p-req">agent</span><span class="em-pill p-req">platform</span><span class="em-pill p-req">calls</span><span class="em-pill p-req">tokens_in</span><span class="em-pill p-req">tokens_out</span>
+      <span class="em-pill">retries</span><span class="em-pill">cost_eur</span><span class="em-pill">model</span><span class="em-pill">model_class</span><span class="em-pill">region</span><span class="em-pill">source</span>
+    </div>
+    <p class="em-note" style="margin:12px 0 0">Energy is estimated from tokens: (tokens_in + tokens_out) ÷ 1,000 × Wh per 1k tokens (large 0.16, medium 0.065, small 0.053; large if missing) × PUE 1.2. Emissions use the row's region (EU-West if missing). Agents in the files replace the same agents in the dashboard; the others stay.</p>
+  </div>
+
+  <div id="imp-results" hidden>
+    <div class="em-card" style="margin-top:16px">
+      <div class="em-ch"><div class="em-chip c-blue"><svg class="ic"><use href="#i-doc"/></svg></div><div><h2>Files</h2><p>What was read and what needs fixing</p></div>
+        <div class="em-ctl"><button type="button" class="em-btn" id="imp-clear"><svg class="ic"><use href="#i-x"/></svg><span>Clear</span></button></div></div>
+      <div class="em-wrap"><table data-source="impFiles" data-row-key="file">
+        <thead><tr><th data-field="file">File</th><th class="num" data-field="rows">Rows</th><th data-field="agents">Agents</th><th data-field="period">Period</th><th data-field="status">Status</th></tr></thead>
+        <tbody data-draw="impFilesBody"></tbody></table></div>
+      <ul class="imp-msgs" data-draw="impMsgs" data-source="impCheck" data-field="message"></ul>
+    </div>
+
+    <div class="em-sn" style="margin-top:16px">
+      <div class="em-tile"><div class="em-tl"><svg class="ic"><use href="#i-bolt"/></svg>Total energy after import</div><div class="em-kv"><span data-draw="imp_total" data-source="impKpi" data-field="total_after" data-row="0">—</span><small> kWh</small></div><div class="em-ks" data-draw="imp_total_d" data-source="impKpi" data-field="total_chg">—</div></div>
+      <div class="em-tile"><div class="em-tl"><svg class="ic"><use href="#i-upload"/></svg>Imported energy</div><div class="em-kv"><span data-draw="imp_kwh" data-source="impKpi" data-field="imported_kwh" data-row="0">—</span><small> kWh</small></div><div class="em-ks"><span data-draw="imp_rows" data-source="impKpi" data-field="rows" data-row="0">—</span> rows · <span data-draw="imp_agents" data-source="impKpi" data-field="agents" data-row="0">—</span> agents</div></div>
+      <div class="em-tile"><div class="em-tl"><svg class="ic"><use href="#i-leaf"/></svg>Imported emissions</div><div class="em-kv"><span data-draw="imp_co2" data-source="impKpi" data-field="imported_co2" data-row="0">—</span><small> kg CO₂e</small></div><div class="em-ks">Grid intensity per row's region</div></div>
+      <div class="em-tile"><div class="em-tl"><svg class="ic"><use href="#i-globe"/></svg>ServiceNow share</div><div class="em-kv"><span data-draw="imp_share" data-source="impKpi" data-field="share_after" data-row="0">—</span><small>%</small></div><div class="em-ks">Today <span data-draw="imp_share_now" data-source="impKpi" data-field="share_now" data-row="0">—</span>%</div></div>
+      <div class="em-tile"><div class="em-tl"><svg class="ic"><use href="#i-down"/></svg>Savings potential</div><div class="em-kv"><span data-draw="imp_saved" data-source="impKpi" data-field="saved_after" data-row="0">—</span><small> kWh</small></div><div class="em-ks">Today <span data-draw="imp_saved_now" data-source="impKpi" data-field="saved_now" data-row="0">—</span> kWh</div></div>
+    </div>
+
+    <div class="em-card" style="margin-top:16px">
+      <div class="em-ch"><div class="em-chip c-green"><svg class="ic"><use href="#i-list"/></svg></div><div><h2>What would change</h2><p>Energy per agent over the dashboard's data, today and after the import</p></div>
+        <div class="em-ctl"><button type="button" class="em-btn imp-apply" id="imp-apply"><svg class="ic"><use href="#i-check"/></svg><span>Show in dashboard</span></button></div></div>
+      <div class="em-wrap"><table data-source="impAgents" data-row-key="agent">
+        <thead><tr><th data-field="agent">Agent</th><th data-field="status">Import</th><th class="num" data-field="calls">Calls</th><th class="num" data-field="kwh_now">Today, kWh</th><th class="num" data-field="kwh_after">After, kWh</th><th class="num" data-field="chg">Change</th></tr></thead>
+        <tbody data-draw="impAgentsBody"></tbody></table></div>
+    </div>
+
+    <div class="em-card" style="margin-top:16px">
+      <div class="em-ch"><div class="em-chip c-teal"><svg class="ic"><use href="#i-term"/></svg></div><div><h2>Keep it in the data</h2><p>The page does not write files. To make the import permanent, save the CSV in data/import/ and run:</p></div>
+        <div class="em-ctl"><button type="button" class="em-btn" id="imp-copy-cmd"><svg class="ic"><use href="#i-doc"/></svg><span>Copy commands</span></button></div></div>
+      <pre class="sim-cmd" id="imp-cmd"></pre>
+    </div>
+  </div>
+  </div>
 
   <button type="button" class="ai-fab" id="ai-fab" aria-expanded="false" aria-controls="ai-panel"><svg class="ic"><use href="#i-chat"/></svg>Ask the data</button>
   <section class="ai-panel" id="ai-panel" role="dialog" aria-labelledby="ai-title" hidden>
@@ -209,7 +385,8 @@
 <script>
 // Load the datasets, then run the dashboard code.
 dash.load({daily:'data/daily.json',totals:'data/totals.json',recs:'data/recs.json',scale:'data/scale.json',regions:'data/regions.json',oceanv2:'data/oceanv2.json'})
-  .then(()=>{const s=document.createElement('script');s.src='src/dashboard.js';s.onload=()=>{const a=document.createElement('script');a.src='src/assistant.js';document.body.appendChild(a);};document.body.appendChild(s);});
+  .then(()=>{const files=['src/dashboard.js','src/simulator.js','src/importer.js','src/tabs.js','src/assistant.js'];
+    const next=()=>{const f=files.shift();if(!f)return;const s=document.createElement('script');s.src=f;s.onload=next;document.body.appendChild(s);};next();});
 </script>
 </body>
 </html>

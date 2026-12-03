@@ -24,7 +24,7 @@ body = body[: body.index('<script src="vendor/d3.min.js"></script>')].rstrip()
 body = re.sub(r'<button type="button" class="em-btn" id="esrs-csv">.*?</button>', "", body, flags=re.S)
 load_map = re.search(r"dash\.load\((\{.*?\})\)", html, re.S).group(1)
 
-for js in ("src/dash-runtime.js", "src/dashboard.js", "src/assistant.js"):
+for js in ("src/dash-runtime.js", "src/dashboard.js", "src/simulator.js", "src/importer.js", "src/tabs.js", "src/assistant.js"):
     assert "</script" not in read(js), js + " contains </script"
 
 page = f"""<title>{title}</title>
@@ -42,6 +42,9 @@ page = f"""<title>{title}</title>
 // Load the datasets, then run the dashboard code.
 function runDashboard(){{
 {read("src/dashboard.js")}
+{read("src/simulator.js")}
+{read("src/importer.js")}
+{read("src/tabs.js")}
 {read("src/assistant.js")}
 }}
 dash.load({load_map}).then(runDashboard);

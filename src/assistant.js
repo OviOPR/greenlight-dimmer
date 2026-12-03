@@ -34,13 +34,15 @@ function context(){
  // Monthly kWh per agent keeps the prompt small while still answering trend questions.
  const monthly={};daily.forEach(r=>{const k=r.agent+'|'+r.date.slice(0,7);monthly[k]=(monthly[k]||0)+r.kwh;});
  const months=Object.entries(monthly).map(([k,v])=>{const [agent,month]=k.split('|');return {agent,month,kwh:r1(v)};});
- const method=[...document.querySelectorAll('#em-method p')].map(p=>p.textContent.trim()).join('\n');
+ const method=[...document.querySelectorAll('#em-method p, .sim-method p')].map(p=>p.textContent.trim()).join('\n');
  const data={
   key_indicators:get('kpi'),platforms:get('platform'),servicenow_footprint:get('sn'),
   per_agent_efficiency_and_savings:get('eff'),savings_by_action:get('bytype'),recommendations:get('recs'),
   anomalies:get('anom'),regions:get('region'),regions_grid_intensity:get('regions'),esrs_e1_table:get('esrs'),
   all_agents:get('agents'),oceanv2_totals:get('oceanKpi'),oceanv2_per_agent:get('ocean'),
-  simulated_monthly_kwh_per_agent:months,servicenow_volumes:get('scale'),
+  simulated_monthly_kwh_per_agent:months,
+  import_csv_tab:window.glImportState?window.glImportState():null,
+  simulator_tab_current_scenario:{note:'What-if set in the Simulator tab; does not change the dashboard data',totals:get('simKpi'),per_agent:get('simAgents')},servicenow_volumes:get('scale'),
   simulated_period:daily.length?{from:daily[0].date,to:daily[daily.length-1].date,days:new Set(daily.map(r=>r.date)).size}:null
  };
  return `${RULES}\n\nMETHODOLOGY (as shown on the page):\n${method}\n\nPLANNING SCENARIO (deck, not in the data files): €130k to build, €12k a month to run, €10k per new agent, break-even in month 12, +€548k net after 3 years with 12 more agents, assuming 5x the simulated volume. A scenario, not a quote.\n\nDASHBOARD DATA (JSON):\n${JSON.stringify(data)}`;

@@ -155,8 +155,8 @@ dash.draw('donut',box=>{
  g.selectAll('path').data(arcs).join('path').attr('d',arc).style('fill',(d,i)=>col(i))
   .on('pointermove',(e,d)=>{const b=box.getBoundingClientRect();tip.show([d.data.platform,f1(d.data.kwh)+' kWh · '+d.data.share+'%',f1(d.data.co2_kg)+' kg CO₂e'],e.clientX-b.left,e.clientY-b.top);})
   .on('pointerleave',()=>tip.hide());
- g.append('text').attr('text-anchor','middle').attr('y',2).style('font-size','24px').style('font-weight',700).style('fill','var(--color-fg)').text(f0(k[0].total_kwh));
- g.append('text').attr('text-anchor','middle').attr('y',20).attr('class','em-tick').text('kWh total');
+ g.append('text').attr('text-anchor','middle').attr('y',2).style('font-size','24px').style('font-weight',700).style('fill','var(--color-fg)').text(p.length);
+ g.append('text').attr('text-anchor','middle').attr('y',20).attr('class','em-tick').text(p.length===1?'platform':'platforms');
  const dl=mk('div','em-dl');
  p.forEach((d,i)=>{const r=mk('div');const dot=mk('span','em-dot');dot.style.background=col(i);r.append(dot,mk('span',null,d.platform),mk('span',null,f1(d.kwh)+' kWh · '+d.share+'%'));dl.appendChild(r);});
  wrap.appendChild(dl);box.append(wrap,tip.el);
@@ -253,17 +253,24 @@ dash.calc('agents',{title:'All agents',description:'Every agent the dashboard tr
   const lastOf=(rows,agent)=>rows.filter(r=>r.agent===agent&&r.calls>0).reduce((m,r)=>r.date>m?r.date:m,'');
   const simEnd=daily.reduce((m,r)=>r.date>m?r.date:m,''),ocEnd=ocean.reduce((m,r)=>r.date>m?r.date:m,'');
   const active=(last,end)=>!!last&&(Date.parse(end)-Date.parse(last))/DAY<7;
-  const sim=totals.map(t=>{const last=lastOf(daily,t.agent);return {agent:t.agent,platform:t.platform,model:'—',region:regionOf.get(t.agent)||'—',source:'Simulated',last_seen:last,calls:t.calls,kwh:t.kwh,status:active(last,simEnd)?'Active':'Idle'};});
+  const sim=totals.map(t=>{const last=lastOf(daily,t.agent);return {agent:t.agent,platform:t.platform,model:'—',region:regionOf.get(t.agent)||'—',source:'Demo',last_seen:last,calls:t.calls,kwh:t.kwh,status:active(last,simEnd)?'Active':'Idle'};});
   const om=new Map();ocean.forEach(r=>{const o=om.get(r.agent)||{agent:r.agent,platform:'oceanv2',model:r.model,region:r.region,source:'Live',last_seen:'',calls:0,kwh:0};o.calls+=r.calls;o.kwh+=r.kwh;if(r.calls>0&&r.date>o.last_seen)o.last_seen=r.date;om.set(r.agent,o);});
   const live=[...om.values()].map(o=>({...o,kwh:Math.round(o.kwh*1e6)/1e6,status:active(o.last_seen,ocEnd)?'Active':'Idle'}));
   const by=(a,b)=>b.kwh-a.kwh;
   return live.sort(by).concat(sim.sort(by));
  }});
 const fmtEnergy=k=>k>=1?f1(k)+' kWh':f1(k*1000)+' Wh';
+// Header pill: the period the data covers.
+dash.draw('period',el=>{const d=rows('daily');if(!d||!d.length){el.textContent='Data · last 90 days';return;}
+ const ds=d.map(r=>r.date).sort(),a=parse(ds[0]),b=parse(ds[ds.length-1]),y=d3.utcFormat('%Y');
+ el.textContent='Data · '+(y(a)===y(b)?dShort(a):dLong(a))+' – '+dLong(b);});
+// Overview headline: the one sentence the page is about.
+dash.draw('headline',el=>{const s=rows('sn'),k=rows('kpi');if(!s||!k||!s.length||!k.length){el.textContent='—';return;}
+ el.replaceChildren('ServiceNow uses ',mk('span','em-hl-warn',s[0].share_pct+'%'),' of the energy. The plan cuts ',mk('span','em-hl-green',k[0].saved_pct+'%'),'.');});
 dash.draw('agentsSummary',el=>{
  const a=rows('agents');el.replaceChildren();if(!a)return;
  const n=s=>a.filter(s).length,chip=(txt,cls)=>{const c=mk('span','em-pill '+cls,txt);return c;};
- el.append(chip(n(x=>x.status==='Active')+' active of '+a.length,'p-High'),chip(n(x=>x.source==='Live')+' live','p-live'),chip(n(x=>x.source==='Simulated')+' simulated','p-gap'));
+ el.append(chip(n(x=>x.status==='Active')+' active of '+a.length,'p-High'),chip(n(x=>x.source==='Live')+' live','p-live'),chip(n(x=>x.source==='Demo')+' demo','p-gap'));
 });
 dash.draw('agentsBody',tb=>{
  tb.replaceChildren();const a=rows('agents');if(!a)return;

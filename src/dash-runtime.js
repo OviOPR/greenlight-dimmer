@@ -32,6 +32,8 @@
       }));
     },
     data, calc(id,def){calcs[id]=def;},
+    // Replace a dataset in memory (used by the Import CSV tab); nothing is written to disk.
+    set(id,rows){raw[id]=rows;status[id]='ok';this.refresh();},
     loader(){}, params(){return {};}, setParams(){}, resetParams(){}, setLink(){},
     refresh(){Object.keys(cache).forEach(k=>delete cache[k]);redraw();},
     draw(name,fn){ if(fn){draws.set(name,fn);queue();} else redraw(name); },

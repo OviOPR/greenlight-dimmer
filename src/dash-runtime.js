@@ -31,6 +31,19 @@
         catch(e){raw[id]=[];status[id]='error';console.error('load '+id,e);}
       }));
     },
+    // Simulated data: move every date by the same number of days so the period ends today
+    // (local time). Totals do not change. window.glDates keeps the shift for the other tabs.
+    rollToToday(id){
+      const rows=raw[id];if(!rows||!rows.length)return;
+      const ms=d=>Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10)),iso=t=>new Date(t).toISOString().slice(0,10);
+      const ds=rows.map(r=>r.date).sort(),from=ds[0],to=ds[ds.length-1],n=new Date();
+      // Whole weeks only, so weekdays stay weekdays (weekend patterns and anomalies depend on it):
+      // the period ends today or up to 6 days before.
+      const days=Math.floor(Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-ms(to))/864e5)/7)*7;
+      const shift=d=>iso(ms(d)+days*864e5);
+      window.glDates={days,from,to,shift,inRange:d=>d>=from&&d<=to};
+      if(days)rows.forEach(r=>{r.date=shift(r.date);});
+    },
     data, calc(id,def){calcs[id]=def;},
     // Replace a dataset in memory (used by the Import CSV tab); nothing is written to disk.
     set(id,rows){raw[id]=rows;status[id]='ok';this.refresh();},

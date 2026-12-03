@@ -56,6 +56,9 @@ function readFile(name,text,regions){
    res.rows.push({date,agent,platform,calls,retries,tokens_in:ti,tokens_out:to,kwh:r4(kwh),co2_kg:r4(kwh*regions[region]/1000),cost_eur:Math.round(cost*100)/100,model:get(r,'model'),model_class:cls,region});
   }catch(e){if(res.errors.length<5)res.errors.push(String(e));else if(res.errors.length===5)res.errors.push('More errors not shown.');}
  });
+ // Files dated in the original simulated period (e.g. from simulate-servicenow.py) move with the dashboard's dates.
+ const G=window.glDates;
+ if(G&&G.days&&res.rows.length&&res.rows.every(r=>G.inRange(r.date))){res.rows.forEach(r=>{r.date=G.shift(r.date);});res.notes.push('Dates moved by '+G.days+' days, like the simulated data, to match the current period.');}
  if(!res.rows.length&&!res.errors.length)res.errors.push('The file has a header but no rows.');
  if(noCost)res.notes.push('No cost_eur on some rows; cost counted as 0.');
  if(noClass)res.notes.push('No model_class on some rows; large assumed.');

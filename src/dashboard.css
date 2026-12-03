@@ -266,3 +266,7 @@ body.em-presenting .em-rail,body.em-presenting .ai-fab,body.em-presenting .em-as
 #tbl-mix td,#tbl-models td{vertical-align:top}#tbl-mix .em-plat,#tbl-models .em-plat{margin-top:2px}
 .em-src{color:inherit;text-decoration:underline;text-decoration-color:rgba(120,120,128,.4);text-underline-offset:2px}
 @media(max-width:700px){.em-range{grid-template-columns:1fr}}
+.em-month{margin:12px 0 0;line-height:1.45;padding:10px 12px;border-radius:12px;background:rgba(120,120,128,.1);font-size:13px;color:var(--color-fg-muted)}
+.em-month b{color:var(--color-fg,inherit);font-weight:600}
+.em-month-dot{display:inline-block;vertical-align:1px;margin-right:8px;width:8px;height:8px;border-radius:50%;background:rgba(120,120,128,.6);flex:none}
+.em-month.ok .em-month-dot{background:#30D158}.em-month.bad .em-month-dot{background:#FF453A}

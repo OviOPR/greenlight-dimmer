@@ -9,7 +9,8 @@ const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=
 // Same coefficients as scripts/import-usage.py and the simulator script.
 const WH={large:.16,medium:.065,small:.053},PUE=1.2;
 const PRICE={large:[3,12],medium:[1,2.9],small:[1,2]};
-const LOOP=new Set(['2026-10-24','2026-10-25','2026-10-26','2026-10-27','2026-10-28']);
+// Retry-loop days of the simulated data, moved with the rest of the dates (see dash.rollToToday).
+const LOOP=new Set(['2026-10-24','2026-10-25','2026-10-26','2026-10-27','2026-10-28'].map(d=>window.glDates?window.glDates.shift(d):d));
 const DEF={articles:53000,duplicates:9000,kbQueries:13870,kbModel:'large',incidents:2000000,leapRescan:1.24,leapModel:'medium',newIncidents:17000,dupModel:'small',retryLoop:true,region:'EU-West'};
 const PRESETS={today:{},dups:{duplicates:0},loop:{retryLoop:false},models:{kbModel:'medium',leapModel:'small'},all:{duplicates:0,retryLoop:false,kbModel:'medium',leapModel:'small'}};
 let P={...DEF};

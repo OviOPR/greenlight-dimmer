@@ -22,6 +22,15 @@ dash.calc('anom',{title:'Anomalous consumption days',description:'Days when an a
   return daily.filter(r=>r.kwh>2*base[key(r)]).map(r=>({agent:r.agent,date:r.date,kwh:Math.round(r.kwh*100)/100,baseline:Math.round(base[key(r)]*100)/100,ratio:Math.round(r.kwh/base[key(r)]*10)/10})).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
  }});
 
+// The current calendar month (local time): how many of its days are in the data, and any anomalies in them.
+dash.calc('anomMonth',{title:'Anomalies this month',description:'Days of the current month covered by the data, and the anomalies found in them.',inputs:['daily','anom'],
+ fn:(daily,anom)=>{
+  const n=new Date(),p=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0');
+  const days=[...new Set(daily.map(r=>r.date))].filter(d=>d.startsWith(p)).sort(),hits=anom.filter(a=>a.date.startsWith(p));
+  const last=daily.reduce((m,r)=>r.date>m?r.date:m,'');
+  return [{month:new Date(n.getFullYear(),n.getMonth(),1).toLocaleDateString('en-US',{month:'long',year:'numeric'}),days_checked:days.length,anomalies:hits.length,data_end:last}];
+ }});
+
 dash.calc('kpi',{title:'Key indicators',description:'Totals, biggest consumer, potential savings, cost, retry share and the change over the last 30 days.',inputs:['daily','totals','recs','anom'],
  fn:(daily,totals,recs,anom)=>{
   const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0),r1=x=>Math.round(x*10)/10;
@@ -401,6 +410,13 @@ dash.draw('modelsBody',tb=>{
   tr.append(n,mk('td','num',f3(x.wh_large)),mk('td','num',f3(x.wh_medium)),mk('td','num',f3(x.wh_small)));tb.appendChild(tr);});
 });
 
+dash.draw('anomMonth',el=>{
+ const r=rows('anomMonth');el.replaceChildren();if(!r)return;const m=r[0],end=new Date(m.data_end+'T00:00:00');
+ const endTxt=end.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+ el.className='em-month '+(m.anomalies?'bad':m.days_checked?'ok':'wait');
+ el.append(mk('span','em-month-dot'),mk('b',null,m.month));
+ el.append(document.createTextNode(m.anomalies?' · '+m.anomalies+' anomal'+(m.anomalies===1?'y':'ies')+' so far':m.days_checked?' · no anomalies in the '+m.days_checked+' day'+(m.days_checked===1?'':'s')+' checked':' · not checked yet. The data ends '+endTxt+' and moves forward every week.'));
+});
 const esrsVal=x=>x.value==null?'—':d3.format(',.'+x.dp+'f')(x.value);
 const basisCls={'Estimated':'p-est','Scenario':'p-scn','Provider reports':'p-prov','Needs provider data':'p-gap'};
 dash.draw('esrsBody',tb=>{

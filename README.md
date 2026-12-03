@@ -8,7 +8,7 @@ Built by Capgemini Engineering for the AI Hackathon 2026. ESG, with the emphasis
 
 ![Overview](docs/img/overview.png)
 
-> **About the data.** The fleet of 7 agents ("Demo") is simulated over 90 days. The oceanv2 agents ("Live") are real usage. Energy and emissions are always estimated from tokens, never measured. See [Methodology](#methodology).
+> **About the data.** The fleet of 7 agents ("Demo") is simulated over 90 days, and its dates move forward when the page opens by whole weeks, so the period ends in the current week. The oceanv2 agents ("Live") are real usage. Energy and emissions are always estimated from tokens, never measured. See [Methodology](#methodology).
 
 ---
 

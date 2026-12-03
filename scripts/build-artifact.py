@@ -47,7 +47,7 @@ function runDashboard(){{
 {read("src/tabs.js")}
 {read("src/assistant.js")}
 }}
-dash.load({load_map}).then(runDashboard);
+dash.load({load_map}).then(()=>{{dash.rollToToday('daily');runDashboard();}});
 </script>
 """
 out = root / "dist" / "artifact.html"

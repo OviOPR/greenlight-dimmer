@@ -6,6 +6,8 @@
 
 Two ways to use it: as an **AI skill** for Claude Code, GitHub Copilot and OpenCode, or as a **dashboard** for demos and reviews. Built by Capgemini Engineering for the AI Hackathon 2026.
 
+⭐ **Find it in the [Capgemini AI artifacts catalog](https://artifacts.engine.capgemini.com/)**: search **greenlight-dimmer** (Community). If it helps you, a star helps others find it.
+
 ## Install the skill
 
 ```bash

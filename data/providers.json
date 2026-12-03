@@ -1,0 +1,14 @@
+[
+ {"platform": "ServiceNow", "provider": "ServiceNow data centres", "year": 2025, "renewable_pct": 100, "market_ratio": 0,
+  "basis": "100% renewable electricity in offices and data centres since 2021; carbon-neutral cloud since 2022 (third-party verified)",
+  "source": "https://www.servicenow.com/company/global-impact/environment.html"},
+ {"platform": "Claude", "provider": "AWS", "year": 2025, "renewable_pct": 100, "market_ratio": 0.171,
+  "basis": "Electricity matched 100% with renewables; Scope 2 market-based 3.74 Mt vs location-based 21.82 Mt CO₂e",
+  "source": "https://sustainability.aboutamazon.com/2025-ghg-assurance-scope-1-2.pdf"},
+ {"platform": "GPT", "provider": "Microsoft Azure", "year": 2025, "renewable_pct": 100, "market_ratio": 0.225,
+  "basis": "FY25 electricity matched 100% with renewables; Scope 2 market-based 2.71 Mt vs location-based 12.03 Mt CO₂e",
+  "source": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf"},
+ {"platform": "Copilot", "provider": "Microsoft Azure", "year": 2025, "renewable_pct": 100, "market_ratio": 0.225,
+  "basis": "FY25 electricity matched 100% with renewables; Scope 2 market-based 2.71 Mt vs location-based 12.03 Mt CO₂e",
+  "source": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf"}
+]

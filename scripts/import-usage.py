@@ -15,6 +15,8 @@ The deck's key figures come from today's data, so apply only when you mean to ch
 
 Energy is estimated, not measured:
   kWh  = (tokens_in + tokens_out) / 1000 × Wh per 1k tokens (model class) × PUE 1.2 / 1000
+         With --energy-model ecologits: tokens_out / 1000 × EcoLogits Wh per 1k output tokens × PUE
+         (values in data/coefficients.json, from scripts/energy-coefficients.py).
   CO2e = kWh × grid intensity of the row's region (data/regions.json)
 """
 import argparse, csv, json, pathlib, sys
@@ -24,6 +26,19 @@ PUE = 1.2
 # Wh per 1,000 tokens (input + output), before PUE. Fitted to the dashboard's existing simulated
 # data (large: KB AI, Code Review, Copilot, GPT; medium: LEAP, Q&A; small: Duplicate Incidents).
 WH_PER_1K = {"large": 0.16, "medium": 0.065, "small": 0.053}
+OUTPUT_ONLY = False
+
+
+def use_energy_model(model_id):
+    """Switch WH_PER_1K to another set from data/coefficients.json (e.g. ecologits)."""
+    global WH_PER_1K, OUTPUT_ONLY
+    if model_id == "baseline":
+        return
+    coef = json.loads((ROOT / "data/coefficients.json").read_text(encoding="utf-8"))
+    m = next((x for x in coef["models"] if x["id"] == model_id), None)
+    if m is None:
+        fail(f"unknown energy model {model_id!r}; known: {', '.join(x['id'] for x in coef['models'])}")
+    WH_PER_1K, OUTPUT_ONLY = m["wh_per_1k"], m["basis"].startswith("output")
 REQUIRED = ["date", "agent", "platform", "calls", "tokens_in", "tokens_out"]
 DAILY_FIELDS = ["date", "agent", "platform", "calls", "retries", "tokens_in", "tokens_out", "kwh", "co2_kg", "cost_eur"]
 
@@ -55,7 +70,7 @@ def read_csv(path, regions, default_region, default_class):
             if cost is None and "cost" not in warned:
                 print(f"note: {path} has no cost_eur; cost is recorded as 0")
                 warned.add("cost")
-            kwh = (t_in + t_out) / 1000 * WH_PER_1K[cls] * PUE / 1000
+            kwh = (t_out if OUTPUT_ONLY else t_in + t_out) / 1000 * WH_PER_1K[cls] * PUE / 1000
             rows.append({"date": r["date"].strip(), "agent": r["agent"].strip(), "platform": r["platform"].strip(),
                          "calls": calls, "retries": retries, "tokens_in": t_in, "tokens_out": t_out,
                          "kwh": round(kwh, 4), "co2_kg": round(kwh * regions[region] / 1000, 4),
@@ -83,7 +98,9 @@ def main():
     ap.add_argument("--data-dir", default="data", help="dashboard data folder (default: data)")
     ap.add_argument("--region", default="EU-West", help="region for rows without one")
     ap.add_argument("--model-class", default="large", help="model class for rows without one")
+    ap.add_argument("--energy-model", default="baseline", help="coefficient set from data/coefficients.json: baseline (default) or ecologits")
     a = ap.parse_args()
+    use_energy_model(a.energy_model)
 
     data = ROOT / a.data_dir
     load = lambda name: json.loads((data / name).read_text(encoding="utf-8"))

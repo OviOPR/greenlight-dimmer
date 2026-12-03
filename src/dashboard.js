@@ -327,8 +327,34 @@ dash.calc('region',{title:'Energy and emissions by region',description:'kWh and 
   return [...m.values()].map(o=>({region:o.region,g_per_kwh:o.g_per_kwh,kwh:r1(o.kwh),co2_kg:r1(o.co2),after_kwh:r1(o.after_kwh),after_co2_kg:r1(o.after_kwh*o.g_per_kwh/1000),share:Math.round(o.kwh/tot*100),n_agents:o.agents.length,agents:o.agents.join(', ')})).sort((a,b)=>b.kwh-a.kwh||a.g_per_kwh-b.g_per_kwh);
  }});
 
-dash.calc('esrs',{title:'ESRS E1 datapoints',description:'Climate-change datapoints (ESRS E1-3 to E1-6) derived from the dashboard, with the basis of each value.',inputs:['kpi','region','totals','recs','daily'],
- fn:(kpi,region,totals,recs,daily)=>{
+// Same tokens, every energy model in data/coefficients.json: what the totals would be under each.
+dash.calc('models',{title:'Energy models compared',description:'90-day energy and location-based CO₂e of the simulated agents under each coefficient set (baseline and EcoLogits), from the same tokens.',inputs:['daily','totals','coefficients'],
+ fn:(daily,totals,coef)=>{
+  const c=Array.isArray(coef)?coef[0]:coef,ac=c.agent_class,g=new Map(totals.map(t=>[t.agent,t.co2_kg/t.kwh]));
+  return c.models.map(m=>{const out=m.basis.startsWith('output');let kwh=0,co2=0,big=0;
+   daily.forEach(r=>{const cls=ac[r.agent];if(!cls)return;const k=(out?r.tokens_out:r.tokens_in+r.tokens_out)/1000*m.wh_per_1k[cls]*c.pue/1000;kwh+=k;co2+=k*(g.get(r.agent)||0);if(cls==='large')big+=k;});
+   // The model in use is the one the data was built with: take its totals as they are.
+   if(m.id===c.default){kwh=totals.reduce((a,t)=>a+t.kwh,0);co2=totals.reduce((a,t)=>a+t.co2_kg,0);}
+   return {id:m.id,name:m.name,basis:m.basis,active:m.id===c.default,kwh,co2_kg:co2,large_pct:kwh?big/kwh*100:0,
+    wh_large:m.wh_per_1k.large,wh_medium:m.wh_per_1k.medium,wh_small:m.wh_per_1k.small,source:m.source};});
+ }});
+dash.calc('modelsKpi',{title:'Energy model range',description:'How far the EcoLogits estimate sits from the baseline the dashboard uses.',inputs:['models'],
+ fn:models=>{const b=models.find(m=>m.active)||models[0],e=models.find(m=>m.id==='ecologits')||b;
+  return [{baseline_kwh:b.kwh,ecologits_kwh:e.kwh,ratio:b.kwh?e.kwh/b.kwh:0}];}});
+
+// Market-based emissions and renewable share, from what each provider publishes (data/providers.json).
+// Market-based ≈ location-based × the provider's own market/location Scope 2 ratio.
+dash.calc('mix',{title:'Provider energy mix',description:'Per platform: hosting provider, renewable share, location- and market-based CO₂e for the 90 days.',inputs:['totals','providers'],
+ fn:(totals,providers)=>{
+  const p=new Map(providers.map(x=>[x.platform,x])),m=new Map();
+  totals.forEach(t=>{const q=p.get(t.platform);const o=m.get(t.platform)||{platform:t.platform,provider:q?q.provider:'Unknown',year:q?q.year:null,renewable_pct:q?q.renewable_pct:null,market_ratio:q?q.market_ratio:null,basis:q?q.basis:'No provider data',source:q?q.source:'',kwh:0,co2_loc:0};
+   o.kwh+=t.kwh;o.co2_loc+=t.co2_kg;m.set(t.platform,o);});
+  return [...m.values()].map(o=>({...o,co2_mkt:o.market_ratio==null?null:o.co2_loc*o.market_ratio,renewable_kwh:o.renewable_pct==null?null:o.kwh*o.renewable_pct/100})).sort((a,b)=>b.kwh-a.kwh);
+ }});
+
+dash.calc('esrs',{title:'ESRS E1 datapoints',description:'Climate-change datapoints (ESRS E1-3 to E1-6) derived from the dashboard, with the basis of each value.',inputs:['kpi','region','totals','recs','daily','mix'],
+ fn:(kpi,region,totals,recs,daily,mix)=>{
+  const known=mix.filter(x=>x.co2_mkt!=null),mkt=known.reduce((s,x)=>s+x.co2_mkt,0),ren=mix.filter(x=>x.renewable_kwh!=null).reduce((s,x)=>s+x.renewable_kwh,0),full=known.length===mix.length;
   const k=kpi[0],days=new Set(daily.map(r=>r.date)).size,ann=365/days;
   const co2=region.reduce((s,r)=>s+r.co2_kg,0),co2After=region.reduce((s,r)=>s+r.after_co2_kg,0),kwhAfter=region.reduce((s,r)=>s+r.after_kwh,0);
   const calls=totals.reduce((s,t)=>s+t.calls,0),high=region.filter(r=>r.g_per_kwh>=300).reduce((s,r)=>s+r.co2_kg,0);
@@ -336,10 +362,10 @@ dash.calc('esrs',{title:'ESRS E1 datapoints',description:'Climate-change datapoi
   return [
    R('E1-5','Energy used by AI services, '+days+' days',k.total_kwh/1000,'MWh',2,'Estimated','Tokens × coefficient per model class × PUE 1.2'),
    R('E1-5','Energy, annualized run-rate',k.total_kwh/1000*ann,'MWh',1,'Estimated',days+'-day total × 365/'+days),
-   R('E1-5','Share from renewable sources',null,'%',0,'Needs provider data','Providers publish no per-customer energy mix'),
+   R('E1-5','Share from renewable sources',full?ren/k.total_kwh*100:null,'%',0,full?'Provider reports':'Needs provider data','Renewable electricity the providers match to their use, annual basis; not hourly and not specific to this customer'),
    R('E1-6','Scope 3 Cat. 1 GHG, location-based, '+days+' days',co2/1000,'t CO₂e',2,'Estimated','kWh × grid intensity of the hosting region'),
    R('E1-6','Scope 3 Cat. 1 GHG, annualized',co2/1000*ann,'t CO₂e',2,'Estimated',days+'-day total × 365/'+days),
-   R('E1-6','Scope 3 Cat. 1 GHG, market-based',null,'t CO₂e',2,'Needs provider data','Needs the providers\' PPAs and guarantees of origin'),
+   R('E1-6','Scope 3 Cat. 1 GHG, market-based, '+days+' days',full?mkt/1000:null,'t CO₂e',2,full?'Provider reports':'Needs provider data','Location-based × each provider\'s market/location Scope 2 ratio (PPAs, certificates)'),
    R('E1-6','Emissions per 1,000 AI requests',co2*1000/calls*1000,'g CO₂e',1,'Estimated','Internal intensity metric; ESRS intensity per net revenue is reported at company level'),
    R('E1-6','Emissions from high-carbon grids (≥300 g/kWh)',high/co2*100,'%',0,'Estimated',region.filter(r=>r.g_per_kwh>=300&&r.kwh>0).map(r=>r.region).join(', ')||'None'),
    R('E1-3','Decarbonisation actions identified',recs.length,'actions',0,'Scenario','From the recommendations table'),
@@ -359,8 +385,24 @@ dash.draw('regionBars',box=>{
  const lg=mk('div','em-leg'),a=mk('span');a.append(mk('span','em-dot'),'Now');a.firstChild.style.background='var(--cds-chart-muted)';const b=mk('span');b.append(mk('span','em-dot'),'Optimized');b.firstChild.style.background='var(--em-green)';lg.append(a,b);box.appendChild(lg);
 });
 
+// Report: provider energy mix and energy models
+const srcLink=(url,txt)=>{if(!/^https:\/\//.test(url||''))return mk('span',null,txt);const a=mk('a','em-src',txt);a.href=url;a.target='_blank';a.rel='noopener';return a;};
+dash.draw('mixBody',tb=>{
+ tb.replaceChildren();const r=rows('mix');if(!r)return;
+ r.forEach(x=>{const tr=mk('tr');tr.dataset.key=enc(x.platform);
+  const pl=mk('td'),note=mk('div','em-plat');note.append(srcLink(x.source,x.provider+(x.year?' · '+x.year:'')));pl.append(mk('div',null,x.platform),note,mk('div','em-plat',x.basis));
+  tr.append(pl,mk('td','num',fq(x.kwh)),mk('td','num',x.renewable_pct==null?'—':f0(x.renewable_pct)+'%'),mk('td','num',fq(x.co2_loc)+' kg'),mk('td','num',x.co2_mkt==null?'—':(x.co2_mkt?fq(x.co2_mkt):'0')+' kg'));tb.appendChild(tr);});
+});
+const MK=(name,field,fmt)=>dash.draw(name,el=>{const r=rows('modelsKpi');el.textContent=r?fmt(r[0][field]):stat('daily');});
+MK('mdl_eco','ecologits_kwh',fq);MK('mdl_ratio','ratio',f1);
+dash.draw('modelsBody',tb=>{
+ tb.replaceChildren();const r=rows('models');if(!r)return;
+ r.forEach(x=>{const tr=mk('tr');tr.dataset.key=enc(x.id);const n=mk('td');n.append(mk('div',null,x.name+(x.active?' · in use':'')),mk('div','em-plat','Wh per 1,000 '+x.basis+'. '+x.source));
+  tr.append(n,mk('td','num',f3(x.wh_large)),mk('td','num',f3(x.wh_medium)),mk('td','num',f3(x.wh_small)));tb.appendChild(tr);});
+});
+
 const esrsVal=x=>x.value==null?'—':d3.format(',.'+x.dp+'f')(x.value);
-const basisCls={'Estimated':'p-est','Scenario':'p-scn','Needs provider data':'p-gap'};
+const basisCls={'Estimated':'p-est','Scenario':'p-scn','Provider reports':'p-prov','Needs provider data':'p-gap'};
 dash.draw('esrsBody',tb=>{
  tb.replaceChildren();const r=rows('esrs');if(!r)return;
  r.forEach(x=>{const tr=mk('tr');tr.dataset.key=enc(x.ref)+','+enc(x.datapoint);

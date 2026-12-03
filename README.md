@@ -42,7 +42,7 @@ The path from today to the optimized level, one step at a time, with no double c
 ![Savings plan](docs/img/savings.png)
 
 ### Report
-Energy and emissions by region, and the ESRS E1 datapoints the dashboard can feed: E1-5 energy, E1-6 Scope 3 category 1 (location-based), E1-3 actions, E1-4 targets. One click copies the table as CSV. The methodology and its sources are here too.
+Energy and emissions by region, and the ESRS E1 datapoints the dashboard can feed: E1-5 energy and renewable share, E1-6 Scope 3 category 1 (location- and market-based), E1-3 actions, E1-4 targets. One click copies the table as CSV. The provider energy mix shows what ServiceNow, AWS and Microsoft report about their electricity, and the energy model card puts the same tokens through EcoLogits. The methodology and its sources are here too.
 
 ![Report](docs/img/report.png)
 
@@ -96,9 +96,11 @@ The agents in the CSV replace their rows; the others stay. Without `--apply` not
 ## Methodology
 
 - **Energy** = (input + output tokens) × Wh per 1,000 tokens for the model class (large 0.16, medium 0.065, small 0.053) × PUE 1.2. The simulated average is about 0.32 Wh per request, between the figures published by Google (0.24 Wh) and OpenAI (0.34 Wh). See [docs/energy-coefficients.md](docs/energy-coefficients.md).
+- **EcoLogits** puts the same tokens through the EcoLogits inference method (GPU energy from active parameters, plus server overhead): about 6,560 kWh, 4.4× the baseline, mostly because it assumes a GPT-4-Turbo-class model for the large class. `scripts/energy-coefficients.py` writes both sets to `data/coefficients.json`; `import-usage.py --energy-model ecologits` imports real usage with it.
 - **Emissions** = kWh × grid intensity of the hosting region: EU-West 250, EU-North 40, US-East 380 g CO₂e/kWh.
+- **Market-based and renewable share** come from the providers' 2025 reports (`data/providers.json`): ServiceNow 100% renewable; AWS and Microsoft match 100% of their electricity, with market-based Scope 2 at 17% and 23% of location-based. Market-based CO₂e = location-based × that ratio. These are annual, company-wide figures, not customer-specific.
 - **Live agents** (oceanv2): calls, tokens and cost are logged; energy is estimated from output tokens (1.5 Wh per 1,000, large class) and shown in Wh, apart from the simulated totals.
-- **ESRS E1**: AI services run in the providers' data centres, so they count as Scope 3, category 1 (purchased services), location-based. Annual values scale the 90 days by 365/90. Renewable share and market-based emissions stay empty until the providers share that data.
+- **ESRS E1**: AI services run in the providers' data centres, so they count as Scope 3, category 1 (purchased services). Annual values scale the 90 days by 365/90.
 - **Equivalents**: an EU home uses about 3,600 kWh of electricity a year (ODYSSEE-MURE); an electric car about 19 kWh per 100 km in real driving (ICCT).
 - **Savings** are scenario assumptions, not measurements. Validate them with real usage before quoting them.
 
@@ -115,8 +117,8 @@ The agents in the CSV replace their rows; the others stay. Without `--apply` not
 | `src/assistant.js` | *Ask the data*, on the Claude artifact runtime |
 | `src/dash-runtime.js` | A small stand-in for the Claude dashboard `dash` API |
 | `src/theme.css` · `src/dashboard.css` | Colour tokens and Apple-style components |
-| `data/` | Daily usage, totals, recommendations, ServiceNow volumes, regions, oceanv2 usage |
-| `scripts/` | Simulator, CSV import, oceanv2 import, artifact build |
+| `data/` | Daily usage, totals, recommendations, ServiceNow volumes, regions, energy models, provider mix, oceanv2 usage |
+| `scripts/` | Simulator, CSV import, energy coefficients, oceanv2 import, artifact build |
 | `docs/` | CSV format, demo script, deck figures, energy coefficients, screenshots |
 
 Charts keep their `data-source` and `data-field` marks, so the page can move back into a Claude dashboard.
@@ -130,5 +132,5 @@ Charts keep their `data-source` and `data-field` marks, so the page can move bac
 ## What's next
 
 1. Connect ServiceNow through its REST Table API. The CSV format, simulator and import are ready.
-2. Replace the coefficients with AI Energy Score or EcoLogits values once real token counts are in.
-3. Add the providers' energy mix for market-based emissions and the renewable share.
+2. With real token counts and model sizes, make EcoLogits the default in `data/coefficients.json`.
+3. Replace the providers' company-wide figures with customer-specific ones (AWS, Azure and Google carbon footprint tools).

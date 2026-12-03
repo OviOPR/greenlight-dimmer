@@ -85,7 +85,7 @@
 .em-btn{display:inline-flex;align-items:center;gap:6px;border:0;background:rgba(120,120,128,.16);color:var(--color-fg);font:600 12px/1 inherit;font-family:inherit;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}
 .em-btn:hover{background:rgba(120,120,128,.24)}
 .em-btn .ic{width:15px;height:15px}
-.p-est{background:rgba(10,132,255,.16);color:var(--em-blue)}.p-scn{background:rgba(255,159,10,.2);color:#b86e00}.p-gap{background:rgba(120,120,128,.16);color:var(--color-fg-muted)}
+.p-est{background:rgba(10,132,255,.16);color:var(--em-blue)}.p-scn{background:rgba(255,159,10,.2);color:#b86e00}.p-gap{background:rgba(120,120,128,.16);color:var(--color-fg-muted)}.p-prov{background:rgba(48,176,199,.18);color:var(--em-teal)}
 #tbl-esrs td{vertical-align:top}#tbl-esrs .em-plat{margin-top:2px}
 [hidden]{display:none!important}
 .em-badge-live{background:rgba(64,200,224,.2);color:var(--color-fg);white-space:nowrap}
@@ -260,3 +260,9 @@ body.em-presenting .em-rail,body.em-presenting .ai-fab,body.em-presenting .em-as
 .em-loading .em-wrap table{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.em-loading *{animation:none!important}}
 .em-loading,.em-loading *{transition:none!important}
+
+/* Report: energy models and provider mix */
+.em-range{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px 0 14px}
+#tbl-mix td,#tbl-models td{vertical-align:top}#tbl-mix .em-plat,#tbl-models .em-plat{margin-top:2px}
+.em-src{color:inherit;text-decoration:underline;text-decoration-color:rgba(120,120,128,.4);text-underline-offset:2px}
+@media(max-width:700px){.em-range{grid-template-columns:1fr}}

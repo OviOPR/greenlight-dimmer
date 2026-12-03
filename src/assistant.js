@@ -38,7 +38,7 @@ function context(){
  const data={
   key_indicators:get('kpi'),platforms:get('platform'),servicenow_footprint:get('sn'),
   per_agent_efficiency_and_savings:get('eff'),savings_by_action:get('bytype'),recommendations:get('recs'),
-  anomalies:get('anom'),regions:get('region'),regions_grid_intensity:get('regions'),esrs_e1_table:get('esrs'),
+  anomalies:get('anom'),regions:get('region'),regions_grid_intensity:get('regions'),esrs_e1_table:get('esrs'),provider_energy_mix:get('mix'),energy_models_compared:get('models'),
   all_agents:get('agents'),oceanv2_totals:get('oceanKpi'),oceanv2_per_agent:get('ocean'),
   simulated_monthly_kwh_per_agent:months,
   import_csv_tab:window.glImportState?window.glImportState():null,

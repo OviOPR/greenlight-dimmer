@@ -1,0 +1,60 @@
+{
+ "pue": 1.2,
+ "default": "baseline",
+ "agent_class": {
+  "ServiceNow KB AI": "large",
+  "ServiceNow LEAP": "medium",
+  "ServiceNow Duplicate Incidents": "small",
+  "Claude – Code Review": "large",
+  "Claude – Customer Q&A": "medium",
+  "GPT – Reporting": "large",
+  "Copilot – M365 Summaries": "large"
+ },
+ "models": [
+  {
+   "id": "baseline",
+   "name": "Baseline (fitted)",
+   "basis": "input + output tokens",
+   "wh_per_1k": {
+    "large": 0.16,
+    "medium": 0.065,
+    "small": 0.053
+   },
+   "source": "Fitted to the simulated data; about 0.32 Wh per request, between Google's 0.24 Wh and OpenAI's 0.34 Wh."
+  },
+  {
+   "id": "ecologits",
+   "name": "EcoLogits",
+   "basis": "output tokens",
+   "wh_per_1k": {
+    "small": 0.0742,
+    "medium": 0.5481,
+    "large": 7.8199
+   },
+   "classes": {
+    "small": {
+     "wh_per_1k_out": 0.0742,
+     "gpus": 1,
+     "example": "8B dense model",
+     "total": 8,
+     "active": 8
+    },
+    "medium": {
+     "wh_per_1k_out": 0.5481,
+     "gpus": 4,
+     "example": "70B dense model",
+     "total": 70,
+     "active": 70
+    },
+    "large": {
+     "wh_per_1k_out": 7.8199,
+     "gpus": 32,
+     "example": "GPT-4-Turbo class MoE (EcoLogits estimate)",
+     "total": 880,
+     "active": 176
+    }
+   },
+   "source": "EcoLogits LLM inference methodology: GPU energy from active parameters, plus server overhead, on H100 servers."
+  }
+ ]
+}

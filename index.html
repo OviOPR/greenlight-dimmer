@@ -213,14 +213,32 @@
     <div class="em-wrap"><table id="tbl-esrs" data-source="esrs" data-row-key="ref,datapoint">
       <thead><tr><th data-field="ref">ESRS</th><th data-field="datapoint">Datapoint</th><th class="num" data-field="value">Value</th><th data-field="unit">Unit</th><th data-field="basis">Basis</th></tr></thead>
       <tbody data-draw="esrsBody"></tbody></table></div>
-    <p class="em-note" style="margin:12px 0 0">Estimates from simulated data, for preparing a disclosure, not for filing. Values marked “Needs provider data” stay empty until the providers share energy mix and market-based factors.</p>
+    <p class="em-note" style="margin:12px 0 0">Estimates from simulated data, for preparing a disclosure, not for filing. Values from provider reports use each provider's published annual figures, not customer-specific data.</p>
+  </div>
+  <div class="em-card em-span" id="card-mix">
+    <div class="em-ch"><div class="em-chip c-teal"><svg class="ic"><use href="#i-leaf"/></svg></div><div><h2 id="h-mix">Provider energy mix</h2><p>What each hosting provider reports about its electricity. It fills the renewable share and the market-based emissions below.</p></div></div>
+    <div class="em-wrap"><table id="tbl-mix" data-source="mix" data-row-key="platform">
+      <thead><tr><th data-field="platform">Platform</th><th class="num" data-field="kwh">kWh</th><th class="num" data-field="renewable_pct">Renewable</th><th class="num" data-field="co2_loc">Location-based</th><th class="num" data-field="co2_mkt">Market-based</th></tr></thead>
+      <tbody data-draw="mixBody"></tbody></table></div>
+    <p class="em-note" style="margin:12px 0 0">Renewable share is the providers' annual matching with certificates and PPAs, not hourly clean energy and not specific to this customer. Market-based CO₂e scales the location-based estimate by each provider's own market/location Scope 2 ratio. Sources are linked per row.</p>
+  </div>
+  <div class="em-card em-span" id="card-models">
+    <div class="em-ch"><div class="em-chip"><svg class="ic"><use href="#i-sliders"/></svg></div><div><h2 id="h-models">Energy model</h2><p>The same tokens, estimated two ways. The dashboard keeps the baseline until real token counts and model sizes are in.</p></div></div>
+    <div class="em-range">
+      <div class="em-tile"><div class="em-tl">EcoLogits estimate</div><div class="em-kv"><span data-draw="mdl_eco" data-source="modelsKpi" data-field="ecologits_kwh" data-row="0">—</span><small> kWh</small></div><div class="em-ks">From model size and output tokens</div></div>
+      <div class="em-tile"><div class="em-tl">Range</div><div class="em-kv"><span data-draw="mdl_ratio" data-source="modelsKpi" data-field="ratio" data-row="0">—</span><small>×</small></div><div class="em-ks">The baseline in use, as a multiple</div></div>
+    </div>
+    <div class="em-wrap"><table id="tbl-models" data-source="models" data-row-key="id">
+      <thead><tr><th data-field="name">Model</th><th class="num" data-field="wh_large">Large</th><th class="num" data-field="wh_medium">Medium</th><th class="num" data-field="wh_small">Small</th></tr></thead>
+      <tbody data-draw="modelsBody"></tbody></table></div>
+    <p class="em-note" style="margin:12px 0 0">Wh per 1,000 tokens, before PUE 1.2. EcoLogits assumes a GPT-4-Turbo-class model for “large” (176B active parameters, 32 GPUs), 70B for medium and 8B for small; most of the gap comes from that assumption. Regenerate with scripts/energy-coefficients.py.</p>
   </div>
   <details id="em-method"><summary>Methodology and limits</summary>
     <p>Simulated scenario for 7 agents (3 ServiceNow, 2 Claude, 1 GPT, 1 Copilot) over 90 days. The ServiceNow volumes come from the figures you gave: about 53,000 live KB articles, about 9,000 of them duplicates, and over 2 million incidents handled by LEAP. Problems were injected on purpose: a retry loop in ServiceNow Duplicate Incidents, prompt growth in Claude – Code Review, and large models used for simple requests.</p>
     <p>The size of each saving is a scenario assumption, not a measurement. For example, retiring duplicate KB articles is set to match their share of the knowledge base (9,000 of 53,000), and routing simple requests to a small model assumes most of that traffic can be handled by it. Validate these percentages with real usage data before quoting them.</p>
-    <p>Energy is estimated from tokens: kWh = input and output tokens × coefficient per model class (large, medium, small) × PUE 1.2. CO₂e = kWh × grid carbon intensity (EU-West 250, EU-North 40, US-East 380 g/kWh). The coefficients are illustrative, but they average about 0.32 Wh per request, close to the figures the providers have published: 0.24 Wh for a median Gemini prompt (Google, 2025) and 0.34 Wh for an average ChatGPT query (OpenAI, 2025). In a real deployment they are replaced with values from AI Energy Score or EcoLogits, and token counts come from the providers' usage APIs.</p>
+    <p>Energy is estimated from tokens: kWh = input and output tokens × coefficient per model class (large, medium, small) × PUE 1.2. CO₂e = kWh × grid carbon intensity (EU-West 250, EU-North 40, US-East 380 g/kWh). The coefficients are illustrative, but they average about 0.32 Wh per request, close to the figures the providers have published: 0.24 Wh for a median Gemini prompt (Google, 2025) and 0.34 Wh for an average ChatGPT query (OpenAI, 2025). The Energy model card shows the same tokens under EcoLogits (GPU energy from active parameters plus server overhead): about 4× more, mainly because it assumes a very large model for the large class. When real token counts and model sizes are in, switch the default in data/coefficients.json and import with --energy-model ecologits.</p>
     <p>Regions: the daily data has no region column, so each agent is placed in the region whose grid intensity matches its CO₂e per kWh (data/regions.json). EU-North hosts no agents today; it is shown because it is the cleanest grid for shifting batch work. The optimized CO₂e keeps each agent in its current region.</p>
-    <p>ESRS E1: energy (E1-5) and Scope 3 category 1 emissions (E1-6) are location-based estimates; annualized values scale the 90 days by 365/90. Renewable share and market-based emissions need data from the providers and are left empty. The reductions under E1-4 are the planning scenario, not an adopted target.</p>
+    <p>ESRS E1: energy (E1-5) and Scope 3 category 1 emissions (E1-6) are location-based estimates; annualized values scale the 90 days by 365/90. Renewable share and market-based emissions come from the providers' sustainability reports (see Provider energy mix): ServiceNow, AWS for Claude, Microsoft Azure for GPT and Copilot. Google, the other Claude host, reports a similar ratio (Scope 2 market-based 2.82 Mt vs location-based 15.15 Mt CO₂e, 2025). The reductions under E1-4 are the planning scenario, not an adopted target.</p>
     <p>Live pilot (oceanv2): model calls, tokens, cost and run status are real, read from the agent_runs and agent_steps tables of the oceanv2 database with scripts/import-oceanv2.py. Steps are summed rather than runs, because a parent run's cost includes its sub-agents. Energy is estimated as output tokens × 1.5 Wh per 1,000 (large model class) × PUE 1.2. Output tokens are used because most input is served from the prompt cache; cached input is now logged too and kept in data/oceanv2.json. The Nereus chat assistant appears as nereus-chat once questions are logged (counts and cost only, no text). CO₂e assumes the model is served from US-East.</p>
     <p>Equivalents on the Overview are rough comparisons, not measurements: an EU home uses about 3,600 kWh of electricity a year, so 300 kWh a month (ODYSSEE-MURE, EU average per dwelling), and an electric car uses about 19 kWh per 100 km in real driving (ICCT owner data, 18.7 kWh/100 km).</p>
     <p>The figures are estimates, not direct measurements, because SaaS providers do not publish real energy consumption.</p>
@@ -402,7 +420,7 @@
 <script src="src/dash-runtime.js"></script>
 <script>
 // Load the datasets, then run the dashboard code.
-dash.load({daily:'data/daily.json',totals:'data/totals.json',recs:'data/recs.json',scale:'data/scale.json',regions:'data/regions.json',oceanv2:'data/oceanv2.json'})
+dash.load({daily:'data/daily.json',totals:'data/totals.json',recs:'data/recs.json',scale:'data/scale.json',regions:'data/regions.json',oceanv2:'data/oceanv2.json',providers:'data/providers.json',coefficients:'data/coefficients.json'})
   .then(()=>{const files=['src/dashboard.js','src/simulator.js','src/importer.js','src/tabs.js','src/assistant.js'];
     const next=()=>{const f=files.shift();if(!f)return;const s=document.createElement('script');s.src=f;s.onload=next;document.body.appendChild(s);};next();});
 </script>

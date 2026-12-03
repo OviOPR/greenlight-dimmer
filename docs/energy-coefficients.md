@@ -49,6 +49,28 @@ Change the coefficients once real token counts per agent and the model each agen
 1. Use EcoLogits (Python package `ecologits`) for each provider and model, and AI Energy Score for open models, to get Wh per output token.
 2. Regenerate `data/daily.json` and `data/totals.json` from the real tokens, then update the key figures in `CLAUDE.md` and in the deck.
 
+## EcoLogits, applied (3 December 2026)
+
+`scripts/energy-coefficients.py` computes EcoLogits values per model class and writes them to `data/coefficients.json` next to the baseline. The dashboard still uses the baseline; the Report page shows both.
+
+| Class | Representative model | GPUs | Wh per 1k output tokens (before PUE) |
+|---|---|---|---|
+| Small | 8B dense | 1 | 0.074 |
+| Medium | 70B dense | 4 | 0.548 |
+| Large | GPT-4-Turbo class, 880B total / 176B active (EcoLogits estimate) | 32 | 7.82 |
+
+Same tokens, 90 days: **baseline 1,493 kWh, EcoLogits ≈ 6,560 kWh (4.4×)**. The large class is 92% of the EcoLogits total, so the gap rests on the model-size assumption. To switch once real data is in: set `"default": "ecologits"` and import with `python3 scripts/import-usage.py <csv> --energy-model ecologits --apply`.
+
+## Provider energy mix (data/providers.json)
+
+| Platform | Provider | Renewable (annual matching) | Market / location Scope 2 |
+|---|---|---|---|
+| ServiceNow | ServiceNow data centres | 100% since 2021 | 0 (carbon-neutral cloud) |
+| Claude | AWS | 100% | 3.74 / 21.82 Mt = 0.171 |
+| GPT, Copilot | Microsoft Azure | 100% (FY25) | 2.71 / 12.03 Mt = 0.225 |
+
+Google, the other Claude host, reports 2.82 / 15.15 Mt = 0.186 for 2025.
+
 ## Sources
 
 - Google Cloud blog, Measuring the environmental impact of AI inference: https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference
@@ -57,3 +79,8 @@ Change the coefficients once real token counts per agent and the model each agen
 - AI Energy Score: https://huggingface.github.io/AIEnergyScore and https://huggingface.co/blog/sasha/announcing-ai-energy-score
 - EcoLogits LLM inference methodology: https://ecologits.ai/latest/methodology/llm_inference/
 - EcoLogits estimate range, reported by RESET: https://en.reset.org/ecologits-estimates-resource-consumption-of-language-models/
+- Amazon 2025 GHG assurance, Scope 1 and 2: https://sustainability.aboutamazon.com/2025-ghg-assurance-scope-1-2.pdf
+- Microsoft 2026 Environmental Data Fact Sheet (FY25): https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf
+- Alphabet FY2025 environmental indicators assurance letter: https://sustainability.google/files/6b09a7cbecbf228f4d30ad089301578eb599425e/alphabet-fy2025-environmental-indicators-assurance-letter.pdf
+- ServiceNow environmental sustainability: https://www.servicenow.com/company/global-impact/environment.html
+- EcoLogits proprietary model estimates: https://ecologits.ai/latest/methodology/proprietary_models/

@@ -17,7 +17,7 @@ Estimate what AI agents cost in energy and emissions, show where it goes, and ra
 
 1. **Get usage data.** One row per day and agent, in the CSV format of `assets/usage-template.csv`:
    `date, agent, platform, model_class, calls, retries, tokens_in, tokens_out, cost_eur, region`.
-   Sources: provider billing or usage exports, ServiceNow Now Assist usage, API logs. If the user only has monthly totals, one row per month per agent is fine. Ask for the model class (large / medium / small) and hosting region if missing; the defaults are large and EU-West.
+   Sources: provider billing or usage exports, ServiceNow Now Assist usage (see `references/servicenow.md` for reading it from the instance), API logs. If the user only has monthly totals, one row per month per agent is fine. Ask for the model class (large / medium / small) and hosting region if missing; the defaults are large and EU-West.
 2. **Run the estimator** (Python 3, standard library only), from this skill's folder:
    ```bash
    python3 scripts/estimate.py usage.csv

@@ -84,3 +84,7 @@ Google, the other Claude host, reports 2.82 / 15.15 Mt = 0.186 for 2025.
 - Alphabet FY2025 environmental indicators assurance letter: https://sustainability.google/files/6b09a7cbecbf228f4d30ad089301578eb599425e/alphabet-fy2025-environmental-indicators-assurance-letter.pdf
 - ServiceNow environmental sustainability: https://www.servicenow.com/company/global-impact/environment.html
 - EcoLogits proprietary model estimates: https://ecologits.ai/latest/methodology/proprietary_models/
+
+## ServiceNow live
+
+`scripts/import-servicenow.py` uses the baseline coefficients on real ServiceNow tokens. ServiceNow logs a model name per call, not a size, so each name is mapped to a class: frontier models (gpt_large, GPT-4.1, GPT-5.x, claude_large, Gemini 2.5 Pro, llm_generic_large_v2) large; open 100B-class and NowLLM models (gpt_oss_120b, Apriel, Gemma) medium; mini, flash, small models and rerankers small; unknown names large. Reasoning tokens count as output. On ven07815 this gives about 0.69 Wh per call: the calls carry many input tokens (94% of the total), which the baseline counts in full.

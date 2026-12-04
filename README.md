@@ -14,7 +14,7 @@ Two ways to use it: as an **AI skill** for Claude Code, GitHub Copilot and OpenC
 apm install https://assets.engine.capgemini.com/engine_ooprea/greenlight_dimmer
 ```
 
-Run it from your project's root. Add `--target claude` (or `copilot`, `opencode`) if no assistant is detected; pin a release with `#v1.0.1`. Needs [APM](https://microsoft.github.io/apm/) and Python 3; nothing else to install.
+Run it from your project's root. Add `--target claude` (or `copilot`, `opencode`) if no assistant is detected; pin a release with `#v1.0.2`. Needs [APM](https://microsoft.github.io/apm/) and Python 3; nothing else to install.
 
 ## Ask your assistant
 

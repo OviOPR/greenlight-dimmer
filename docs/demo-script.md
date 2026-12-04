@@ -6,7 +6,7 @@
 Point at **1,493 kWh in 90 days** and the **72% ring**.
 > "Seven AI agents, 90 days. This is what they use, and almost three quarters of it can go. We don't switch AI off; we turn it down."
 
-Mention the **Simulated data** badge yourself, before anyone asks.
+Say yourself, before anyone asks, that this fleet is simulated (the Agents table marks it "Demo"); the real ServiceNow data comes in step 6.
 
 ## 2. Where it goes: ServiceNow footprint (40 s)
 > "81% comes from three ServiceNow agents. That's the volume: 53,000 KB articles, 9,000 of them duplicates, and over 2 million incidents in LEAP."

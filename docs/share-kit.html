@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenLight Dimmer · Share kit</title>
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--fg:#1d1d1f;--muted:#6e6e73;--line:rgba(0,0,0,.08);--green:#248a3d;--code:#f2f2f4}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--fg:#f5f5f7;--muted:#98989d;--line:rgba(255,255,255,.1);--green:#30D158;--code:#2c2c2e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+.eyebrow{color:var(--green);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}
+.lede{color:var(--muted);margin:0 0 28px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:0 0 16px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+h2{font-size:17px;margin:0}
+.note{color:var(--muted);font-size:13px;margin:10px 0 0}
+pre{margin:0;background:var(--code);border-radius:12px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,"SF Mono",Menlo,monospace}
+button{flex:none;border:0;border-radius:999px;padding:7px 14px;background:var(--green);color:#fff;font:600 13px/1 inherit;cursor:pointer}
+@media(prefers-color-scheme:dark){button{color:#000}}
+button.done{background:var(--muted)}
+dl{display:grid;grid-template-columns:150px 1fr;gap:10px 16px;margin:0}
+dt{color:var(--muted)}dd{margin:0;word-break:break-all}
+a{color:var(--green)}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+@media(max-width:560px){dl{grid-template-columns:1fr}dt{margin-top:6px}}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">Share kit</p>
+<h1>GreenLight Dimmer</h1>
+<p class="lede">Turn AI down, not off. Ready-to-paste texts and links for sharing the skill and the dashboard.</p>
+
+<section>
+ <div class="head"><h2>Teams message</h2><button type="button" data-copy="teams">Copy</button></div>
+<pre id="teams">🌱 GreenLight Dimmer — turn AI down, not off
+
+How much energy and CO₂e do your AI agents actually use? GreenLight Dimmer is an AI skill (Claude Code, GitHub Copilot, OpenCode) that turns your token usage into kWh and CO₂e, finds the waste (retry loops, oversized models, full re-processing), ranks what to change, and prepares ESRS E1 datapoints for CSRD.
+
+Install it in one line:
+apm install https://assets.engine.capgemini.com/engine_ooprea/greenlight_dimmer
+
+Then ask your assistant: "Show me what this skill does" — it runs on a demo fleet, no data needed.
+
+Catalog: https://artifacts.engine.capgemini.com/ (search "greenlight-dimmer", Community)
+Repo: https://assets.engine.capgemini.com/engine_ooprea/greenlight_dimmer
+
+Built at Capgemini Engineering for the AI Hackathon 2026. I'd love your feedback: what's missing for your project?</pre>
+ <p class="note">Sending it to one person? Add a personal first line, such as why it fits their project.</p>
+</section>
+
+<section>
+ <div class="head"><h2>Install command</h2><button type="button" data-copy="install">Copy</button></div>
+<pre id="install">apm install https://assets.engine.capgemini.com/engine_ooprea/greenlight_dimmer</pre>
+ <p class="note">Add <code>--target claude</code> (or <code>copilot</code>, <code>opencode</code>) if no assistant is detected. Pin a release with <code>#v1.0.2</code>.</p>
+</section>
+
+<section>
+ <div class="head"><h2>Links</h2></div>
+ <dl>
+  <dt>Catalog</dt><dd><a href="https://artifacts.engine.capgemini.com/">artifacts.engine.capgemini.com</a> · search “greenlight-dimmer” (Community)</dd>
+  <dt>GitLab repo</dt><dd><a href="https://assets.engine.capgemini.com/engine_ooprea/greenlight_dimmer">assets.engine.capgemini.com/engine_ooprea/greenlight_dimmer</a></dd>
+  <dt>GitHub repo</dt><dd><a href="https://github.com/OviOPR/greenlight-dimmer">github.com/OviOPR/greenlight-dimmer</a></dd>
+  <dt>Live dashboard</dt><dd><a href="https://claude.ai/artifact/JvnEBieeALQBLqayv6Ezc3">claude.ai/artifact/JvnEBieeALQBLqayv6Ezc3</a> · private until you share it from its Share menu</dd>
+ </dl>
+</section>
+
+<section>
+ <div class="head"><h2>Closing slide</h2><button type="button" data-copy="slide">Copy</button></div>
+<pre id="slide">Turn AI down, not off.
+Try GreenLight Dimmer in your project today
+
+Install   apm install https://assets.engine.capgemini.com/engine_ooprea/greenlight_dimmer
+Ask       "How much energy did our AI agents use, and what should we change first?"
+Report    ESRS E1 energy and Scope 3 emissions, location- and market-based
+
+AI artifacts catalog · search greenlight-dimmer · Capgemini Engineering · AI Hackathon 2026</pre>
+ <p class="note">Add a QR code to the catalog or the repo. Dark background, green #30D158, system font.</p>
+</section>
+
+<section>
+ <div class="head"><h2>Presenting the dashboard</h2></div>
+ <ul>
+  <li>Open the live dashboard and press <b>▶ Present</b> in the left rail.</li>
+  <li>Arrow keys or a clicker move through Overview → Agents → Savings plan → Report; Esc exits.</li>
+  <li>Offline: <code>npm start</code> in the project folder, then open http://localhost:8080.</li>
+  <li>The data is simulated; say so when you show the numbers.</li>
+ </ul>
+</section>
+
+<section>
+ <div class="head"><h2>Getting more stars</h2></div>
+ <ul>
+  <li>Check the catalog page shows the new README and version 1.0.2.</li>
+  <li>Show it at the hackathon demo, with the closing slide above.</li>
+  <li>Post the Teams message in AI, sustainability, ServiceNow and Capgemini Engineering channels.</li>
+  <li>Send it to 5–10 colleagues who need it; ask for feedback, not stars.</li>
+  <li>Ship a 1.1 from their feedback, then request review as an Official Artifact.</li>
+ </ul>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+ const t=document.getElementById(b.dataset.copy).textContent;
+ try{await navigator.clipboard.writeText(t);b.textContent='Copied';b.classList.add('done');}
+ catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected · press ⌘C';}
+ setTimeout(()=>{b.textContent='Copy';b.classList.remove('done');},2200);
+}));
+</script>
+</body>
+</html>

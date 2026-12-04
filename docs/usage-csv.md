@@ -3,7 +3,7 @@
 The dashboard imports AI usage from CSV files in one common format. It reads three kinds of source the same way:
 
 1. **The ServiceNow simulator** (`scripts/simulate-servicenow.py`), for tests, demos and scenarios.
-2. **An export from ServiceNow**: a report on the AI usage logs, exported as CSV and renamed to these columns.
+2. **ServiceNow**: read straight from the instance with `scripts/import-servicenow.py --csv` (see the end of this page), or a report on the AI usage logs, exported as CSV and renamed to these columns.
 3. **Other platforms** (OpenAI, Copilot, billing exports), once mapped to the same columns.
 
 ## Columns
@@ -78,11 +78,17 @@ python3 scripts/import-usage.py data/import/servicenow-simulated.csv --apply   #
 - **Without `--apply` nothing is written.** The deck's key figures (1,493 kWh, 81%, −72%…) come from today's data: after an `--apply`, update them in `CLAUDE.md` and the deck, or revert with `git checkout data/`.
 - Known limit: recommendations are scaled, not recomputed. A scenario with no duplicates still shows the "merge or retire duplicate KB articles" saving, scaled down.
 
-## Connecting to a real ServiceNow instance (next step)
+## Reading a real ServiceNow instance
 
-ServiceNow exposes its tables through the REST Table API (`GET /api/now/table/<table>`), with a read-only integration user (basic auth or OAuth). A small script can pull the previous day's AI usage logs, sum them per agent, and write this same CSV, which the import then reads. Two things to confirm with the ServiceNow admin first:
+`scripts/import-servicenow.py` reads Now Assist usage straight from an instance, read-only, and can write this same CSV:
 
-1. Which table holds the Now Assist / Generative AI usage logs on that instance, and which fields it has.
-2. Whether it records tokens, or only requests (then use averages, as above).
+```bash
+python3 scripts/servicenow-check.py --instance <instance> --user <integration user>      # connection and AI tables
+python3 scripts/import-servicenow.py --instance <instance> --user <integration user> --csv data/import/servicenow-live.csv
+```
 
-A free Personal Developer Instance from the ServiceNow developer program can be used to build and test the connector before using the client's instance.
+- **Source:** the Generative AI log, `sys_gen_ai_log_metadata` (fields `model_name`, `skill_config_id`, `prompt_token_count`, `response_token_count`, `reasoning_token_count`, `sys_created_on`), through the REST Aggregate API (`/api/now/stats/<table>`): one request per day, grouped by skill and model. Only counts and sums are read; no prompts, responses, users or records.
+- **Access:** a read-only integration user (for example `snc_read_only` plus web service access), Basic auth. The password is read from the macOS Keychain (service `greenlight-servicenow`), never from the command line or a file.
+- **Outputs:** `data/servicenow-live.json` (one row per day, skill and model) feeds the "ServiceNow live" card on the Agents page, apart from the simulated fleet. With `--csv`, the same usage is written in this format: the top skills (`--top-skills 6`) become agents named `SN live · <skill>`, the rest are grouped as "Other skills", and each row takes the model class of the model with the most tokens that day.
+- **Mapping:** reasoning tokens count as output. Model class from the model name (frontier models large; open 100B-class, NowLLM and Apriel models medium; mini, flash, small and rerankers small; unknown names large). Provider from the name too (GPT on Azure, Gemini and Gemma on Google, Claude on AWS, the rest on ServiceNow), for market-based CO₂e.
+- **Region:** an instance does not expose its data centre, and its internal 10.x address says nothing about location. EU-West is assumed; set `--region` when you know it.

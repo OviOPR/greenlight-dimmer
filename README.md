@@ -87,13 +87,13 @@ A rail on the left takes you through the story, then to the tools.
 ### Overview
 One sentence says what matters: *ServiceNow uses 81% of the energy. The plan cuts 72%.* Below it:
 
-- the 90-day total and everyday equivalents, then **Our own footprint** and four key figures;
+- the 90-day total, everyday equivalents and four key figures, then **Our own footprint**;
 - **Live agents**: the real ServiceNow skills and oceanv2 agents, grouped by app, with model and status;
 - the ServiceNow footprint (53,000 articles, 9,000 duplicates, 2M+ incidents), the share by platform and the anomalies found.
 
 The green **Sync** button next to *See the plan* reads ServiceNow again when you press it and shows the last update. There is no automatic schedule.
 
-**Our own footprint**, right under the headline, answers the obvious question, *how much does the tool that watches AI use itself?* Sync runs no model. One *Ask the data* question is about 2 Wh, one *How to improve* suggestion about 0.15 Wh, and the card counts this visit's Claude calls as you go, with tips to keep it low.
+**Our own footprint**, just below the key figures, answers the obvious question, *how much does the tool that watches AI use itself?* Sync runs no model. One *Ask the data* question is about 2 Wh, one *How to improve* suggestion about 0.15 Wh, and the card counts this visit's Claude calls as you go, with tips to keep it low.
 
 ![Our own footprint](docs/img/own-footprint.png)
 

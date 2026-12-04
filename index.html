@@ -108,15 +108,15 @@
     </div>
     <div class="em-ring" id="em-ring" data-draw="ring" data-source="kpi" data-field="saved_pct" data-row="0"></div>
   </div>
-  <div class="em-card em-span" id="card-own">
-    <div class="em-ch"><div class="em-chip c-green"><svg class="ic"><use href="#i-leaf"/></svg></div><div><h2 id="h-own">Our own footprint</h2><p>GreenLight watches AI, and uses a little itself. What this dashboard's own AI use costs, estimated from tokens like everything else.</p></div></div>
-    <div data-draw="ownFootprint" data-source="coefficients">—</div>
-  </div>
   <div class="em-kpis" id="em-kpis">
     <div class="em-card" id="kpi-co2"><div class="em-chip c-green"><svg class="ic"><use href="#i-leaf"/></svg></div><div class="em-kl">Emissions</div><div class="em-kv"><span data-draw="k_co2" data-source="kpi" data-field="total_co2" data-row="0">—</span> <small>kg CO₂e</small></div><div class="em-ks">Grid intensity per region</div></div>
     <div class="em-card" id="kpi-cost"><div class="em-chip c-purple"><svg class="ic"><use href="#i-coin"/></svg></div><div class="em-kl">API cost</div><div class="em-kv">€<span data-draw="k_cost" data-source="kpi" data-field="cost_eur" data-row="0">—</span></div><div class="em-ks">Simulated list prices</div></div>
     <div class="em-card" id="kpi-retry"><div class="em-chip c-teal"><svg class="ic"><use href="#i-refresh"/></svg></div><div class="em-kl">Retry overhead</div><div class="em-kv"><span data-draw="k_retry" data-source="kpi" data-field="retry_pct" data-row="0">—</span><small>% of calls</small></div><div class="em-ks">Calls repeated after errors</div></div>
     <div class="em-card" id="kpi-anom"><div class="em-chip c-red"><svg class="ic"><use href="#i-alert"/></svg></div><div class="em-kl">Anomalies</div><div class="em-kv"><span data-draw="k_anom" data-source="kpi" data-field="n_anom" data-row="0">—</span> <small>days</small></div><div class="em-ks">Above 2× the agent's normal</div></div>
+  </div>
+  <div class="em-card em-span" id="card-own">
+    <div class="em-ch"><div class="em-chip c-green"><svg class="ic"><use href="#i-leaf"/></svg></div><div><h2 id="h-own">Our own footprint</h2><p>GreenLight watches AI, and uses a little itself. What this dashboard's own AI use costs, estimated from tokens like everything else.</p></div></div>
+    <div data-draw="ownFootprint" data-source="coefficients">—</div>
   </div>
   <div class="em-card em-span" id="card-live">
     <div class="em-ch"><div class="em-chip c-teal"><svg class="ic"><use href="#i-pulse"/></svg></div><div><h2 id="h-live">Live agents</h2><p>Agents with real usage from the connected apps. Their energy is estimated and kept apart from the simulated fleet above. Sync from the overview reads them again.</p></div></div>

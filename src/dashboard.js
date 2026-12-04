@@ -257,8 +257,8 @@ dash.draw('heat',box=>{
 
 // ---- All agents: simulated fleet + live oceanv2 agents ----
 // An agent counts as active when it made calls in the last 7 days of its own data source.
-dash.calc('agents',{title:'All agents',description:'Every agent the dashboard tracks, simulated and live, with platform, model, region, last activity, calls and energy.',inputs:['daily','totals','region','oceanv2'],
- fn:(daily,totals,region,ocean)=>{
+dash.calc('agents',{title:'All agents',description:'Every agent the dashboard tracks, simulated and live, with platform, model, region, last activity, calls and energy.',inputs:['daily','totals','region','oceanv2','snlive'],
+ fn:(daily,totals,region,ocean,snl)=>{
   const DAY=864e5,iso=t=>new Date(t).toISOString().slice(0,10);
   const regionOf=new Map();region.forEach(r=>{if(r.agents)r.agents.split(', ').forEach(a=>regionOf.set(a,r.region));});
   const lastOf=(rows,agent)=>rows.filter(r=>r.agent===agent&&r.calls>0).reduce((m,r)=>r.date>m?r.date:m,'');
@@ -267,6 +267,15 @@ dash.calc('agents',{title:'All agents',description:'Every agent the dashboard tr
   const sim=totals.map(t=>{const last=lastOf(daily,t.agent);return {agent:t.agent,platform:t.platform,model:'—',region:regionOf.get(t.agent)||'—',source:'Demo',last_seen:last,calls:t.calls,kwh:t.kwh,status:active(last,simEnd)?'Active':'Idle'};});
   const om=new Map();ocean.forEach(r=>{const o=om.get(r.agent)||{agent:r.agent,platform:'oceanv2',model:r.model,region:r.region,source:'Live',last_seen:'',calls:0,kwh:0};o.calls+=r.calls;o.kwh+=r.kwh;if(r.calls>0&&r.date>o.last_seen)o.last_seen=r.date;om.set(r.agent,o);});
   const live=[...om.values()].map(o=>({...o,kwh:Math.round(o.kwh*1e6)/1e6,status:active(o.last_seen,ocEnd)?'Active':'Idle'}));
+  // ServiceNow live: the top skills by energy are listed as agents, the rest grouped (95 skills would drown the table).
+  const snEnd=snl.reduce((m,r)=>r.date>m?r.date:m,''),sm=new Map();
+  snl.forEach(r=>{const o=sm.get(r.skill)||{skill:r.skill,region:r.region,calls:0,kwh:0,last_seen:'',models:new Map()};o.calls+=r.calls;o.kwh+=r.kwh;
+   if(r.calls>0&&r.date>o.last_seen)o.last_seen=r.date;o.models.set(r.model,(o.models.get(r.model)||0)+r.tokens_in+r.tokens_out);sm.set(r.skill,o);});
+  const sk=[...sm.values()].sort((a,b)=>b.kwh-a.kwh),SNTOP=6,topModel=o=>[...o.models].sort((a,b)=>b[1]-a[1])[0][0];
+  const snRow=(name,o,model)=>({agent:name,platform:'ServiceNow live',model,region:o.region+' (assumed)',source:'Live',last_seen:o.last_seen,calls:o.calls,kwh:Math.round(o.kwh*1e6)/1e6,status:active(o.last_seen,snEnd)?'Active':'Idle'});
+  sk.slice(0,SNTOP).forEach(o=>live.push(snRow(o.skill,o,topModel(o))));
+  const rest=sk.slice(SNTOP);
+  if(rest.length)live.push(snRow(rest.length+' other skills',{region:rest[0].region,calls:d3.sum(rest,o=>o.calls),kwh:d3.sum(rest,o=>o.kwh),last_seen:rest.reduce((m,o)=>o.last_seen>m?o.last_seen:m,'')},'various'));
   const by=(a,b)=>b.kwh-a.kwh;
   return live.sort(by).concat(sim.sort(by));
  }});
@@ -416,6 +425,28 @@ dash.calc('esrs',{title:'ESRS E1 datapoints',description:'Climate-change datapoi
    R('E1-4','GHG reduction if all actions are applied',(1-co2After/co2)*100,'%',0,'Scenario','Same scenario, at today\'s grid intensities')
   ];
  }});
+
+// ESRS E1 for the ServiceNow live usage only, annualized; kept out of the fleet datapoints above.
+dash.calc('esrsLive',{title:'ESRS E1 datapoints, ServiceNow live',description:'The same E1-5 and E1-6 datapoints for the real ServiceNow usage alone, annualized from the days read.',inputs:['snlive'],
+ fn:(rows)=>{
+  if(!rows.length)return [];
+  const days=new Set(rows.map(r=>r.date)).size,ann=365/days,s=k=>rows.reduce((a,r)=>a+r[k],0),kwh=s('kwh'),co2=s('co2_kg'),mkt=s('co2_mkt_kg'),calls=s('calls');
+  const R=(ref,datapoint,value,unit,dp,basis,note)=>({ref,datapoint,value,unit,dp,basis,note});
+  return [
+   R('E1-5','Energy used by Now Assist, annualized',kwh/1000*ann,'MWh',3,'Estimated','Logged tokens × coefficient per model class × PUE 1.2; '+days+' days × 365/'+days),
+   R('E1-6','Scope 3 Cat. 1 GHG, location-based, annualized',co2/1000*ann,'t CO₂e',3,'Estimated','Region assumed '+rows[0].region+'; the instance does not expose it'),
+   R('E1-6','Scope 3 Cat. 1 GHG, market-based, annualized',mkt/1000*ann,'t CO₂e',3,'Provider reports','Location-based × each model provider\'s market/location Scope 2 ratio'),
+   R('E1-6','Emissions per 1,000 AI requests',calls?co2*1000/calls*1000:null,'g CO₂e',1,'Estimated','Logged model calls on the instance')
+  ];
+ }});
+dash.draw('esrsLiveBody',tb=>{
+ tb.replaceChildren();const r=rows('esrsLive');if(!r)return;
+ if(!r.length){const tr=mk('tr'),td=mk('td',null,'No ServiceNow usage read yet. Run scripts/import-servicenow.py.');td.colSpan=5;tr.appendChild(td);tb.appendChild(tr);return;}
+ r.forEach(x=>{const tr=mk('tr');tr.dataset.key=enc(x.ref)+','+enc(x.datapoint);
+  const dp=mk('td'),bs=mk('td');dp.append(mk('div',null,x.datapoint),mk('div','em-plat',x.note));
+  bs.appendChild(mk('span','em-pill '+basisCls[x.basis],x.basis));
+  tr.append(mk('td',null,x.ref),dp,mk('td','num',esrsVal(x)),mk('td',null,x.unit),bs);tb.appendChild(tr);});
+});
 
 dash.draw('regionBars',box=>{
  const r=rows('region');if(!r){box.textContent=stat('regions');return;}

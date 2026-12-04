@@ -31,7 +31,7 @@ Before going on stage, refresh it: `python3 scripts/import-servicenow.py --insta
 **Direct.** Open **Agents** and scroll to **ServiceNow live: ven07815**.
 > "Everything so far was a simulated fleet. This card is not: it reads the Now Assist logs of a real ServiceNow instance through its REST API: 20,000 model calls and 108 million tokens in 90 days, by skill and by model. Only counts and tokens, no prompts and no user data. Energy is still an estimate from tokens."
 
-Switch **By skill → By model** to show where the energy goes by model and provider.
+Switch **By skill → By model** to show where the energy goes by model and provider. The same skills sit in the **All agents** table, marked Live, and on **Report** under **ServiceNow live** with their own annualized ESRS E1 rows.
 
 **Import.** Open **Import CSV** and drop `data/import/servicenow-live.csv`.
 > "The same data also comes in as a plain CSV, the format every platform can export. The page checks every row and shows what would change, before anything is saved."

@@ -71,7 +71,7 @@ A rail on the left takes you through the story, then to the tools.
 One sentence says what matters: *ServiceNow uses 81% of the energy. The plan cuts 72%.* Below it are the 90-day total, everyday equivalents, four key figures, the ServiceNow footprint (53,000 articles, 9,000 duplicates, 2M+ incidents), the share by platform and the anomalies found.
 
 ### Agents
-Every agent on one page: status, data source (Demo or Live), region, last activity and energy. Daily energy with anomalies marked, Wh per request, a weekly heatmap, the live oceanv2 pilot, and **ServiceNow live**: real Now Assist calls and tokens from a ServiceNow instance, by skill or by model, kept apart from the simulated fleet.
+Every agent on one page: status, data source (Demo or Live), region, last activity and energy. Daily energy with anomalies marked, Wh per request, a weekly heatmap, the live oceanv2 pilot, and **ServiceNow live**: real Now Assist calls and tokens from a ServiceNow instance, by skill or by model. Its six biggest skills also appear in the All agents table as Live, and the Report page has their own ESRS E1 rows; none of it enters the simulated totals.
 
 ![Agents](docs/img/agents.png)
 
@@ -81,7 +81,7 @@ The path from today to the optimized level, one step at a time, with no double c
 ![Savings plan](docs/img/savings.png)
 
 ### Report
-Energy and emissions by region, and the ESRS E1 datapoints the dashboard can feed: E1-5 energy and renewable share, E1-6 Scope 3 category 1 (location- and market-based), E1-3 actions, E1-4 targets. One click copies the table as CSV. The provider energy mix shows what ServiceNow, AWS and Microsoft report about their electricity, and the energy model card puts the same tokens through EcoLogits. The methodology and its sources are here too.
+Energy and emissions by region, and the ESRS E1 datapoints the dashboard can feed (with separate, annualized rows for the ServiceNow live usage): E1-5 energy and renewable share, E1-6 Scope 3 category 1 (location- and market-based), E1-3 actions, E1-4 targets. One click copies the table as CSV. The provider energy mix shows what ServiceNow, AWS and Microsoft report about their electricity, and the energy model card puts the same tokens through EcoLogits. The methodology and its sources are here too.
 
 ![Report](docs/img/report.png)
 

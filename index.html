@@ -139,7 +139,7 @@
   <div class="em-stack">
   <div class="em-sec"><h2>Agents</h2><p>Who uses the energy, how efficiently, and when</p></div>
   <div class="em-card em-span" id="card-agents-all">
-    <div class="em-ch"><div class="em-chip c-blue"><svg class="ic"><use href="#i-list"/></svg></div><div><h2 id="h-agents-all">All agents</h2><p>Every agent the dashboard tracks. Live agents come from the oceanv2 run logs; the others are the simulated fleet. Active means calls in the last 7 days of that agent's data.</p></div>
+    <div class="em-ch"><div class="em-chip c-blue"><svg class="ic"><use href="#i-list"/></svg></div><div><h2 id="h-agents-all">All agents</h2><p>Every agent the dashboard tracks. Live agents come from the oceanv2 run logs and the ServiceNow instance (its six biggest skills, the rest grouped); the others are the simulated fleet. Active means calls in the last 7 days of that agent's data.</p></div>
       <div class="em-ctl em-sum" data-draw="agentsSummary" data-source="agents" data-field="status"></div></div>
     <div class="em-wrap"><table id="tbl-agents" data-source="agents" data-row-key="source,agent">
       <thead><tr><th data-field="status">Status</th><th data-field="agent">Agent</th><th data-field="source">Data</th><th data-field="region">Region</th><th data-field="last_seen">Last seen</th><th class="num" data-field="calls">Calls</th><th class="num" data-field="kwh">Energy</th></tr></thead>
@@ -228,6 +228,11 @@
       <thead><tr><th data-field="ref">ESRS</th><th data-field="datapoint">Datapoint</th><th class="num" data-field="value">Value</th><th data-field="unit">Unit</th><th data-field="basis">Basis</th></tr></thead>
       <tbody data-draw="esrsBody"></tbody></table></div>
     <p class="em-note" style="margin:12px 0 0">Estimates from simulated data, for preparing a disclosure, not for filing. Values from provider reports use each provider's published annual figures, not customer-specific data.</p>
+    <h3 class="em-h3" id="h-esrs-live">ServiceNow live <span class="em-badge em-badge-live">Measured usage · estimated energy</span></h3>
+    <p class="em-note" style="margin:0 0 10px">The same datapoints for the real Now Assist usage read from the instance, annualized. Not included in the simulated values above.</p>
+    <div class="em-wrap"><table id="tbl-esrs-live" data-source="esrsLive" data-row-key="ref,datapoint">
+      <thead><tr><th data-field="ref">ESRS</th><th data-field="datapoint">Datapoint</th><th class="num" data-field="value">Value</th><th data-field="unit">Unit</th><th data-field="basis">Basis</th></tr></thead>
+      <tbody data-draw="esrsLiveBody"></tbody></table></div>
   </div>
   <div class="em-card em-span" id="card-mix">
     <div class="em-ch"><div class="em-chip c-teal"><svg class="ic"><use href="#i-leaf"/></svg></div><div><h2 id="h-mix">Provider energy mix</h2><p>What each hosting provider reports about its electricity. It fills the renewable share and the market-based emissions below.</p></div></div>

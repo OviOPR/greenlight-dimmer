@@ -366,6 +366,46 @@ dash.draw('snliveBars',box=>{
 });
 document.querySelectorAll('#em-slby button').forEach(b=>{b.addEventListener('click',()=>{slBy=b.dataset.by;document.querySelectorAll('#em-slby button').forEach(x=>x.classList.toggle('on',x===b));dash.draw('snliveBars');});});
 
+// ---- Overview: live agents, grouped by the app they run in, with a Sync button ----
+dash.draw('liveAgents',box=>{
+ const a=rows('agents');if(!a){box.textContent=stat('agents');return;}
+ const live=a.filter(x=>x.source==='Live');box.replaceChildren();
+ if(!live.length){box.textContent='No live agents yet.';return;}
+ const apps=[{key:'ServiceNow live',name:'ServiceNow',sub:(rows('snliveKpi')||[{}])[0].instance||'',mono:'SN'},{key:'oceanv2',name:'oceanv2',sub:'Claude agents',mono:'oc'}];
+ apps.forEach(app=>{
+  const grouped=x=>/^\d+ other skills$/.test(x.agent),list=live.filter(x=>x.platform===app.key&&!grouped(x)).concat(live.filter(x=>x.platform===app.key&&grouped(x)));if(!list.length)return;
+  const g=mk('section','em-live-app'),h=mk('div','em-live-h'),m=mk('span','em-live-mono',app.mono),t=mk('div');
+  t.append(mk('div','em-live-an',app.name),mk('div','em-live-as',[app.sub,list.length+(list.length===1?' agent':' agents')].filter(Boolean).join(' · ')));
+  h.append(m,t);const grid=mk('div','em-live-grid');
+  list.forEach(x=>{const c=mk('div','em-live-ag'),st=mk('div','em-live-st'),dot=mk('span','em-dot');
+   dot.style.background=x.status==='Active'?'var(--em-green)':'var(--cds-chart-muted)';
+   st.append(dot,x.status+(x.last_seen?' · '+dShort(parse(x.last_seen)):''));
+   const nm=mk('div','em-live-nm',x.agent);nm.title=x.agent;c.append(nm,mk('div','em-live-md',x.model==='various'?'Several models':x.model),st);grid.appendChild(c);});
+  g.append(h,grid);box.appendChild(g);});
+});
+// Sync: only the local server (scripts/serve.py) can read ServiceNow; elsewhere the button explains that.
+(function(){
+ const btn=document.getElementById('live-sync'),note=document.getElementById('live-synced');if(!btn)return;
+ const label=btn.querySelector('span'),when=t=>{const d=new Date(t);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});};
+ let local=false;
+ const show=s=>{
+  btn.disabled=!!s.running;btn.classList.toggle('busy',!!s.running);label.textContent=s.running?'Syncing…':'Sync';
+  note.textContent=s.running?'Reading ServiceNow…':s.ok===false?'Last sync failed: '+s.message:s.synced_at?'Last update '+when(s.synced_at):'';
+  note.classList.toggle('bad',s.ok===false);};
+ const get=()=>fetch('api/sync',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+ get().then(s=>{if(s&&s.available){local=true;show(s);}else{btn.title='Sync runs in the local version: npm start, then open http://localhost:8080';dash.onData(()=>{const r=rows('snliveKpi');if(!local&&r&&r[0]&&r[0].last&&!note.textContent)note.textContent='Last update '+dShort(parse(r[0].last));});}});
+ btn.addEventListener('click',async()=>{
+  if(!local){note.textContent='Sync works in the local version (npm start)';return;}
+  const r=await fetch('api/sync',{method:'POST',headers:{'X-GreenLight-Sync':'1'}}).catch(()=>null);
+  if(!r||(r.status!==202&&r.status!==409)){show({ok:false,message:r?'HTTP '+r.status:'server not reachable'});return;}
+  show({running:true});
+  let s;do{await new Promise(f=>setTimeout(f,2000));s=await get();}while(s&&s.running);
+  if(!s){show({ok:false,message:'server not reachable'});return;}
+  if(s.ok){await dash.load({snlive:'data/servicenow-live.json?t='+Date.now()});dash.refresh();}
+  show(s);
+ });
+})();
+
 // ---- Regions and ESRS E1 ----
 // The daily data has no region column; each agent's region is the one whose grid intensity
 // matches the agent's CO₂e/kWh ratio (regions.json holds the intensities used by the model).

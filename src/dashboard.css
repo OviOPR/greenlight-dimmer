@@ -272,3 +272,23 @@ body.em-presenting .em-rail,body.em-presenting .ai-fab,body.em-presenting .em-as
 .em-month.ok .em-month-dot{background:#30D158}.em-month.bad .em-month-dot{background:#FF453A}
 #em-slby button{white-space:nowrap}#card-snlive .em-chip{background:rgba(64,200,224,.18);color:var(--em-teal)}
 .em-h3{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;margin:22px 0 4px}#tbl-esrs-live td{vertical-align:top}#tbl-esrs-live .em-plat{margin-top:2px}
+
+/* Overview: live agents */
+.em-live{display:grid;gap:18px;margin-top:6px}
+.em-live-h{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.em-live-mono{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:700 12px/1 inherit;letter-spacing:.02em;background:rgba(120,120,128,.14);color:var(--color-fg)}
+.em-live-an{font-weight:600;font-size:14px}.em-live-as{font-size:12px;color:var(--color-fg-muted)}
+.em-live-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.em-live-ag{border-radius:14px;padding:12px 14px;background:rgba(120,120,128,.08);min-width:0}
+.em-live-nm{font-weight:600;font-size:13.5px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.em-live-md{font-size:12px;color:var(--color-fg-muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.em-live-st{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--color-fg-muted);margin-top:8px}
+.em-live-st .em-dot{width:7px;height:7px;margin:0}
+.em-live-sync{color:var(--color-fg-muted)}.em-live-sync.bad{color:var(--em-red)}
+.em-cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}.em-cta-row .em-cta{margin-top:0}
+.em-cta.em-sync{background:var(--em-green);color:#04210d;gap:6px;padding:10px 18px 10px 14px;box-shadow:0 4px 14px rgba(48,209,88,.35)}
+.em-cta.em-sync:focus-visible{outline-color:var(--em-green)}
+.em-live-sync{font-size:12.5px}
+.em-sync.busy .ic{animation:em-spin 1s linear infinite}.em-sync:disabled{opacity:.75;cursor:default}
+@keyframes em-spin{to{transform:rotate(360deg)}}
+#card-live .em-chip{background:rgba(64,200,224,.18);color:var(--em-teal)}

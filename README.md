@@ -68,7 +68,7 @@ Then it ranks the reductions (smaller models for simple requests, process only c
 A rail on the left takes you through the story, then to the tools.
 
 ### Overview
-One sentence says what matters: *ServiceNow uses 81% of the energy. The plan cuts 72%.* Below it are the 90-day total, everyday equivalents, four key figures, the ServiceNow footprint (53,000 articles, 9,000 duplicates, 2M+ incidents), the share by platform and the anomalies found.
+One sentence says what matters: *ServiceNow uses 81% of the energy. The plan cuts 72%.* Below it are the 90-day total, everyday equivalents, four key figures, the **Live agents** (real usage, grouped by app: ServiceNow skills and oceanv2 agents). The green **Sync** button next to *See the plan* reads ServiceNow again on demand and shows the last update; there is no automatic schedule, the ServiceNow footprint (53,000 articles, 9,000 duplicates, 2M+ incidents), the share by platform and the anomalies found.
 
 ### Agents
 Every agent on one page: status, data source (Demo or Live), region, last activity and energy. Daily energy with anomalies marked, Wh per request, a weekly heatmap, the live oceanv2 pilot, and **ServiceNow live**: real Now Assist calls and tokens from a ServiceNow instance, by skill or by model. Its six biggest skills also appear in the All agents table as Live, and the Report page has their own ESRS E1 rows; none of it enters the simulated totals.
@@ -112,9 +112,9 @@ Drop in usage exports from ServiceNow, the simulator or any platform. The page c
 npm start
 ```
 
-Open http://localhost:8080. There is no build step. The page fetches `data/*.json`, so open it through the server, not as a file.
+Open http://localhost:8080. There is no build step. The page fetches `data/*.json`, so open it through the server, not as a file. `npm start` runs `scripts/serve.py`, a small local server (127.0.0.1 only) that also answers the **Sync** button on Overview by running the ServiceNow import; nothing is committed or published by it.
 
-**All you need is Python 3 and a browser.** No npm packages; d3 is included in `vendor/`. Without Node, start the same server directly from the project folder:
+**All you need is Python 3 and a browser.** No npm packages; d3 is included in `vendor/`. Without Node, start a plain server from the project folder (everything works except Sync; `python3 scripts/serve.py` gives you Sync too):
 
 | System | Command |
 |---|---|
@@ -184,7 +184,7 @@ The user needs read access to `sys_gen_ai_log_metadata` (for example the `snc_re
 | `src/dash-runtime.js` | A small stand-in for the Claude dashboard `dash` API |
 | `src/theme.css` · `src/dashboard.css` | Colour tokens and Apple-style components |
 | `data/` | Daily usage, totals, recommendations, ServiceNow volumes, regions, energy models, provider mix, oceanv2 usage |
-| `scripts/` | Simulator, CSV import, ServiceNow import and check, energy coefficients, oceanv2 import, artifact build, site check |
+| `scripts/` | Local server with Sync (`serve.py`), simulator, CSV import, ServiceNow import and check, energy coefficients, oceanv2 import, artifact build, site check |
 | `docs/` | CSV format, demo script, deck figures, energy coefficients, screenshots |
 | `apm.yml` · `.apm/skills/greenlight-dimmer/` | The APM skill: instructions, estimator script, methodology, reduction levers |
 

@@ -4,7 +4,7 @@
   "private": true,
   "description": "GreenLight Dimmer \u2013 AI Energy Monitor dashboard (simulated data)",
   "scripts": {
-    "start": "python3 -m http.server 8080",
+    "start": "python3 scripts/serve.py",
     "dev": "npx --yes serve -l 8080 .",
     "build:artifact": "python3 scripts/build-artifact.py"
   }

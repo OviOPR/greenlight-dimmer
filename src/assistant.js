@@ -39,7 +39,7 @@ function context(){
   key_indicators:get('kpi'),platforms:get('platform'),servicenow_footprint:get('sn'),
   per_agent_efficiency_and_savings:get('eff'),savings_by_action:get('bytype'),recommendations:get('recs'),
   anomalies:get('anom'),regions:get('region'),regions_grid_intensity:get('regions'),esrs_e1_table:get('esrs'),provider_energy_mix:get('mix'),energy_models_compared:get('models'),
-  all_agents:get('agents'),oceanv2_totals:get('oceanKpi'),oceanv2_per_agent:get('ocean'),servicenow_live_totals:get('snliveKpi'),servicenow_live_by_skill_and_model:get('snliveBy'),servicenow_quality:get('snq'),servicenow_assets_esg:get('assets'),
+  all_agents:get('agents'),oceanv2_totals:get('oceanKpi'),oceanv2_per_agent:get('ocean'),servicenow_live_totals:get('snliveKpi'),servicenow_live_by_skill_and_model:get('snliveBy'),servicenow_quality:get('snq'),servicenow_assets_esg:get('assets'),servicenow_agents_esg:get('agentAssets'),
   simulated_monthly_kwh_per_agent:months,
   import_csv_tab:window.glImportState?window.glImportState():null,
   simulator_tab_current_scenario:{note:'What-if set in the Simulator tab; does not change the dashboard data',totals:get('simKpi'),per_agent:get('simAgents')},servicenow_volumes:get('scale'),

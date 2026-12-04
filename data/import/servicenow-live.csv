@@ -340,7 +340,7 @@ date,agent,platform,model,model_class,calls,retries,tokens_in,tokens_out,cost_eu
 2026-12-03,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,2,0,45449,257,0,EU-West,servicenow-api:ven07815
 2026-12-03,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,24,0,245199,7374,0,EU-West,servicenow-api:ven07815
 2026-12-04,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,31,0,385686,15661,0,EU-West,servicenow-api:ven07815
-2026-12-04,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,170,0,801549,55041,0,EU-West,servicenow-api:ven07815
+2026-12-04,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,172,0,803885,56784,0,EU-West,servicenow-api:ven07815
 2026-12-04,SN live · Other skills,ServiceNow,gemini-2.5-flash-lite,small,64,0,21631,10418,0,EU-West,servicenow-api:ven07815
 2026-12-04,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,13,0,68252,4857,0,EU-West,servicenow-api:ven07815
 2026-12-04,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,7,0,173838,413,0,EU-West,servicenow-api:ven07815

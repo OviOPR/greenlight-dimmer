@@ -147,9 +147,28 @@ def summary(base, auth, a, today):
     for g, n, _, _ in stats(base, auth, TASKS, W, "type,status") or []:
         if (g.get("status") or "").lower() in ("error", "cancelled"):
             by_type.setdefault(g.get("type") or "other", {"type": g.get("type") or "other", "tasks": 0, "failed": 0})["failed"] += n
+    # Per agent: runs by state, average LLM tokens per run's calls, and steps that failed or were cancelled.
+    # Grouped by the agent reference (its name); objectives, context and outputs are never read.
+    per = {}
+    ag = lambda n: per.setdefault(n or "No agent recorded", {"agent": n or "No agent recorded", "runs": 0, "terminated": 0,
+                                                           "completed": 0, "steps": 0, "failed_steps": 0, "tok_sum": 0.0})
+    for g, n, _, _ in stats(base, auth, PLANS, W, "agent,state") or []:
+        o = ag(g.get("agent")); st = (g.get("state") or "").lower(); o["runs"] += n
+        if st in ("terminated", "abandoned"): o["terminated"] += n
+        if st == "completed": o["completed"] += n
+    for g, n, _, av in stats(base, auth, PLANS, W, "agent", avgs="llm_token_avg") or []:
+        ag(g.get("agent"))["tok_sum"] += av.get("llm_token_avg", 0) * n
+    for g, n, _, _ in stats(base, auth, TASKS, W, "execution_plan.agent,status") or []:
+        o = ag(g.get("execution_plan.agent")); o["steps"] += n
+        if (g.get("status") or "").lower() in ("error", "cancelled"): o["failed_steps"] += n
+    prev_runs = {g.get("agent") or "No agent recorded": n for g, n, _, _ in stats(base, auth, PLANS, P, "agent") or []}
+    for o in per.values():
+        o["llm_tokens_avg"] = round(o.pop("tok_sum") / o["runs"]) if o["runs"] else 0
+        o["runs_prev"] = prev_runs.get(o["agent"], 0)
     agents = {"runs": sum(sc.values()), "runs_prev": sum(sp.values()),
               "terminated": sc.get("terminated", 0) + sc.get("abandoned", 0), "states": sc,
-              "by_type": sorted(by_type.values(), key=lambda x: -x["tasks"])}  # step counts: step time includes waiting for people, so it is not used
+              "by_type": sorted(by_type.values(), key=lambda x: -x["tasks"]),  # step counts: step time includes waiting for people, so it is not used
+              "by_agent": sorted((o for o in per.values() if o["runs"]), key=lambda x: -x["runs"])}
 
     fb_given = sum(o["feedback_given"] for o in skills.values())
     return {"instance": a.instance, "from": start.isoformat(), "to": today.isoformat(), "days": a.days,
@@ -218,7 +237,7 @@ def main():
     summ = summary(base, auth, a, today)
     sp = ROOT / a.summary
     sp.write_text(json.dumps([summ], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"wrote {sp.relative_to(ROOT)}: {len(summ['skills'])} skills, {summ['agents']['runs']:,} agent runs, "
+    print(f"wrote {sp.relative_to(ROOT)}: {len(summ['skills'])} skills, {len(summ['agents']['by_agent'])} agents, {summ['agents']['runs']:,} agent runs, "
           f"{len(summ['months'])} months", file=sys.stderr)
     calls = sum(r["calls"] for r in rows); kwh = sum(r["kwh"] for r in rows)
     print(f"wrote {out.relative_to(ROOT)}: {len(rows)} rows, {calls:,} calls, "

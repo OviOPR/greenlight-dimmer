@@ -20,7 +20,7 @@ Built by Capgemini Engineering for the AI Hackathon 2026 · ESG, with the emphas
 apm install https://assets.engine.capgemini.com/engine_ooprea/greenlight_dimmer
 ```
 
-Run it from your project's root. Add `--target claude` (or `copilot`, `opencode`) if no assistant is detected; pin a release with `#v1.0.3`. Needs [APM](https://microsoft.github.io/apm/) and Python 3; nothing else to install.
+Run it from your project's root. Add `--target claude` (or `copilot`, `opencode`) if no assistant is detected; pin a release with `#v1.0.4`. Needs [APM](https://microsoft.github.io/apm/) and Python 3; nothing else to install.
 
 ## Ask your assistant
 
@@ -119,9 +119,17 @@ The demo fleet tells the story; these cards show it works on a real instance. Th
 
 ![ServiceNow live and quality](docs/img/servicenow.png)
 
-**AI assets · ESG** scores every skill on Environmental, Social and Governance and gives it a status: Good, Watch or Act. Select one for **How to improve**: up to five actions from Claude, built from the KPIs alone, each with its pillar, impact, effort and evidence. Copy them as an action plan. Without Claude (locally) the page falls back to rule-based suggestions and says so.
+**AI assets · ESG** scores every skill and every AI agent on Environmental, Social and Governance and gives it a status: Good, Watch or Act. Select one for **How to improve**: up to five actions from Claude, built from the KPIs alone, each with its pillar, impact, effort and evidence. Copy them as an action plan. Without Claude (locally) the page falls back to rule-based suggestions and says so.
 
 ![AI assets · ESG](docs/img/esg.png)
+
+Switch to **Agents** to see each AI agent's runs, terminated runs and failed steps. Model calls almost never fail on the instance, but some agents throw away a large share of their steps: one orchestrator loses 43% of them, which is work done and paid for in energy with no result.
+
+![AI agents · ESG](docs/img/esg-agents.png)
+
+Every ServiceNow figure has a definition and a source field on **Report**, under **KPI definitions**.
+
+![KPI definitions](docs/img/kpi-definitions.png)
 
 The same skills appear across the dashboard:
 
@@ -203,7 +211,7 @@ The user needs read access to `sys_gen_ai_log_metadata`, and for agent runs `sn_
 - **Emissions** = kWh × grid intensity of the hosting region: EU-West 250, EU-North 40, US-East 380 g CO₂e/kWh.
 - **Market-based and renewable share** come from the providers' 2025 reports (`data/providers.json`): ServiceNow 100% renewable; AWS and Microsoft match 100% of their electricity, with market-based Scope 2 at 17% and 23% of location-based. Market-based CO₂e = location-based × that ratio. These are annual, company-wide figures, not customer-specific.
 - **ServiceNow live**: calls and tokens (prompt, response, reasoning) are real, from the Generative AI log; energy uses the baseline coefficients with a model class set from each model's name; the region is assumed EU-West.
-- **ESG scores** (ServiceNow skills): a published rule set, not a standard. Waste = tokens of failed, rejected or cancelled calls; E from waste, energy per call and model size; S = acceptance rate (10+ ratings); G from rating coverage, failures, and owner / EU AI Act risk not being recorded. Status = the lowest score (Good ≥ 70, Watch ≥ 50, Act). Details on the Report page.
+- **ESG scores**: a published rule set, not a standard. Skills: waste = tokens of failed, rejected or cancelled calls; E from waste, energy per call and model size; S = acceptance rate (10+ ratings); G from rating coverage, failures, and owner / EU AI Act risk not being recorded. Agents: E = 100 − 2 × failed-step %; no S, as runs carry no feedback; G from terminated runs and owner / risk. Status = the lowest score (Good ≥ 70, Watch ≥ 50, Act). Rules and KPI definitions on the Report page.
 - **Live agents** (oceanv2): calls, tokens and cost are logged; energy is estimated from output tokens (1.5 Wh per 1,000, large class) and shown in Wh, apart from the simulated totals.
 - **ESRS E1**: AI services run in the providers' data centres, so they count as Scope 3, category 1 (purchased services). Annual values scale the 90 days by 365/90.
 - **Equivalents**: an EU home uses about 3,600 kWh of electricity a year (ODYSSEE-MURE); an electric car about 19 kWh per 100 km in real driving (ICCT).
@@ -217,7 +225,7 @@ The user needs read access to `sys_gen_ai_log_metadata`, and for agent runs `sn_
 |---|---|
 | `index.html` | The page: rail, Overview, Agents, Savings plan, Report, Simulator, Import CSV, assistant |
 | `src/dashboard.js` | Calculations (`dash.calc`) and charts (`dash.draw`), with d3 v7 |
-| `src/assets.js` | ServiceNow quality, trends and the AI assets · ESG view with How to improve |
+| `src/assets.js` | ServiceNow quality, trends and the AI assets · ESG view (skills and agents) with How to improve |
 | `src/simulator.js` · `src/importer.js` | The Simulator and Import CSV tabs |
 | `src/tabs.js` | Navigation rail, presentation mode, *Ask about this*, theme, loading state |
 | `src/assistant.js` | *Ask the data*, on the Claude artifact runtime |

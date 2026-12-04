@@ -33,7 +33,10 @@ Before going on stage, refresh it: press **Sync** in the local version, or run `
 
 Switch **By skill → By model** to show where the energy goes by model and provider. The same skills sit in the **All agents** table, marked Live, and on **Report** under **ServiceNow live** with their own annualized ESRS E1 rows.
 
-**Quality and ESG.** Below it, **ServiceNow quality and trends** shows failures, response time, agent runs and acceptance against the previous period. In **AI assets · ESG**, pick **No skill logged** (status Act) and press **Suggest improvements**: in the published page Claude proposes the actions from the KPIs alone; copy them as an action plan.
+**Quality and ESG.** Below it, **ServiceNow quality and trends** shows failures, response time, agent runs and acceptance against the previous period. In **AI assets · ESG**, pick **No skill logged** (status Act) and press **Suggest improvements**: in the published page Claude proposes the actions from the KPIs alone; copy them as an action plan. Then switch to **Agents**: *Historical Incident Resolution Orchestrator* loses 43% of its steps.
+> "The model calls almost never fail. The orchestration around them does: this agent throws away four steps in ten. That's energy with no result, and nobody would see it in the logs of the model."
+
+Every figure here has its source field on **Report → KPI definitions**.
 
 **Import.** Open **Import CSV** and drop `data/import/servicenow-live.csv`.
 > "The same data also comes in as a plain CSV, the format every platform can export. The page checks every row and shows what would change, before anything is saved."

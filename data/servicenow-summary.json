@@ -4,10 +4,10 @@
   "from": "2026-09-06",
   "to": "2026-12-04",
   "days": 90,
-  "synced_at": "2026-12-04T19:33:35",
+  "synced_at": "2026-12-04T19:45:48",
   "current": {
-   "calls": 20422,
-   "tokens": 108312076,
+   "calls": 20424,
+   "tokens": 108316155,
    "failed": 130,
    "avg_time_ms": 3879
   },
@@ -57,10 +57,10 @@
    },
    {
     "month": "2026-12",
-    "calls": 2284,
-    "input": 11342625,
-    "output": 566392,
-    "reasoning": 327088
+    "calls": 2286,
+    "input": 11344961,
+    "output": 568052,
+    "reasoning": 327171
    }
   ],
   "agents": {
@@ -110,15 +110,457 @@
      "tasks": 72,
      "failed": 64
     }
+   ],
+   "by_agent": [
+    {
+     "agent": "Historical Incident Resolution Orchestrator",
+     "runs": 348,
+     "terminated": 7,
+     "completed": 333,
+     "steps": 1318,
+     "failed_steps": 563,
+     "llm_tokens_avg": 123,
+     "runs_prev": 19
+    },
+    {
+     "agent": "Moving Home Orchestrator Agent",
+     "runs": 327,
+     "terminated": 0,
+     "completed": 327,
+     "steps": 1976,
+     "failed_steps": 149,
+     "llm_tokens_avg": 302,
+     "runs_prev": 27
+    },
+    {
+     "agent": "No agent recorded",
+     "runs": 242,
+     "terminated": 3,
+     "completed": 235,
+     "steps": 1648,
+     "failed_steps": 258,
+     "llm_tokens_avg": 246,
+     "runs_prev": 1038
+    },
+    {
+     "agent": "Trade Risk Investigation Agent",
+     "runs": 139,
+     "terminated": 33,
+     "completed": 106,
+     "steps": 1011,
+     "failed_steps": 89,
+     "llm_tokens_avg": 369,
+     "runs_prev": 0
+    },
+    {
+     "agent": "Case Resolution Recommendation AI Agent",
+     "runs": 113,
+     "terminated": 0,
+     "completed": 113,
+     "steps": 909,
+     "failed_steps": 57,
+     "llm_tokens_avg": 172,
+     "runs_prev": 38
+    },
+    {
+     "agent": "Compliance Recommendation Agent",
+     "runs": 83,
+     "terminated": 0,
+     "completed": 83,
+     "steps": 707,
+     "failed_steps": 17,
+     "llm_tokens_avg": 334,
+     "runs_prev": 0
+    },
+    {
+     "agent": "Moving Home Orchestrator Agent V2",
+     "runs": 80,
+     "terminated": 2,
+     "completed": 78,
+     "steps": 1166,
+     "failed_steps": 16,
+     "llm_tokens_avg": 270,
+     "runs_prev": 0
+    },
+    {
+     "agent": "Smart Product Recommender",
+     "runs": 65,
+     "terminated": 1,
+     "completed": 64,
+     "steps": 559,
+     "failed_steps": 57,
+     "llm_tokens_avg": 234,
+     "runs_prev": 97
+    },
+    {
+     "agent": "Moving Home Orchestrator Agent V3",
+     "runs": 31,
+     "terminated": 0,
+     "completed": 31,
+     "steps": 746,
+     "failed_steps": 2,
+     "llm_tokens_avg": 318,
+     "runs_prev": 0
+    },
+    {
+     "agent": "Invoice Validation Agent",
+     "runs": 14,
+     "terminated": 0,
+     "completed": 14,
+     "steps": 119,
+     "failed_steps": 0,
+     "llm_tokens_avg": 230,
+     "runs_prev": 0
+    },
+    {
+     "agent": "Assignment Analyzer Agent",
+     "runs": 13,
+     "terminated": 11,
+     "completed": 2,
+     "steps": 61,
+     "failed_steps": 21,
+     "llm_tokens_avg": 482,
+     "runs_prev": 0
+    },
+    {
+     "agent": "ITSM General Incident Fulfiller Agent",
+     "runs": 10,
+     "terminated": 0,
+     "completed": 10,
+     "steps": 143,
+     "failed_steps": 5,
+     "llm_tokens_avg": 402,
+     "runs_prev": 0
+    },
+    {
+     "agent": "ITSM incident resolution investigation AI agent",
+     "runs": 9,
+     "terminated": 0,
+     "completed": 9,
+     "steps": 96,
+     "failed_steps": 0,
+     "llm_tokens_avg": 169,
+     "runs_prev": 0
+    },
+    {
+     "agent": "Healthcare and Construction Equipment Sales Advisor Agent",
+     "runs": 7,
+     "terminated": 0,
+     "completed": 7,
+     "steps": 139,
+     "failed_steps": 1,
+     "llm_tokens_avg": 375,
+     "runs_prev": 0
+    },
+    {
+     "agent": "ITSM incident resolution notes generation",
+     "runs": 6,
+     "terminated": 0,
+     "completed": 6,
+     "steps": 68,
+     "failed_steps": 0,
+     "llm_tokens_avg": 187,
+     "runs_prev": 0
+    },
+    {
+     "agent": "Network Monitoring Agent",
+     "runs": 6,
+     "terminated": 0,
+     "completed": 6,
+     "steps": 36,
+     "failed_steps": 3,
+     "llm_tokens_avg": 280,
+     "runs_prev": 0
+    },
+    {
+     "agent": "Parcel Assistant",
+     "runs": 6,
+     "terminated": 0,
+     "completed": 6,
+     "steps": 56,
+     "failed_steps": 0,
+     "llm_tokens_avg": 299,
+     "runs_prev": 0
+    },
+    {
+     "agent": "AI Catalog allocation Agent",
+     "runs": 5,
+     "terminated": 0,
+     "completed": 5,
+     "steps": 38,
+     "failed_steps": 10,
+     "llm_tokens_avg": 403,
+     "runs_prev": 0
+    },
+    {
+     "agent": "Trade Digital Twin Agent",
+     "runs": 5,
+     "terminated": 0,
+     "completed": 5,
+     "steps": 41,
+     "failed_steps": 0,
+     "llm_tokens_avg": 608,
+     "runs_prev": 0
+    },
+    {
+     "agent": "Equipment Order Support and Escalation Agent",
+     "runs": 4,
+     "terminated": 0,
+     "completed": 4,
+     "steps": 52,
+     "failed_steps": 1,
+     "llm_tokens_avg": 292,
+     "runs_prev": 0
+    },
+    {
+     "agent": "IT support Agent to create Incident",
+     "runs": 4,
+     "terminated": 0,
+     "completed": 4,
+     "steps": 45,
+     "failed_steps": 2,
+     "llm_tokens_avg": 370,
+     "runs_prev": 0
+    },
+    {
+     "agent": "ITSM incident resolution plan investigation AI agent",
+     "runs": 4,
+     "terminated": 0,
+     "completed": 4,
+     "steps": 118,
+     "failed_steps": 2,
+     "llm_tokens_avg": 304,
+     "runs_prev": 3
+    },
+    {
+     "agent": "Copy Trade Risk Investigation Agent",
+     "runs": 3,
+     "terminated": 0,
+     "completed": 3,
+     "steps": 32,
+     "failed_steps": 0,
+     "llm_tokens_avg": 398,
+     "runs_prev": 0
+    },
+    {
+     "agent": "Escalation Agent",
+     "runs": 3,
+     "terminated": 0,
+     "completed": 3,
+     "steps": 23,
+     "failed_steps": 1,
+     "llm_tokens_avg": 296,
+     "runs_prev": 0
+    },
+    {
+     "agent": "Procurement request tracking AI agent",
+     "runs": 3,
+     "terminated": 0,
+     "completed": 3,
+     "steps": 19,
+     "failed_steps": 2,
+     "llm_tokens_avg": 290,
+     "runs_prev": 3
+    },
+    {
+     "agent": "BDO Quote Generation Agent",
+     "runs": 2,
+     "terminated": 0,
+     "completed": 2,
+     "steps": 12,
+     "failed_steps": 0,
+     "llm_tokens_avg": 474,
+     "runs_prev": 62
+    },
+    {
+     "agent": "Employee Laptop ordering Agent",
+     "runs": 2,
+     "terminated": 0,
+     "completed": 2,
+     "steps": 21,
+     "failed_steps": 0,
+     "llm_tokens_avg": 374,
+     "runs_prev": 0
+    },
+    {
+     "agent": "HR Case Creator",
+     "runs": 2,
+     "terminated": 1,
+     "completed": 1,
+     "steps": 14,
+     "failed_steps": 2,
+     "llm_tokens_avg": 358,
+     "runs_prev": 0
+    },
+    {
+     "agent": "IT Ticket Support Agent",
+     "runs": 2,
+     "terminated": 0,
+     "completed": 2,
+     "steps": 22,
+     "failed_steps": 0,
+     "llm_tokens_avg": 380,
+     "runs_prev": 0
+    },
+    {
+     "agent": "Parcel Helper",
+     "runs": 2,
+     "terminated": 0,
+     "completed": 2,
+     "steps": 17,
+     "failed_steps": 0,
+     "llm_tokens_avg": 261,
+     "runs_prev": 0
+    },
+    {
+     "agent": "Route Recovery Agent",
+     "runs": 2,
+     "terminated": 0,
+     "completed": 2,
+     "steps": 10,
+     "failed_steps": 0,
+     "llm_tokens_avg": 231,
+     "runs_prev": 0
+    },
+    {
+     "agent": "AI Product Recommendation Agent",
+     "runs": 1,
+     "terminated": 0,
+     "completed": 1,
+     "steps": 6,
+     "failed_steps": 0,
+     "llm_tokens_avg": 358,
+     "runs_prev": 51
+    },
+    {
+     "agent": "Executive Command Center Agent",
+     "runs": 1,
+     "terminated": 0,
+     "completed": 1,
+     "steps": 6,
+     "failed_steps": 0,
+     "llm_tokens_avg": 269,
+     "runs_prev": 0
+    },
+    {
+     "agent": "Generate Applicant Match Assessment",
+     "runs": 1,
+     "terminated": 0,
+     "completed": 1,
+     "steps": 3,
+     "failed_steps": 0,
+     "llm_tokens_avg": 335,
+     "runs_prev": 10
+    },
+    {
+     "agent": "Generate Job Description Draft",
+     "runs": 1,
+     "terminated": 0,
+     "completed": 1,
+     "steps": 3,
+     "failed_steps": 1,
+     "llm_tokens_avg": 170,
+     "runs_prev": 29
+    },
+    {
+     "agent": "ICM Suggest Refinements",
+     "runs": 1,
+     "terminated": 0,
+     "completed": 0,
+     "steps": 0,
+     "failed_steps": 0,
+     "llm_tokens_avg": 0,
+     "runs_prev": 0
+    },
+    {
+     "agent": "Idea Discovery and Submission Agent",
+     "runs": 1,
+     "terminated": 0,
+     "completed": 1,
+     "steps": 12,
+     "failed_steps": 0,
+     "llm_tokens_avg": 444,
+     "runs_prev": 0
+    },
+    {
+     "agent": "Invoice Routing Agent",
+     "runs": 1,
+     "terminated": 0,
+     "completed": 1,
+     "steps": 8,
+     "failed_steps": 0,
+     "llm_tokens_avg": 528,
+     "runs_prev": 0
+    },
+    {
+     "agent": "IT Incident Resolution Agent",
+     "runs": 1,
+     "terminated": 0,
+     "completed": 1,
+     "steps": 13,
+     "failed_steps": 0,
+     "llm_tokens_avg": 360,
+     "runs_prev": 0
+    },
+    {
+     "agent": "Maintenance Coordination Agent",
+     "runs": 1,
+     "terminated": 0,
+     "completed": 1,
+     "steps": 5,
+     "failed_steps": 0,
+     "llm_tokens_avg": 157,
+     "runs_prev": 0
+    },
+    {
+     "agent": "Manager Onboarding Assistant",
+     "runs": 1,
+     "terminated": 0,
+     "completed": 1,
+     "steps": 8,
+     "failed_steps": 0,
+     "llm_tokens_avg": 211,
+     "runs_prev": 1
+    },
+    {
+     "agent": "NBU Underwriting Suggestion Agent",
+     "runs": 1,
+     "terminated": 0,
+     "completed": 1,
+     "steps": 5,
+     "failed_steps": 0,
+     "llm_tokens_avg": 189,
+     "runs_prev": 38
+    },
+    {
+     "agent": "NEW ITSM incident resolution plan investigation AI agent",
+     "runs": 1,
+     "terminated": 0,
+     "completed": 1,
+     "steps": 55,
+     "failed_steps": 1,
+     "llm_tokens_avg": 400,
+     "runs_prev": 2
+    },
+    {
+     "agent": "Passenger Experience Agent",
+     "runs": 1,
+     "terminated": 0,
+     "completed": 1,
+     "steps": 5,
+     "failed_steps": 1,
+     "llm_tokens_avg": 194,
+     "runs_prev": 0
+    }
    ]
   },
   "skills": [
    {
     "skill": "No skill logged",
     "type": "Unlabelled calls",
-    "calls": 8962,
+    "calls": 8964,
     "failed": 20,
-    "tokens": 53131245,
+    "tokens": 53135324,
     "wasted_tokens": 2047206,
     "feedback": {
      "Rejected": 526

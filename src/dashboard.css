@@ -316,4 +316,6 @@ body.em-presenting .em-rail,body.em-presenting .ai-fab,body.em-presenting .em-as
 .em-imp-t{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.em-imp-h{font-weight:600;margin:6px 0 2px}
 #card-snq .em-chip{background:rgba(64,200,224,.18);color:var(--em-teal)}
 @media(max-width:600px){.em-asset-k{grid-template-columns:repeat(2,1fr)}}
-#em-esgf button{white-space:nowrap}
+#em-esgf button,#em-esgk button{white-space:nowrap}
+#card-esg .em-ctl{flex-wrap:nowrap;align-items:center}
+@media (max-width:900px){#card-esg .em-ctl{flex-wrap:wrap}}

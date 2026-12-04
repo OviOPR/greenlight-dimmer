@@ -2,9 +2,15 @@
 
 ### Turn AI down, not off.
 
-**Know what your AI agents cost in energy and carbon, and how to cut it without switching anything off** (−72% in our simulated demo scenario). GreenLight Dimmer turns token usage into kilowatt-hours and CO₂e, finds the waste (retry loops, oversized models, full re-processing), ranks what to change, and prepares ESRS E1 datapoints for CSRD.
+**Know what your AI agents cost in energy and carbon, and how to cut it without switching anything off.**
 
-Two ways to use it: as an **AI skill** for Claude Code, GitHub Copilot and OpenCode, or as a **dashboard** for demos and reviews. Built by Capgemini Engineering for the AI Hackathon 2026.
+GreenLight Dimmer turns token usage into kilowatt-hours and CO₂e, finds the waste (retry loops, oversized models, full re-processing), ranks what to change, and prepares ESRS E1 datapoints for CSRD. In the simulated demo scenario the plan cuts energy by 72%.
+
+| 🧩 **AI skill** | 📊 **Dashboard** | 🔌 **Real ServiceNow data** |
+|---|---|---|
+| For Claude Code, GitHub Copilot and OpenCode. Ask in plain words, get kWh, CO₂e and a plan. | Six pages for demos and reviews, light and dark, with a slide mode. | Reads Now Assist usage from a live instance, read-only and aggregates only. |
+
+Built by Capgemini Engineering for the AI Hackathon 2026 · ESG, with the emphasis on **E**.
 
 ⭐ **Find it in the [Capgemini AI artifacts catalog](https://artifacts.engine.capgemini.com/)**: search **greenlight-dimmer** (Community). If it helps you, a star helps others find it.
 
@@ -14,7 +20,7 @@ Two ways to use it: as an **AI skill** for Claude Code, GitHub Copilot and OpenC
 apm install https://assets.engine.capgemini.com/engine_ooprea/greenlight_dimmer
 ```
 
-Run it from your project's root. Add `--target claude` (or `copilot`, `opencode`) if no assistant is detected; pin a release with `#v1.0.2`. Needs [APM](https://microsoft.github.io/apm/) and Python 3; nothing else to install.
+Run it from your project's root. Add `--target claude` (or `copilot`, `opencode`) if no assistant is detected; pin a release with `#v1.0.3`. Needs [APM](https://microsoft.github.io/apm/) and Python 3; nothing else to install.
 
 ## Ask your assistant
 
@@ -47,7 +53,7 @@ Then it ranks the reductions (smaller models for simple requests, process only c
 
 ![Overview](docs/img/overview.png)
 
-> **About the data.** The fleet of 7 agents ("Demo") is simulated over 90 days, and its dates move forward when the page opens by whole weeks, so the period ends in the current week. The oceanv2 agents ("Live") and the ServiceNow live card are real usage. Energy and emissions are always estimated from tokens, never measured. See [Methodology](#methodology).
+> **About the data.** The fleet of 7 agents (marked **Demo**) is simulated over 90 days; its dates move forward by whole weeks when the page opens, so the period ends in the current week. The oceanv2 agents and ServiceNow live (marked **Live**) are real usage. Energy and emissions are always estimated from tokens, never measured. See [Methodology](#methodology).
 
 ---
 
@@ -68,10 +74,18 @@ Then it ranks the reductions (smaller models for simple requests, process only c
 A rail on the left takes you through the story, then to the tools.
 
 ### Overview
-One sentence says what matters: *ServiceNow uses 81% of the energy. The plan cuts 72%.* Below it are the 90-day total, everyday equivalents, four key figures, the **Live agents** (real usage, grouped by app: ServiceNow skills and oceanv2 agents). The green **Sync** button next to *See the plan* reads ServiceNow again on demand and shows the last update; there is no automatic schedule, the ServiceNow footprint (53,000 articles, 9,000 duplicates, 2M+ incidents), the share by platform and the anomalies found.
+One sentence says what matters: *ServiceNow uses 81% of the energy. The plan cuts 72%.* Below it:
+
+- the 90-day total, everyday equivalents and four key figures;
+- **Live agents**: the real ServiceNow skills and oceanv2 agents, grouped by app, with model and status;
+- the ServiceNow footprint (53,000 articles, 9,000 duplicates, 2M+ incidents), the share by platform and the anomalies found.
+
+The green **Sync** button next to *See the plan* reads ServiceNow again when you press it and shows the last update. There is no automatic schedule.
+
+![Live agents](docs/img/live-agents.png)
 
 ### Agents
-Every agent on one page: status, data source (Demo or Live), region, last activity and energy. Daily energy with anomalies marked, Wh per request, a weekly heatmap, the live oceanv2 pilot, and **ServiceNow live**: real Now Assist calls and tokens from a ServiceNow instance, by skill or by model. Its six biggest skills also appear in the All agents table as Live, and the Report page has their own ESRS E1 rows; none of it enters the simulated totals.
+Every agent on one page: status, source (Demo or Live), region, last activity and energy. Then daily energy with anomalies marked, Wh per request, a weekly heatmap, the live oceanv2 pilot, and the ServiceNow live cards described [below](#works-with-real-servicenow-data).
 
 ![Agents](docs/img/agents.png)
 
@@ -97,6 +111,28 @@ Drop in usage exports from ServiceNow, the simulator or any platform. The page c
 
 ---
 
+## Works with real ServiceNow data
+
+The demo fleet tells the story; these cards show it works on a real instance. They read the Now Assist logs through the ServiceNow REST API, **read-only and aggregates only**: counts, sums and averages, never prompts, responses, users or records. They never enter the simulated totals.
+
+**ServiceNow live** shows real model calls and tokens over 90 days, by skill or by model, with the energy estimated from tokens. **Quality and trends** adds failed calls, response time, agent runs and user acceptance against the previous period, tokens per month and agent steps by type.
+
+![ServiceNow live and quality](docs/img/servicenow.png)
+
+**AI assets · ESG** scores every skill on Environmental, Social and Governance and gives it a status: Good, Watch or Act. Select one for **How to improve**: up to five actions from Claude, built from the KPIs alone, each with its pillar, impact, effort and evidence. Copy them as an action plan. Without Claude (locally) the page falls back to rule-based suggestions and says so.
+
+![AI assets · ESG](docs/img/esg.png)
+
+The same skills appear across the dashboard:
+
+- in **All agents**, as Live rows (the six biggest skills, the rest grouped);
+- on **Report**, as their own annualized ESRS E1 rows;
+- in **Import CSV**, as a plain usage CSV, the format any platform can export.
+
+How to connect an instance: [Connect ServiceNow](#connect-servicenow).
+
+---
+
 ## Built for the demo
 
 - **Ask the data.** An assistant that answers from the dashboard's own numbers: where a figure comes from, how it is calculated, what ESRS E1 asks for. Every card has an *Ask about this* button.
@@ -112,9 +148,11 @@ Drop in usage exports from ServiceNow, the simulator or any platform. The page c
 npm start
 ```
 
-Open http://localhost:8080. There is no build step. The page fetches `data/*.json`, so open it through the server, not as a file. `npm start` runs `scripts/serve.py`, a small local server (127.0.0.1 only) that also answers the **Sync** button on Overview by running the ServiceNow import; nothing is committed or published by it.
+Open http://localhost:8080. There is no build step, but the page fetches `data/*.json`, so open it through the server, not as a file.
 
-**All you need is Python 3 and a browser.** No npm packages; d3 is included in `vendor/`. Without Node, start a plain server from the project folder (everything works except Sync; `python3 scripts/serve.py` gives you Sync too):
+`npm start` runs `scripts/serve.py`, a small local server on 127.0.0.1 only. It also answers the **Sync** button on Overview by running the ServiceNow import. It never commits, pushes or publishes anything.
+
+**All you need is Python 3 and a browser.** No npm packages; d3 is included in `vendor/`. Without Node, run `python3 scripts/serve.py`, or a plain server (everything works except Sync):
 
 | System | Command |
 |---|---|
@@ -141,20 +179,20 @@ The agents in the CSV replace their rows; the others stay. Without `--apply` not
 
 ### Connect ServiceNow
 
-Two ways, both read-only and aggregate-only (daily sums of calls and tokens per skill and model; no prompts, responses, users or records):
+Two ways, both read-only and aggregates only: daily sums of calls and tokens per skill and model, plus status, response time and feedback counts. No prompts, responses, users or records.
 
 ```bash
 # once: store the integration user's password in the macOS Keychain (you type it, it is not shown)
 security add-generic-password -s greenlight-servicenow -a greenlight.reader -w
 python3 scripts/servicenow-check.py --instance <instance> --user greenlight.reader     # test the connection
 
-# direct: write data/servicenow-live.json, shown on the Agents page as "ServiceNow live"
+# direct: write data/servicenow-live.json and data/servicenow-summary.json (ServiceNow live, quality, ESG)
 python3 scripts/import-servicenow.py --instance <instance> --user greenlight.reader
 # import: also export the same usage as a usage CSV, for the Import CSV tab or import-usage.py
 python3 scripts/import-servicenow.py --instance <instance> --user greenlight.reader --csv data/import/servicenow-live.csv
 ```
 
-The user needs read access to `sys_gen_ai_log_metadata` (for example the `snc_read_only` role plus web service access). `--days 90` sets the period; `--region` the hosting region, EU-West by default because the instance does not expose it.
+The user needs read access to `sys_gen_ai_log_metadata`, and for agent runs `sn_aia_execution_plan` and `sn_aia_execution_task` (for example the `snc_read_only` role plus web service access). `--days 90` sets the period; `--region` the hosting region, EU-West by default because the instance does not expose it. With `npm start` running, the **Sync** button does the direct import for you.
 
 ---
 
@@ -165,6 +203,7 @@ The user needs read access to `sys_gen_ai_log_metadata` (for example the `snc_re
 - **Emissions** = kWh × grid intensity of the hosting region: EU-West 250, EU-North 40, US-East 380 g CO₂e/kWh.
 - **Market-based and renewable share** come from the providers' 2025 reports (`data/providers.json`): ServiceNow 100% renewable; AWS and Microsoft match 100% of their electricity, with market-based Scope 2 at 17% and 23% of location-based. Market-based CO₂e = location-based × that ratio. These are annual, company-wide figures, not customer-specific.
 - **ServiceNow live**: calls and tokens (prompt, response, reasoning) are real, from the Generative AI log; energy uses the baseline coefficients with a model class set from each model's name; the region is assumed EU-West.
+- **ESG scores** (ServiceNow skills): a published rule set, not a standard. Waste = tokens of failed, rejected or cancelled calls; E from waste, energy per call and model size; S = acceptance rate (10+ ratings); G from rating coverage, failures, and owner / EU AI Act risk not being recorded. Status = the lowest score (Good ≥ 70, Watch ≥ 50, Act). Details on the Report page.
 - **Live agents** (oceanv2): calls, tokens and cost are logged; energy is estimated from output tokens (1.5 Wh per 1,000, large class) and shown in Wh, apart from the simulated totals.
 - **ESRS E1**: AI services run in the providers' data centres, so they count as Scope 3, category 1 (purchased services). Annual values scale the 90 days by 365/90.
 - **Equivalents**: an EU home uses about 3,600 kWh of electricity a year (ODYSSEE-MURE); an electric car about 19 kWh per 100 km in real driving (ICCT).
@@ -178,6 +217,7 @@ The user needs read access to `sys_gen_ai_log_metadata` (for example the `snc_re
 |---|---|
 | `index.html` | The page: rail, Overview, Agents, Savings plan, Report, Simulator, Import CSV, assistant |
 | `src/dashboard.js` | Calculations (`dash.calc`) and charts (`dash.draw`), with d3 v7 |
+| `src/assets.js` | ServiceNow quality, trends and the AI assets · ESG view with How to improve |
 | `src/simulator.js` · `src/importer.js` | The Simulator and Import CSV tabs |
 | `src/tabs.js` | Navigation rail, presentation mode, *Ask about this*, theme, loading state |
 | `src/assistant.js` | *Ask the data*, on the Claude artifact runtime |
@@ -198,6 +238,6 @@ Charts keep their `data-source` and `data-field` marks, so the page can move bac
 
 ## What's next
 
-1. Done for one instance: ServiceNow live reads Now Assist usage through the REST Aggregate API. Next: map skills to the demo agents (KB AI, LEAP, Duplicate Incidents) and schedule the import.
+1. Done for one instance: ServiceNow live reads Now Assist usage, quality and ESG through the REST Aggregate API, refreshed with Sync. Next: map skills to the demo agents (KB AI, LEAP, Duplicate Incidents) and record owner and EU AI Act risk per skill.
 2. With real token counts and model sizes, make EcoLogits the default in `data/coefficients.json`.
 3. Replace the providers' company-wide figures with customer-specific ones (AWS, Azure and Google carbon footprint tools).

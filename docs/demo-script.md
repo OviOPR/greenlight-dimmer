@@ -26,12 +26,14 @@ Scroll to **Energy and emissions by region**, then to the **ESRS E1 reporting vi
 Click **Copy CSV** to show the export.
 
 ## 6. It works on real ServiceNow data: direct and import (60 s)
-Before going on stage, refresh it: `python3 scripts/import-servicenow.py --instance ven07815 --user greenlight.reader --csv data/import/servicenow-live.csv`.
+Before going on stage, refresh it: press **Sync** in the local version, or run `python3 scripts/import-servicenow.py --instance ven07815 --user greenlight.reader --csv data/import/servicenow-live.csv`.
 
 **Direct.** On **Overview**, the **Live agents** card lists the real ServiceNow skills and oceanv2 agents. Press the green **Sync** button next to **See the plan** (local version only; "Last update" shows when ServiceNow was last read): it reads ServiceNow again in about a minute and the cards update. Then open **Agents** and scroll to **ServiceNow live: ven07815**.
 > "Everything so far was a simulated fleet. This card is not: it reads the Now Assist logs of a real ServiceNow instance through its REST API: 20,000 model calls and 108 million tokens in 90 days, by skill and by model. Only counts and tokens, no prompts and no user data. Energy is still an estimate from tokens."
 
 Switch **By skill → By model** to show where the energy goes by model and provider. The same skills sit in the **All agents** table, marked Live, and on **Report** under **ServiceNow live** with their own annualized ESRS E1 rows.
+
+**Quality and ESG.** Below it, **ServiceNow quality and trends** shows failures, response time, agent runs and acceptance against the previous period. In **AI assets · ESG**, pick **No skill logged** (status Act) and press **Suggest improvements**: in the published page Claude proposes the actions from the KPIs alone; copy them as an action plan.
 
 **Import.** Open **Import CSV** and drop `data/import/servicenow-live.csv`.
 > "The same data also comes in as a plain CSV, the format every platform can export. The page checks every row and shows what would change, before anything is saved."

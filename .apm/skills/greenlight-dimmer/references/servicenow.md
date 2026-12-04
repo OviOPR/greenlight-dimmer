@@ -44,3 +44,7 @@ Provider for market-based CO₂e: GPT on Microsoft Azure, Gemini and Gemma on Go
 ## Region
 
 An instance does not expose its data centre, and an internal 10.x address says nothing about location. Ask the ServiceNow admin (the instance's data centre pair is in the ServiceNow support portal); until then assume EU-West and say it is assumed.
+
+## Quality and ESG (optional)
+
+From the same log, group by skill and `status` (failures), `feedback` (Accepted, Rejected, Cancelled…; an enumeration, not free text) and average `time_taken`. From `sn_aia_execution_plan` count runs by `state` (terminated = waste); from `sn_aia_execution_task` count steps by `type`. Waste = tokens of failed, rejected or cancelled calls ÷ all tokens. Owner and EU AI Act risk class are not stored on the instance: flag them as governance gaps.

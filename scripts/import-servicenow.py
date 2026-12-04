@@ -22,7 +22,7 @@ Usage:
 Options: --days 90 (period ending today), --region EU-West (hosting region, an assumption
 unless you know it).
 """
-import argparse, base64, csv, importlib.util, json, re, sys
+import argparse, base64, csv, importlib.util, json, re, sys, time
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -58,6 +58,107 @@ def classify(model):
     return cls, prov
 
 
+FAILED = {"error", "failed"}
+# Feedback values ServiceNow stores on each call (an enumeration, not free text).
+ACCEPTED = ("accepted", "positive")          # Accepted, Positive, SlightlyPositive…
+WASTED_FEEDBACK = ("rejected", "cancelled", "negative")
+TOK = "prompt_token_count,response_token_count,reasoning_token_count"
+PLANS, TASKS = "sn_aia_execution_plan", "sn_aia_execution_task"
+
+
+def stats(base, auth, table, query, group_by=None, sums=None, avgs=None):
+    """One Aggregate API call: [(group values, count, sums, avgs)]."""
+    p = {"sysparm_query": query, "sysparm_count": "true", "sysparm_display_value": "true"}
+    if group_by: p["sysparm_group_by"] = group_by
+    if sums: p["sysparm_sum_fields"] = sums
+    if avgs: p["sysparm_avg_fields"] = avgs
+    code, body = sn.get(base, auth, f"/api/now/stats/{table}", p)
+    if code != 200:
+        return None  # table missing or no read access: the summary leaves that part out
+    res = body["result"]
+    res = res if isinstance(res, list) else [res]
+    f = lambda d: {k: float(v or 0) for k, v in (d or {}).items()}
+    return [({x["field"]: x.get("display_value") or x.get("value") or "" for x in g.get("groupby_fields", [])},
+             int(g["stats"].get("count", 0)), f(g["stats"].get("sum")), f(g["stats"].get("avg"))) for g in res]
+
+
+def asset_type(skill):
+    s = skill.lower()
+    if skill == "No skill logged":
+        return "Unlabelled calls"
+    return "AI agents" if "agent" in s else "Now Assist skill"
+
+
+def summary(base, auth, a, today):
+    """Figures beyond energy: failures, latency, feedback, agent runs, monthly tokens.
+    Aggregates only: counts, sums and averages; never prompts, responses, comments or users."""
+    start = today - timedelta(days=a.days - 1)
+    end = today + timedelta(days=1)
+    pstart = start - timedelta(days=a.days)
+    win = lambda s, e, f="sys_created_on": f"{f}>={s} 00:00:00^{f}<{e} 00:00:00"
+    W, P = win(start, end), win(pstart, start)
+    tok = lambda sm: sum(sm.get(k, 0) for k in TOK.split(","))
+
+    skills = {}
+    sk = lambda n: skills.setdefault(n or "No skill logged", {"skill": n or "No skill logged", "type": asset_type(n or "No skill logged"),
+        "calls": 0, "failed": 0, "tokens": 0, "wasted_tokens": 0, "time_ms": 0, "feedback": {}})
+    for g, n, sm, _ in stats(base, auth, TABLE, W, "skill_config_id,status", TOK) or []:
+        o = sk(g.get("skill_config_id")); o["calls"] += n; o["tokens"] += tok(sm)
+        if g.get("status", "").lower() in FAILED:
+            o["failed"] += n; o["wasted_tokens"] += tok(sm)
+    for g, n, sm, _ in stats(base, auth, TABLE, W, "skill_config_id,feedback", TOK) or []:
+        fb = g.get("feedback") or ""
+        if not fb: continue
+        o = sk(g.get("skill_config_id")); o["feedback"][fb] = o["feedback"].get(fb, 0) + n
+        if any(w in fb.lower() for w in WASTED_FEEDBACK):
+            o["wasted_tokens"] += tok(sm)
+    for g, n, _, av in stats(base, auth, TABLE, W, "skill_config_id", avgs="time_taken") or []:
+        sk(g.get("skill_config_id"))["time_ms"] += av.get("time_taken", 0) * n
+    for o in skills.values():
+        given = sum(o["feedback"].values())
+        acc = sum(v for k, v in o["feedback"].items() if any(w in k.lower() for w in ACCEPTED))
+        o.update(feedback_given=given, accepted=acc, avg_time_ms=round(o.pop("time_ms") / o["calls"]) if o["calls"] else 0,
+                 tokens=int(o["tokens"]), wasted_tokens=int(o["wasted_tokens"]))
+
+    def period(q):
+        r = stats(base, auth, TABLE, q, "status", TOK, "time_taken") or []
+        calls = sum(n for _, n, _, _ in r)
+        return {"calls": calls, "tokens": int(sum(tok(sm) for _, _, sm, _ in r)),
+                "failed": sum(n for g, n, _, _ in r if g.get("status", "").lower() in FAILED),
+                "avg_time_ms": round(sum(av.get("time_taken", 0) * n for _, n, _, av in r) / calls) if calls else 0}
+    cur, prev = period(W), period(P)
+
+    months = []
+    m0 = date(today.year, today.month, 1)
+    for k in range(5, -1, -1):
+        y, m = divmod(m0.year * 12 + m0.month - 1 - k, 12)
+        s = date(y, m + 1, 1)
+        e = date(s.year + (s.month == 12), s.month % 12 + 1, 1)
+        r = stats(base, auth, TABLE, win(s, e), sums=TOK) or [({}, 0, {}, {})]
+        _, n, sm, _ = r[0]
+        months.append({"month": s.isoformat()[:7], "calls": n, "input": int(sm.get("prompt_token_count", 0)),
+                       "output": int(sm.get("response_token_count", 0)), "reasoning": int(sm.get("reasoning_token_count", 0))})
+
+    states = lambda q: {g.get("state", "").lower(): n for g, n, _, _ in stats(base, auth, PLANS, q, "state") or []}
+    sc, sp = states(W), states(P)
+    by_type = {}
+    for g, n, _, _ in stats(base, auth, TASKS, W, "type") or []:
+        by_type[g.get("type") or "other"] = {"type": g.get("type") or "other", "tasks": n, "failed": 0}
+    for g, n, _, _ in stats(base, auth, TASKS, W, "type,status") or []:
+        if (g.get("status") or "").lower() in ("error", "cancelled"):
+            by_type.setdefault(g.get("type") or "other", {"type": g.get("type") or "other", "tasks": 0, "failed": 0})["failed"] += n
+    agents = {"runs": sum(sc.values()), "runs_prev": sum(sp.values()),
+              "terminated": sc.get("terminated", 0) + sc.get("abandoned", 0), "states": sc,
+              "by_type": sorted(by_type.values(), key=lambda x: -x["tasks"])}  # step counts: step time includes waiting for people, so it is not used
+
+    fb_given = sum(o["feedback_given"] for o in skills.values())
+    return {"instance": a.instance, "from": start.isoformat(), "to": today.isoformat(), "days": a.days,
+            "synced_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "current": cur, "previous": prev,
+            "feedback_given": fb_given, "accepted": sum(o["accepted"] for o in skills.values()),
+            "months": months, "agents": agents,
+            "skills": sorted(skills.values(), key=lambda o: -o["tokens"])}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--instance", required=True)
@@ -67,6 +168,8 @@ def main():
     ap.add_argument("--out", default="data/servicenow-live.json")
     ap.add_argument("--csv", help="also write a usage CSV for the Import CSV tab")
     ap.add_argument("--top-skills", type=int, default=6, help="skills kept as agents in the CSV; the rest are grouped")
+    ap.add_argument("--summary", default="data/servicenow-summary.json",
+                    help="quality, failure, feedback, agent-run and monthly figures for the KPI tiles and the ESG view")
     a = ap.parse_args()
 
     regions = {r["region"]: r["g_per_kwh"] for r in json.loads((ROOT / "data/regions.json").read_text())}
@@ -112,6 +215,11 @@ def main():
 
     out = ROOT / a.out
     out.write_text("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n]\n", encoding="utf-8")
+    summ = summary(base, auth, a, today)
+    sp = ROOT / a.summary
+    sp.write_text(json.dumps([summ], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"wrote {sp.relative_to(ROOT)}: {len(summ['skills'])} skills, {summ['agents']['runs']:,} agent runs, "
+          f"{len(summ['months'])} months", file=sys.stderr)
     calls = sum(r["calls"] for r in rows); kwh = sum(r["kwh"] for r in rows)
     print(f"wrote {out.relative_to(ROOT)}: {len(rows)} rows, {calls:,} calls, "
           f"{sum(r['tokens_in'] + r['tokens_out'] for r in rows):,} tokens, {kwh:,.2f} kWh (estimated), region {a.region}")

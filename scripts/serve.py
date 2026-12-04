@@ -88,7 +88,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    class Server(http.server.ThreadingHTTPServer):
+        request_queue_size = 128  # the page fetches ~10 files at once; the default backlog of 5 drops some
+        daemon_threads = True
+    srv = Server(("127.0.0.1", PORT), Handler)
     print(f"GreenLight Dimmer on http://localhost:{PORT}  (Sync: ServiceNow {INSTANCE} as {USER})")
     try:
         srv.serve_forever()

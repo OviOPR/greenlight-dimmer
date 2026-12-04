@@ -292,3 +292,28 @@ body.em-presenting .em-rail,body.em-presenting .ai-fab,body.em-presenting .em-as
 .em-sync.busy .ic{animation:em-spin 1s linear infinite}.em-sync:disabled{opacity:.75;cursor:default}
 @keyframes em-spin{to{transform:rotate(360deg)}}
 #card-live .em-chip{background:rgba(64,200,224,.18);color:var(--em-teal)}
+
+/* ServiceNow quality and ESG */
+.em-sn5{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.em-tile code,.em-note code{font:11px ui-monospace,"SF Mono",Menlo,monospace;color:var(--color-fg-muted)}
+.em-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.em-two .em-h3{margin-top:0}
+.em-col-v{font-size:11px;fill:var(--color-fg-muted)}.em-col-x{font-size:11px;fill:var(--color-fg-muted)}
+.p-bad{background:rgba(255,69,58,.16);color:var(--em-red)}
+.p-E{background:rgba(48,209,88,.16);color:var(--em-green)}.p-S{background:rgba(10,132,255,.16);color:var(--em-blue)}.p-G{background:rgba(94,92,230,.18);color:var(--em-purple)}
+#tbl-esg td{vertical-align:middle}.em-row-sel{cursor:pointer}.em-row-sel:hover td{background:rgba(120,120,128,.06)}.em-row-sel.on td{background:rgba(48,209,88,.10)}
+.em-row-sel:focus-visible{outline:2px solid var(--em-green);outline-offset:-2px}
+.em-score{font-weight:600}.em-score.ok{color:var(--em-green)}.em-score.mid{color:var(--em-orange)}.em-score.bad{color:var(--em-red)}
+.em-asset{margin-top:16px;border-radius:16px;padding:18px;background:rgba(120,120,128,.08)}
+.em-asset-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.em-asset-h h3{margin:2px 0;font-size:18px}
+.em-pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px 0}
+.em-pillar{border-radius:12px;padding:10px 12px;background:var(--color-panel)}
+.em-pillar-v{font-size:26px;font-weight:700;letter-spacing:-.02em}.em-pillar-v.ok{color:var(--em-green)}.em-pillar-v.mid{color:var(--em-orange)}.em-pillar-v.bad{color:var(--em-red)}
+.em-asset-k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.em-asset-k b{font-size:15px}
+.em-sug{border-top:1px solid var(--color-border-line);padding-top:12px}
+.em-sug-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}.em-sug-h h4{margin:0;font-size:15px}
+.em-imp{border-radius:12px;padding:10px 12px;background:var(--color-panel);margin-bottom:8px}
+.em-imp-t{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.em-imp-h{font-weight:600;margin:6px 0 2px}
+#card-snq .em-chip{background:rgba(64,200,224,.18);color:var(--em-teal)}
+@media(max-width:600px){.em-asset-k{grid-template-columns:repeat(2,1fr)}}
+#em-esgf button{white-space:nowrap}

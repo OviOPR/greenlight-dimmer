@@ -401,7 +401,7 @@ dash.draw('liveAgents',box=>{
   show({running:true});
   let s;do{await new Promise(f=>setTimeout(f,2000));s=await get();}while(s&&s.running);
   if(!s){show({ok:false,message:'server not reachable'});return;}
-  if(s.ok){await dash.load({snlive:'data/servicenow-live.json?t='+Date.now()});dash.refresh();}
+  if(s.ok){const t=Date.now();await dash.load({snlive:'data/servicenow-live.json?t='+t,snsum:'data/servicenow-summary.json?t='+t});dash.refresh();}
   show(s);
  });
 })();
@@ -572,4 +572,6 @@ dash.draw('recsBody',tb=>{
   const ef=mk('td'),cf=mk('td');ef.appendChild(mk('span','em-pill p-'+x.effort,x.effort));cf.appendChild(mk('span','em-pill p-'+x.confidence,x.confidence));
   tr.append(mk('td',null,x.agent),ac,n,ef,cf);tb.appendChild(tr);});
 });
+// Shared with src/assets.js, which is loaded next.
+window.glHelpers={rows,mk,hbars,mkTip,f0,f1,f2,fq,stat,enc,fmtEnergy};
 })();

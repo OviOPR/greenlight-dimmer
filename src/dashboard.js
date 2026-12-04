@@ -323,6 +323,40 @@ dash.draw('oceanBars',box=>{
   tip:[d.agent,fq(d.wh)+' Wh · '+fq(d.co2_g)+' g CO₂e (estimated)',f0(d.runs)+' runs, '+f0(d.calls)+' model calls'+(d.failed_runs?', '+d.failed_runs+' failed':''),f0(d.tokens_out)+' output tokens · $'+f2(d.cost_usd)+' (logged)']})),d3.max(o,d=>d.wh));
 });
 
+// ---- ServiceNow live: real Now Assist usage from the instance's REST API (estimated energy) ----
+// data/servicenow-live.json is written by scripts/import-servicenow.py; its dates are real and never shifted.
+let slBy='skill';
+dash.calc('snliveBy',{title:'ServiceNow live usage',description:'Real Now Assist calls and tokens from the ServiceNow Generative AI logs, summed per skill or model, with estimated energy and CO₂e.',inputs:['snlive'],
+ fn:(rows)=>{
+  const group=k=>{const m=new Map();
+   rows.forEach(r=>{const o=m.get(r[k])||{key:r[k],calls:0,tokens:0,kwh:0,co2_kg:0,models:new Map(),provider:r.provider};
+    o.calls+=r.calls;o.tokens+=r.tokens_in+r.tokens_out;o.kwh+=r.kwh;o.co2_kg+=r.co2_kg;
+    const sub=k==='skill'?r.model:r.provider;o.models.set(sub,(o.models.get(sub)||0)+r.tokens_in+r.tokens_out);m.set(r[k],o);});
+   return [...m.values()].map(o=>({by:k,key:o.key,sub:[...o.models].sort((a,b)=>b[1]-a[1])[0][0],calls:o.calls,tokens:o.tokens,kwh:Math.round(o.kwh*1e4)/1e4,co2_kg:Math.round(o.co2_kg*1e4)/1e4})).sort((a,b)=>b.kwh-a.kwh);};
+  return group('skill').concat(group('model'));
+ }});
+dash.calc('snliveKpi',{title:'ServiceNow live totals',description:'Totals over the ServiceNow Generative AI logs read from the instance.',inputs:['snlive'],
+ fn:(rows)=>{
+  const s=k=>rows.reduce((a,r)=>a+r[k],0),dates=[...new Set(rows.map(r=>r.date))].sort(),kwh=s('kwh'),calls=s('calls'),tin=s('tokens_in'),tok=tin+s('tokens_out');
+  return [{instance:rows[0]&&rows[0].instance?rows[0].instance:'—',calls,tokens:tok,in_pct:tok?Math.round(tin/tok*100):0,kwh:Math.round(kwh*100)/100,wh_per_call:calls?Math.round(kwh*1e5/calls)/100:0,
+   co2_kg:Math.round(s('co2_kg')*100)/100,co2_mkt_kg:Math.round(s('co2_mkt_kg')*100)/100,n_skills:new Set(rows.map(r=>r.skill)).size,n_models:new Set(rows.map(r=>r.model)).size,
+   first:dates[0]||null,last:dates[dates.length-1]||null,region:rows[0]?rows[0].region:'—'}];
+ }});
+const KL=(name,field,fn)=>dash.draw(name,el=>{const r=rows('snliveKpi');el.textContent=r&&r.length&&r[0][field]!=null?fn(r[0][field]):'—';});
+KL('sl_instance','instance',String);KL('sl_calls','calls',f0);KL('sl_skills','n_skills',f0);KL('sl_models','n_models',f0);KL('sl_tok','tokens',v=>v>=1e6?f1(v/1e6)+' M':f0(v));KL('sl_inpct','in_pct',f0);
+KL('sl_kwh','kwh',f2);KL('sl_whc','wh_per_call',f2);KL('sl_co2','co2_kg',f2);KL('sl_mkt','co2_mkt_kg',f2);KL('sl_region','region',String);
+dash.draw('sl_period',el=>{const r=rows('snliveKpi');if(!r||!r.length||!r[0].first){el.textContent='—';return;}el.textContent=dLong(parse(r[0].first))+' – '+dLong(parse(r[0].last));});
+dash.draw('snliveBars',box=>{
+ const all=rows('snliveBy');if(!all){box.textContent=stat('snliveBy');return;}
+ box.replaceChildren();const o=all.filter(d=>d.by===slBy);if(!o.length){box.textContent='No ServiceNow usage read yet. Run scripts/import-servicenow.py.';return;}
+ const top=o.slice(0,8),rest=o.slice(8);
+ if(rest.length)top.push({key:rest.length+' more '+(slBy==='skill'?'skills':'models'),sub:'',calls:d3.sum(rest,d=>d.calls),tokens:d3.sum(rest,d=>d.tokens),kwh:d3.sum(rest,d=>d.kwh),co2_kg:d3.sum(rest,d=>d.co2_kg)});
+ box.setAttribute('role','img');box.setAttribute('aria-label','Estimated energy per ServiceNow '+slBy+', in kilowatt-hours');
+ hbars(box,top.map(d=>({label:d.key,sub:d.sub,v:d.kwh,text:f2(d.kwh)+' kWh · '+f0(d.calls)+(d.calls===1?' call':' calls'),color:'var(--em-teal)',
+  tip:[d.key,f2(d.kwh)+' kWh · '+f2(d.co2_kg)+' kg CO₂e (estimated)',f0(d.calls)+' model calls · '+f0(d.tokens)+' tokens (logged)']})),d3.max(top,d=>d.kwh));
+});
+document.querySelectorAll('#em-slby button').forEach(b=>{b.addEventListener('click',()=>{slBy=b.dataset.by;document.querySelectorAll('#em-slby button').forEach(x=>x.classList.toggle('on',x===b));dash.draw('snliveBars');});});
+
 // ---- Regions and ESRS E1 ----
 // The daily data has no region column; each agent's region is the one whose grid intensity
 // matches the agent's CO₂e/kWh ratio (regions.json holds the intensities used by the model).

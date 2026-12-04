@@ -270,3 +270,4 @@ body.em-presenting .em-rail,body.em-presenting .ai-fab,body.em-presenting .em-as
 .em-month b{color:var(--color-fg,inherit);font-weight:600}
 .em-month-dot{display:inline-block;vertical-align:1px;margin-right:8px;width:8px;height:8px;border-radius:50%;background:rgba(120,120,128,.6);flex:none}
 .em-month.ok .em-month-dot{background:#30D158}.em-month.bad .em-month-dot{background:#FF453A}
+#em-slby button{white-space:nowrap}#card-snlive .em-chip{background:rgba(64,200,224,.18);color:var(--em-teal)}

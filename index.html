@@ -172,6 +172,19 @@
     </div>
     <div class="em-chart" id="chart-ocean" data-draw="oceanBars" data-source="ocean" data-field="wh" style="margin-top:18px">—</div>
   </div>
+  <div class="em-card em-span" id="card-snlive">
+    <div class="em-ch"><div class="em-chip c-teal"><svg class="ic"><use href="#i-db"/></svg></div><div><h2 id="h-snlive">ServiceNow live: <span data-draw="sl_instance" data-source="snliveKpi" data-field="instance">—</span></h2><p>Real Now Assist calls and tokens read from the instance's Generative AI logs through its REST API (<span data-draw="sl_period" data-source="snliveKpi" data-field="first">—</span>). Energy and CO₂e are estimated from tokens. Kept apart from the simulated fleet and its totals.</p></div>
+      <div class="em-ctl"><span class="em-badge em-badge-live">Measured usage · estimated energy</span></div></div>
+    <div class="em-sn" id="em-snlive">
+      <div class="em-tile"><div class="em-tl"><svg class="ic"><use href="#i-cpu"/></svg>Model calls</div><div class="em-kv"><span data-draw="sl_calls" data-source="snliveKpi" data-field="calls" data-row="0">—</span></div><div class="em-ks"><span data-draw="sl_skills" data-source="snliveKpi" data-field="n_skills" data-row="0">—</span> skills · <span data-draw="sl_models" data-source="snliveKpi" data-field="n_models" data-row="0">—</span> models</div></div>
+      <div class="em-tile"><div class="em-tl"><svg class="ic"><use href="#i-layers"/></svg>Tokens</div><div class="em-kv"><span data-draw="sl_tok" data-source="snliveKpi" data-field="tokens" data-row="0">—</span></div><div class="em-ks"><span data-draw="sl_inpct" data-source="snliveKpi" data-field="in_pct" data-row="0">—</span>% input · logged per call</div></div>
+      <div class="em-tile"><div class="em-tl"><svg class="ic"><use href="#i-bolt"/></svg>Energy</div><div class="em-kv"><span data-draw="sl_kwh" data-source="snliveKpi" data-field="kwh" data-row="0">—</span><small> kWh</small></div><div class="em-ks"><span data-draw="sl_whc" data-source="snliveKpi" data-field="wh_per_call" data-row="0">—</span> Wh per call · estimated</div></div>
+      <div class="em-tile"><div class="em-tl"><svg class="ic"><use href="#i-leaf"/></svg>Emissions</div><div class="em-kv"><span data-draw="sl_co2" data-source="snliveKpi" data-field="co2_kg" data-row="0">—</span><small> kg CO₂e</small></div><div class="em-ks"><span data-draw="sl_mkt" data-source="snliveKpi" data-field="co2_mkt_kg" data-row="0">—</span> kg market-based · region <span data-draw="sl_region" data-source="snliveKpi" data-field="region" data-row="0">—</span> (assumed)</div></div>
+    </div>
+    <div class="em-ch" style="margin-top:18px"><div><p>Estimated energy per skill, with the model that used the most tokens. The full breakdown by model and provider is in data/servicenow-live.json.</p></div>
+      <div class="em-ctl"><div class="em-seg" id="em-slby" role="group" aria-label="Group by"><button type="button" class="on" data-by="skill">By skill</button><button type="button" data-by="model">By model</button></div></div></div>
+    <div class="em-chart" id="chart-snlive" data-draw="snliveBars" data-source="snliveBy" data-field="kwh">—</div>
+  </div>
   </div>
   </div>
 
@@ -241,6 +254,7 @@
     <p>Regions: the daily data has no region column, so each agent is placed in the region whose grid intensity matches its CO₂e per kWh (data/regions.json). EU-North hosts no agents today; it is shown because it is the cleanest grid for shifting batch work. The optimized CO₂e keeps each agent in its current region.</p>
     <p>ESRS E1: energy (E1-5) and Scope 3 category 1 emissions (E1-6) are location-based estimates; annualized values scale the 90 days by 365/90. Renewable share and market-based emissions come from the providers' sustainability reports (see Provider energy mix): ServiceNow, AWS for Claude, Microsoft Azure for GPT and Copilot. Google, the other Claude host, reports a similar ratio (Scope 2 market-based 2.82 Mt vs location-based 15.15 Mt CO₂e, 2025). The reductions under E1-4 are the planning scenario, not an adopted target.</p>
     <p>Live pilot (oceanv2): model calls, tokens, cost and run status are real, read from the agent_runs and agent_steps tables of the oceanv2 database with scripts/import-oceanv2.py. Steps are summed rather than runs, because a parent run's cost includes its sub-agents. Energy is estimated as output tokens × 1.5 Wh per 1,000 (large model class) × PUE 1.2. Output tokens are used because most input is served from the prompt cache; cached input is now logged too and kept in data/oceanv2.json. The Nereus chat assistant appears as nereus-chat once questions are logged (counts and cost only, no text). CO₂e assumes the model is served from US-East.</p>
+    <p>ServiceNow live: model calls and prompt, response and reasoning tokens are real, read with scripts/import-servicenow.py from the instance's Generative AI log (sys_gen_ai_log_metadata) through the REST Aggregate API, as daily sums per skill and model. No prompts, responses, users or records are read. Energy uses the baseline coefficients, with each model mapped to a class by name (frontier models large, open 100B-class and NowLLM models medium, mini, flash and rerankers small; unknown names large) and reasoning tokens counted as output. The hosting region is not exposed by the instance, so EU-West is assumed; market-based CO₂e uses each model provider's ratio. These figures stay apart from the simulated fleet; the same data can also be exported as a usage CSV for the Import CSV tab.</p>
     <p>Equivalents on the Overview are rough comparisons, not measurements: an EU home uses about 3,600 kWh of electricity a year, so 300 kWh a month (ODYSSEE-MURE, EU average per dwelling), and an electric car uses about 19 kWh per 100 km in real driving (ICCT owner data, 18.7 kWh/100 km).</p>
     <p>The figures are estimates, not direct measurements, because SaaS providers do not publish real energy consumption.</p>
   </details>
@@ -421,7 +435,7 @@
 <script src="src/dash-runtime.js"></script>
 <script>
 // Load the datasets, then run the dashboard code.
-dash.load({daily:'data/daily.json',totals:'data/totals.json',recs:'data/recs.json',scale:'data/scale.json',regions:'data/regions.json',oceanv2:'data/oceanv2.json',providers:'data/providers.json',coefficients:'data/coefficients.json'})
+dash.load({daily:'data/daily.json',totals:'data/totals.json',recs:'data/recs.json',scale:'data/scale.json',regions:'data/regions.json',oceanv2:'data/oceanv2.json',snlive:'data/servicenow-live.json',providers:'data/providers.json',coefficients:'data/coefficients.json'})
   .then(()=>{dash.rollToToday('daily');const files=['src/dashboard.js','src/simulator.js','src/importer.js','src/tabs.js','src/assistant.js'];
     const next=()=>{const f=files.shift();if(!f)return;const s=document.createElement('script');s.src=f;s.onload=next;document.body.appendChild(s);};next();});
 </script>

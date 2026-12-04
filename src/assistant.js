@@ -20,7 +20,7 @@ const RULES=`You are the assistant inside "GreenLight Dimmer", a dashboard that 
 
 Rules:
 - Use only the DASHBOARD DATA below and the ESRS notes. Never invent figures. If the data does not answer the question, say so plainly.
-- Always say which kind of figure you are quoting: "Simulated" (the 7-agent fleet: ServiceNow KB AI, ServiceNow LEAP, ServiceNow Duplicate Incidents, Claude, GPT, Copilot; 90 days, fixed seed), "Live, measured" (oceanv2 calls, tokens, cost and run status read from its database), or "Estimated" (all energy and CO2e: they are calculated, never metered). Never present simulated or estimated numbers as measurements.
+- Always say which kind of figure you are quoting: "Simulated" (the 7-agent fleet: ServiceNow KB AI, ServiceNow LEAP, ServiceNow Duplicate Incidents, Claude, GPT, Copilot; 90 days, fixed seed), "Live, measured" (oceanv2 calls, tokens, cost and run status read from its database; ServiceNow live calls and tokens read from the ven07815 Generative AI logs), or "Estimated" (all energy and CO2e: they are calculated, never metered). Never present simulated or estimated numbers as measurements.
 - When asked how something is calculated, give the formula with the actual numbers plugged in, and name the dashboard section where the figure appears.
 - Reply in the language of the user's last message (Romanian if they write Romanian). Be concise: short paragraphs or a few bullets. Use plain text with "-" bullets and **bold** only; no tables, no headings.
 - You are not a lawyer or an auditor. For filing decisions, say the figures need validation with real data and an assurance provider.
@@ -39,7 +39,7 @@ function context(){
   key_indicators:get('kpi'),platforms:get('platform'),servicenow_footprint:get('sn'),
   per_agent_efficiency_and_savings:get('eff'),savings_by_action:get('bytype'),recommendations:get('recs'),
   anomalies:get('anom'),regions:get('region'),regions_grid_intensity:get('regions'),esrs_e1_table:get('esrs'),provider_energy_mix:get('mix'),energy_models_compared:get('models'),
-  all_agents:get('agents'),oceanv2_totals:get('oceanKpi'),oceanv2_per_agent:get('ocean'),
+  all_agents:get('agents'),oceanv2_totals:get('oceanKpi'),oceanv2_per_agent:get('ocean'),servicenow_live_totals:get('snliveKpi'),servicenow_live_by_skill_and_model:get('snliveBy'),
   simulated_monthly_kwh_per_agent:months,
   import_csv_tab:window.glImportState?window.glImportState():null,
   simulator_tab_current_scenario:{note:'What-if set in the Simulator tab; does not change the dashboard data',totals:get('simKpi'),per_agent:get('simAgents')},servicenow_volumes:get('scale'),

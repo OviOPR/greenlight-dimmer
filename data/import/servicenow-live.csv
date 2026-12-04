@@ -1,0 +1,347 @@
+date,agent,platform,model,model_class,calls,retries,tokens_in,tokens_out,cost_eur,region,source
+2026-09-06,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,100,0,1315908,29871,0,EU-West,servicenow-api:ven07815
+2026-09-06,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,70,0,171853,4094,0,EU-West,servicenow-api:ven07815
+2026-09-06,SN live · Other skills,ServiceNow,llm_generic_small_v2,small,101,0,111376,12881,0,EU-West,servicenow-api:ven07815
+2026-09-06,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,18,0,84970,5489,0,EU-West,servicenow-api:ven07815
+2026-09-07,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,308,0,3708854,81431,0,EU-West,servicenow-api:ven07815
+2026-09-07,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,372,0,824648,70557,0,EU-West,servicenow-api:ven07815
+2026-09-07,SN live · Other skills,ServiceNow,gpt-41,large,216,0,379887,36767,0,EU-West,servicenow-api:ven07815
+2026-09-07,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,54,0,280244,20264,0,EU-West,servicenow-api:ven07815
+2026-09-07,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,2,0,10476,98,0,EU-West,servicenow-api:ven07815
+2026-09-08,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,494,0,6470517,142524,0,EU-West,servicenow-api:ven07815
+2026-09-08,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,352,0,1061162,35782,0,EU-West,servicenow-api:ven07815
+2026-09-08,SN live · Other skills,ServiceNow,gemini_large,small,147,0,24716,7254,0,EU-West,servicenow-api:ven07815
+2026-09-08,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,93,0,471078,34601,0,EU-West,servicenow-api:ven07815
+2026-09-08,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,8,0,41977,352,0,EU-West,servicenow-api:ven07815
+2026-09-09,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,155,0,1934063,49957,0,EU-West,servicenow-api:ven07815
+2026-09-09,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,279,0,568720,61542,0,EU-West,servicenow-api:ven07815
+2026-09-09,SN live · Other skills,ServiceNow,gemini_large,small,202,0,47504,13853,0,EU-West,servicenow-api:ven07815
+2026-09-09,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,78,0,397018,29218,0,EU-West,servicenow-api:ven07815
+2026-09-09,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,1,0,5260,35,0,EU-West,servicenow-api:ven07815
+2026-09-10,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,271,0,3855670,106677,0,EU-West,servicenow-api:ven07815
+2026-09-10,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,376,0,972178,69834,0,EU-West,servicenow-api:ven07815
+2026-09-10,SN live · Other skills,ServiceNow,apriel-nowllm,medium,117,0,40527,4636,0,EU-West,servicenow-api:ven07815
+2026-09-10,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,19,0,92785,7190,0,EU-West,servicenow-api:ven07815
+2026-09-10,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,1,0,5429,28,0,EU-West,servicenow-api:ven07815
+2026-09-11,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,71,0,1018594,25676,0,EU-West,servicenow-api:ven07815
+2026-09-11,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,75,0,235713,13437,0,EU-West,servicenow-api:ven07815
+2026-09-11,SN live · Other skills,ServiceNow,text2flow_llm/apriel-nowllm,medium,125,0,80043,7440,0,EU-West,servicenow-api:ven07815
+2026-09-11,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,2,0,10468,91,0,EU-West,servicenow-api:ven07815
+2026-09-12,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,93,0,1445255,33006,0,EU-West,servicenow-api:ven07815
+2026-09-12,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,47,0,170608,13831,0,EU-West,servicenow-api:ven07815
+2026-09-12,SN live · Other skills,ServiceNow,apriel-nowllm,medium,17,0,1787,136,0,EU-West,servicenow-api:ven07815
+2026-09-12,SN live · TextToResult,ServiceNow,gpt-5.4,large,6,0,66478,1011,0,EU-West,servicenow-api:ven07815
+2026-09-13,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,104,0,1683149,37574,0,EU-West,servicenow-api:ven07815
+2026-09-13,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,126,0,261151,30262,0,EU-West,servicenow-api:ven07815
+2026-09-13,SN live · Other skills,ServiceNow,(not logged),large,1,0,0,0,0,EU-West,servicenow-api:ven07815
+2026-09-13,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,27,0,138718,10571,0,EU-West,servicenow-api:ven07815
+2026-09-13,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,1,0,20147,175,0,EU-West,servicenow-api:ven07815
+2026-09-14,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,314,0,2624781,109821,0,EU-West,servicenow-api:ven07815
+2026-09-14,SN live · Other skills,ServiceNow,apriel-nowllm,medium,80,0,6703,528,0,EU-West,servicenow-api:ven07815
+2026-09-14,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,16,0,82199,6068,0,EU-West,servicenow-api:ven07815
+2026-09-14,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,1,0,23464,57,0,EU-West,servicenow-api:ven07815
+2026-09-15,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,1047,0,9383604,378896,0,EU-West,servicenow-api:ven07815
+2026-09-15,SN live · Other skills,ServiceNow,text2flow_llm/apriel-nowllm,medium,151,0,54343,2329,0,EU-West,servicenow-api:ven07815
+2026-09-15,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,3,0,14654,1132,0,EU-West,servicenow-api:ven07815
+2026-09-15,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,3,0,32548,185,0,EU-West,servicenow-api:ven07815
+2026-09-16,SN live · Insights Clustering - POV Incident,ServiceNow,llm_generic_large_v2,large,2,0,1124,180,0,EU-West,servicenow-api:ven07815
+2026-09-16,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,833,0,6372049,330077,0,EU-West,servicenow-api:ven07815
+2026-09-16,SN live · Other skills,ServiceNow,gemini_large,small,87,0,112040,29891,0,EU-West,servicenow-api:ven07815
+2026-09-16,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,78,0,409747,29042,0,EU-West,servicenow-api:ven07815
+2026-09-16,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,7,0,56830,643,0,EU-West,servicenow-api:ven07815
+2026-09-17,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,129,0,796935,36163,0,EU-West,servicenow-api:ven07815
+2026-09-17,SN live · Other skills,ServiceNow,text2flow_llm/apriel-nowllm,medium,39,0,16834,448,0,EU-West,servicenow-api:ven07815
+2026-09-17,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,6,0,29829,2272,0,EU-West,servicenow-api:ven07815
+2026-09-17,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,4,0,15993,184,0,EU-West,servicenow-api:ven07815
+2026-09-18,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,108,0,906807,49237,0,EU-West,servicenow-api:ven07815
+2026-09-18,SN live · Other skills,ServiceNow,apriel-nowllm,medium,74,0,318,2,0,EU-West,servicenow-api:ven07815
+2026-09-18,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,1,0,4609,376,0,EU-West,servicenow-api:ven07815
+2026-09-18,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,1,0,5238,41,0,EU-West,servicenow-api:ven07815
+2026-09-19,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,34,0,215802,9340,0,EU-West,servicenow-api:ven07815
+2026-09-19,SN live · Other skills,ServiceNow,(not logged),large,1,0,0,0,0,EU-West,servicenow-api:ven07815
+2026-09-19,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,2,0,46331,207,0,EU-West,servicenow-api:ven07815
+2026-09-20,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,14,0,86332,1987,0,EU-West,servicenow-api:ven07815
+2026-09-20,SN live · Other skills,ServiceNow,apriel-nowllm,medium,28,0,1496,2400,0,EU-West,servicenow-api:ven07815
+2026-09-20,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,6,0,28516,2252,0,EU-West,servicenow-api:ven07815
+2026-09-20,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,2,0,10713,122,0,EU-West,servicenow-api:ven07815
+2026-09-21,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,174,0,973161,77063,0,EU-West,servicenow-api:ven07815
+2026-09-21,SN live · Other skills,ServiceNow,gemini_large,small,98,0,82982,11823,0,EU-West,servicenow-api:ven07815
+2026-09-21,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,51,0,258812,18859,0,EU-West,servicenow-api:ven07815
+2026-09-21,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,1,0,5236,55,0,EU-West,servicenow-api:ven07815
+2026-09-22,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,83,0,306969,18816,0,EU-West,servicenow-api:ven07815
+2026-09-22,SN live · Other skills,ServiceNow,text2flow_llm/apriel-nowllm,medium,252,0,37448,1953,0,EU-West,servicenow-api:ven07815
+2026-09-22,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,12,0,59143,4308,0,EU-West,servicenow-api:ven07815
+2026-09-23,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,10,0,26404,914,0,EU-West,servicenow-api:ven07815
+2026-09-23,SN live · Other skills,ServiceNow,apriel-nowllm,medium,58,0,12974,2105,0,EU-West,servicenow-api:ven07815
+2026-09-23,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,8,0,38796,2909,0,EU-West,servicenow-api:ven07815
+2026-09-24,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,45,0,297211,10068,0,EU-West,servicenow-api:ven07815
+2026-09-24,SN live · Other skills,ServiceNow,text2flow_llm/apriel-nowllm,medium,35,0,11395,1131,0,EU-West,servicenow-api:ven07815
+2026-09-24,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,4,0,19552,1463,0,EU-West,servicenow-api:ven07815
+2026-09-24,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,5,0,45770,269,0,EU-West,servicenow-api:ven07815
+2026-09-25,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,139,0,818237,48077,0,EU-West,servicenow-api:ven07815
+2026-09-25,SN live · Other skills,ServiceNow,apriel-nowllm,medium,115,0,12179,2412,0,EU-West,servicenow-api:ven07815
+2026-09-25,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,26,0,126895,9403,0,EU-West,servicenow-api:ven07815
+2026-09-26,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,9,0,27780,835,0,EU-West,servicenow-api:ven07815
+2026-09-26,SN live · Other skills,ServiceNow,(not logged),large,23,0,0,0,0,EU-West,servicenow-api:ven07815
+2026-09-27,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,85,0,635232,25975,0,EU-West,servicenow-api:ven07815
+2026-09-27,SN live · Other skills,ServiceNow,(not logged),large,2,0,0,0,0,EU-West,servicenow-api:ven07815
+2026-09-27,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,6,0,29353,2249,0,EU-West,servicenow-api:ven07815
+2026-09-28,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,12,0,59701,1715,0,EU-West,servicenow-api:ven07815
+2026-09-28,SN live · Other skills,ServiceNow,claude_large,large,206,0,3863,58637,0,EU-West,servicenow-api:ven07815
+2026-09-28,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,3,0,14704,1142,0,EU-West,servicenow-api:ven07815
+2026-09-28,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,2,0,30084,122,0,EU-West,servicenow-api:ven07815
+2026-09-29,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,327,0,2703369,112050,0,EU-West,servicenow-api:ven07815
+2026-09-29,SN live · Other skills,ServiceNow,claude_large,large,21,0,838,10993,0,EU-West,servicenow-api:ven07815
+2026-09-29,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,12,0,58617,4369,0,EU-West,servicenow-api:ven07815
+2026-09-29,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,3,0,69360,187,0,EU-West,servicenow-api:ven07815
+2026-09-30,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,140,0,614661,41722,0,EU-West,servicenow-api:ven07815
+2026-09-30,SN live · Other skills,ServiceNow,gemini_large,small,32,0,19739,5373,0,EU-West,servicenow-api:ven07815
+2026-09-30,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,15,0,78995,5762,0,EU-West,servicenow-api:ven07815
+2026-09-30,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,1,0,5231,117,0,EU-West,servicenow-api:ven07815
+2026-10-01,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,208,0,1501468,64007,0,EU-West,servicenow-api:ven07815
+2026-10-01,SN live · Other skills,ServiceNow,apriel-nowllm,medium,36,0,17300,1805,0,EU-West,servicenow-api:ven07815
+2026-10-01,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,6,0,29335,2194,0,EU-West,servicenow-api:ven07815
+2026-10-02,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,18,0,66927,2817,0,EU-West,servicenow-api:ven07815
+2026-10-02,SN live · Other skills,ServiceNow,apriel-nowllm,medium,6,0,1610,342,0,EU-West,servicenow-api:ven07815
+2026-10-02,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,1,0,5257,53,0,EU-West,servicenow-api:ven07815
+2026-10-03,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,1,0,3128,75,0,EU-West,servicenow-api:ven07815
+2026-10-04,SN live · Other skills,ServiceNow,llm_generic_small_v2,small,54,0,17484,801,0,EU-West,servicenow-api:ven07815
+2026-10-05,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,28,0,190806,8113,0,EU-West,servicenow-api:ven07815
+2026-10-05,SN live · Other skills,ServiceNow,llm_generic_small_v2,small,25,0,40480,409,0,EU-West,servicenow-api:ven07815
+2026-10-06,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,8,0,133213,7363,0,EU-West,servicenow-api:ven07815
+2026-10-06,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,26,0,107995,2792,0,EU-West,servicenow-api:ven07815
+2026-10-06,SN live · Other skills,ServiceNow,apriel-nowllm,medium,34,0,948,91,0,EU-West,servicenow-api:ven07815
+2026-10-06,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,1,0,4910,374,0,EU-West,servicenow-api:ven07815
+2026-10-07,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,11,0,140221,3629,0,EU-West,servicenow-api:ven07815
+2026-10-07,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,40,0,179402,6895,0,EU-West,servicenow-api:ven07815
+2026-10-07,SN live · Other skills,ServiceNow,apriel-nowllm,medium,21,0,18486,2564,0,EU-West,servicenow-api:ven07815
+2026-10-07,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,22,0,110939,6878,0,EU-West,servicenow-api:ven07815
+2026-10-07,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,8,0,146121,876,0,EU-West,servicenow-api:ven07815
+2026-10-07,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,7,0,2653,1825,0,EU-West,servicenow-api:ven07815
+2026-10-08,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,8,0,117664,7237,0,EU-West,servicenow-api:ven07815
+2026-10-08,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,135,0,707002,44216,0,EU-West,servicenow-api:ven07815
+2026-10-08,SN live · Other skills,ServiceNow,llm_generic_small_v2,small,16,0,2911,393,0,EU-West,servicenow-api:ven07815
+2026-10-08,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,1,0,19033,67,0,EU-West,servicenow-api:ven07815
+2026-10-08,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,16,0,84443,4169,0,EU-West,servicenow-api:ven07815
+2026-10-09,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,22,0,83053,4034,0,EU-West,servicenow-api:ven07815
+2026-10-09,SN live · Other skills,ServiceNow,llm_generic_small_v2,small,11,0,4306,801,0,EU-West,servicenow-api:ven07815
+2026-10-09,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,10,0,49908,3124,0,EU-West,servicenow-api:ven07815
+2026-10-09,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,7,0,107772,579,0,EU-West,servicenow-api:ven07815
+2026-10-09,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,7,0,5607,1176,0,EU-West,servicenow-api:ven07815
+2026-10-10,SN live · Other skills,ServiceNow,(not logged),large,1,0,0,0,0,EU-West,servicenow-api:ven07815
+2026-10-11,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,19,0,263296,12991,0,EU-West,servicenow-api:ven07815
+2026-10-11,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,84,0,453740,29161,0,EU-West,servicenow-api:ven07815
+2026-10-11,SN live · Other skills,ServiceNow,llm_generic_small_v2,small,10,0,9651,1157,0,EU-West,servicenow-api:ven07815
+2026-10-11,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,8,0,50271,2494,0,EU-West,servicenow-api:ven07815
+2026-10-12,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,33,0,443274,20339,0,EU-West,servicenow-api:ven07815
+2026-10-12,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,167,0,847543,50098,0,EU-West,servicenow-api:ven07815
+2026-10-12,SN live · Other skills,ServiceNow,llm_generic_large_v2,large,16,0,18294,5075,0,EU-West,servicenow-api:ven07815
+2026-10-12,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,11,0,154580,1304,0,EU-West,servicenow-api:ven07815
+2026-10-12,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,21,0,95386,6906,0,EU-West,servicenow-api:ven07815
+2026-10-13,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,75,0,1003876,43988,0,EU-West,servicenow-api:ven07815
+2026-10-13,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,310,0,1592530,105134,0,EU-West,servicenow-api:ven07815
+2026-10-13,SN live · Other skills,ServiceNow,apriel-nowllm,medium,105,0,75580,54865,0,EU-West,servicenow-api:ven07815
+2026-10-13,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,177,0,862269,55601,0,EU-West,servicenow-api:ven07815
+2026-10-13,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,16,0,261786,1618,0,EU-West,servicenow-api:ven07815
+2026-10-13,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,27,0,159423,7901,0,EU-West,servicenow-api:ven07815
+2026-10-14,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,3,0,36494,1473,0,EU-West,servicenow-api:ven07815
+2026-10-14,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,91,0,471665,21216,0,EU-West,servicenow-api:ven07815
+2026-10-14,SN live · Other skills,ServiceNow,apriel-nowllm,medium,79,0,60197,53429,0,EU-West,servicenow-api:ven07815
+2026-10-14,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,69,0,343021,22261,0,EU-West,servicenow-api:ven07815
+2026-10-14,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,5,0,78641,273,0,EU-West,servicenow-api:ven07815
+2026-10-14,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,24,0,100533,6828,0,EU-West,servicenow-api:ven07815
+2026-10-15,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,9,0,154988,7369,0,EU-West,servicenow-api:ven07815
+2026-10-15,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,36,0,189692,6552,0,EU-West,servicenow-api:ven07815
+2026-10-15,SN live · Other skills,ServiceNow,apriel-nowllm,medium,35,0,12838,3818,0,EU-West,servicenow-api:ven07815
+2026-10-15,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,28,0,136668,9925,0,EU-West,servicenow-api:ven07815
+2026-10-15,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,2,0,42262,94,0,EU-West,servicenow-api:ven07815
+2026-10-15,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,3,0,45417,812,0,EU-West,servicenow-api:ven07815
+2026-10-16,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,7,0,94495,3181,0,EU-West,servicenow-api:ven07815
+2026-10-16,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,57,0,424151,12758,0,EU-West,servicenow-api:ven07815
+2026-10-16,SN live · Other skills,ServiceNow,apriel-nowllm,medium,39,0,39575,18537,0,EU-West,servicenow-api:ven07815
+2026-10-16,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,23,0,121448,8559,0,EU-West,servicenow-api:ven07815
+2026-10-16,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,2,0,52518,256,0,EU-West,servicenow-api:ven07815
+2026-10-16,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,10,0,54098,2823,0,EU-West,servicenow-api:ven07815
+2026-10-17,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,12,0,46911,1547,0,EU-West,servicenow-api:ven07815
+2026-10-17,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,1,0,23571,89,0,EU-West,servicenow-api:ven07815
+2026-10-17,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,8,0,37017,2023,0,EU-West,servicenow-api:ven07815
+2026-10-18,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,2,0,6783,206,0,EU-West,servicenow-api:ven07815
+2026-10-18,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,1,0,757,238,0,EU-West,servicenow-api:ven07815
+2026-10-19,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,6,0,20389,519,0,EU-West,servicenow-api:ven07815
+2026-10-19,SN live · Other skills,ServiceNow,apriel-nowllm,medium,25,0,388473,18035,0,EU-West,servicenow-api:ven07815
+2026-10-19,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,1,0,5233,49,0,EU-West,servicenow-api:ven07815
+2026-10-19,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,2,0,1534,434,0,EU-West,servicenow-api:ven07815
+2026-10-20,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,1,0,3148,73,0,EU-West,servicenow-api:ven07815
+2026-10-21,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,9,0,49344,1232,0,EU-West,servicenow-api:ven07815
+2026-10-21,SN live · Other skills,ServiceNow,apriel-nowllm,medium,21,0,500660,14418,0,EU-West,servicenow-api:ven07815
+2026-10-21,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,9,0,44060,3262,0,EU-West,servicenow-api:ven07815
+2026-10-21,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,2,0,10687,100,0,EU-West,servicenow-api:ven07815
+2026-10-22,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,11,0,62624,1397,0,EU-West,servicenow-api:ven07815
+2026-10-22,SN live · Other skills,ServiceNow,claude_large,large,13,0,1420,94430,0,EU-West,servicenow-api:ven07815
+2026-10-22,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,6,0,29301,2209,0,EU-West,servicenow-api:ven07815
+2026-10-22,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,2,0,51012,158,0,EU-West,servicenow-api:ven07815
+2026-10-22,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,2,0,4089,514,0,EU-West,servicenow-api:ven07815
+2026-10-23,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,14,0,214244,6538,0,EU-West,servicenow-api:ven07815
+2026-10-23,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,87,0,290234,15427,0,EU-West,servicenow-api:ven07815
+2026-10-23,SN live · Other skills,ServiceNow,claude_large,large,19,0,13054,14022,0,EU-West,servicenow-api:ven07815
+2026-10-23,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,22,0,108847,8014,0,EU-West,servicenow-api:ven07815
+2026-10-23,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,6,0,111319,400,0,EU-West,servicenow-api:ven07815
+2026-10-23,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,3,0,10384,1006,0,EU-West,servicenow-api:ven07815
+2026-10-24,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,10,0,43267,1304,0,EU-West,servicenow-api:ven07815
+2026-10-24,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,4,0,19860,1475,0,EU-West,servicenow-api:ven07815
+2026-10-24,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,1,0,18310,208,0,EU-West,servicenow-api:ven07815
+2026-10-24,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,3,0,6039,958,0,EU-West,servicenow-api:ven07815
+2026-10-25,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,1,0,3171,85,0,EU-West,servicenow-api:ven07815
+2026-10-25,SN live · Other skills,ServiceNow,llm_generic_small_v2,small,1,0,1014,179,0,EU-West,servicenow-api:ven07815
+2026-10-25,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,2,0,9936,701,0,EU-West,servicenow-api:ven07815
+2026-10-26,SN live · No skill logged,ServiceNow,llm_generic_small_v2,small,102,0,225146,22043,0,EU-West,servicenow-api:ven07815
+2026-10-26,SN live · Other skills,ServiceNow,llm_generic_large_v2,large,39,0,7336,583,0,EU-West,servicenow-api:ven07815
+2026-10-26,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,25,0,134725,9593,0,EU-West,servicenow-api:ven07815
+2026-10-26,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,1,0,18655,221,0,EU-West,servicenow-api:ven07815
+2026-10-27,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,17,0,42798,3373,0,EU-West,servicenow-api:ven07815
+2026-10-27,SN live · Other skills,ServiceNow,apriel-nowllm,medium,9,0,8698,1054,0,EU-West,servicenow-api:ven07815
+2026-10-27,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,15,0,76918,4966,0,EU-West,servicenow-api:ven07815
+2026-10-27,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,6,0,12134,1516,0,EU-West,servicenow-api:ven07815
+2026-10-28,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,40,0,176583,9319,0,EU-West,servicenow-api:ven07815
+2026-10-28,SN live · Other skills,ServiceNow,gemini-2.5-flash-lite,small,10,0,3276,2619,0,EU-West,servicenow-api:ven07815
+2026-10-28,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,12,0,59128,4527,0,EU-West,servicenow-api:ven07815
+2026-10-28,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,2,0,42410,368,0,EU-West,servicenow-api:ven07815
+2026-10-29,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,10,0,133466,4704,0,EU-West,servicenow-api:ven07815
+2026-10-29,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,135,0,477718,28533,0,EU-West,servicenow-api:ven07815
+2026-10-29,SN live · Other skills,ServiceNow,llm_generic_small_v2,small,31,0,74807,9436,0,EU-West,servicenow-api:ven07815
+2026-10-29,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,9,0,54574,3338,0,EU-West,servicenow-api:ven07815
+2026-10-29,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,17,0,321691,1351,0,EU-West,servicenow-api:ven07815
+2026-10-29,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,18,0,29631,5315,0,EU-West,servicenow-api:ven07815
+2026-10-30,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,12,0,55208,2874,0,EU-West,servicenow-api:ven07815
+2026-10-30,SN live · Other skills,ServiceNow,apriel-nowllm,medium,12,0,6298,1590,0,EU-West,servicenow-api:ven07815
+2026-10-30,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,8,0,39453,2982,0,EU-West,servicenow-api:ven07815
+2026-10-30,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,2,0,33918,235,0,EU-West,servicenow-api:ven07815
+2026-10-31,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,18,0,83420,4037,0,EU-West,servicenow-api:ven07815
+2026-10-31,SN live · Other skills,ServiceNow,apriel-nowllm,medium,5,0,5460,1020,0,EU-West,servicenow-api:ven07815
+2026-10-31,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,8,0,39547,2962,0,EU-West,servicenow-api:ven07815
+2026-10-31,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,2,0,4029,512,0,EU-West,servicenow-api:ven07815
+2026-11-01,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,4,0,12421,330,0,EU-West,servicenow-api:ven07815
+2026-11-01,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,2,0,4058,533,0,EU-West,servicenow-api:ven07815
+2026-11-02,SN live · No skill logged,ServiceNow,gemini-2.5-flash-lite,small,1,0,593,689,0,EU-West,servicenow-api:ven07815
+2026-11-02,SN live · Other skills,ServiceNow,claude_large,large,8,0,3945,59046,0,EU-West,servicenow-api:ven07815
+2026-11-02,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,2,0,9930,736,0,EU-West,servicenow-api:ven07815
+2026-11-03,SN live · Insights Clustering - POV Incident,ServiceNow,llm_generic_large_v2,large,2659,0,2270237,401372,0,EU-West,servicenow-api:ven07815
+2026-11-03,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,11,0,51344,3064,0,EU-West,servicenow-api:ven07815
+2026-11-03,SN live · Other skills,ServiceNow,llm_generic_large_v2,large,648,0,2575881,393482,0,EU-West,servicenow-api:ven07815
+2026-11-03,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,4,0,61242,284,0,EU-West,servicenow-api:ven07815
+2026-11-04,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,39,0,295266,11162,0,EU-West,servicenow-api:ven07815
+2026-11-04,SN live · Other skills,ServiceNow,claude_large,large,51,0,33654,105775,0,EU-West,servicenow-api:ven07815
+2026-11-04,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,3,0,17919,1200,0,EU-West,servicenow-api:ven07815
+2026-11-04,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,4,0,91444,1503,0,EU-West,servicenow-api:ven07815
+2026-11-04,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,1,0,29549,301,0,EU-West,servicenow-api:ven07815
+2026-11-05,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,26,0,403203,13019,0,EU-West,servicenow-api:ven07815
+2026-11-05,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,75,0,415259,18781,0,EU-West,servicenow-api:ven07815
+2026-11-05,SN live · Other skills,ServiceNow,(not logged),large,6,0,0,0,0,EU-West,servicenow-api:ven07815
+2026-11-05,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,19,0,97732,6969,0,EU-West,servicenow-api:ven07815
+2026-11-05,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,9,0,237521,2604,0,EU-West,servicenow-api:ven07815
+2026-11-05,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,14,0,70309,3833,0,EU-West,servicenow-api:ven07815
+2026-11-06,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,14,0,59691,1528,0,EU-West,servicenow-api:ven07815
+2026-11-06,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,2,0,9743,712,0,EU-West,servicenow-api:ven07815
+2026-11-06,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,9,0,16945,2264,0,EU-West,servicenow-api:ven07815
+2026-11-07,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,3,0,9291,273,0,EU-West,servicenow-api:ven07815
+2026-11-07,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,2,0,4064,537,0,EU-West,servicenow-api:ven07815
+2026-11-09,SN live · Other skills,ServiceNow,apriel-nowllm,medium,1,0,2486,21,0,EU-West,servicenow-api:ven07815
+2026-11-11,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,25,0,368110,12548,0,EU-West,servicenow-api:ven07815
+2026-11-11,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,25,0,84418,16006,0,EU-West,servicenow-api:ven07815
+2026-11-11,SN live · Other skills,ServiceNow,apriel-nowllm,medium,3,0,1786,453,0,EU-West,servicenow-api:ven07815
+2026-11-11,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,3,0,32051,852,0,EU-West,servicenow-api:ven07815
+2026-11-12,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,16,0,36825,17617,0,EU-West,servicenow-api:ven07815
+2026-11-12,SN live · Other skills,ServiceNow,claude_large,large,30,0,1155,210138,0,EU-West,servicenow-api:ven07815
+2026-11-12,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,7,0,32680,2483,0,EU-West,servicenow-api:ven07815
+2026-11-13,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,34,0,118875,33109,0,EU-West,servicenow-api:ven07815
+2026-11-13,SN live · Other skills,ServiceNow,claude_large,large,20,0,14678,85990,0,EU-West,servicenow-api:ven07815
+2026-11-13,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,3,0,15729,265,0,EU-West,servicenow-api:ven07815
+2026-11-14,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,2,0,6722,176,0,EU-West,servicenow-api:ven07815
+2026-11-14,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,2,0,4788,565,0,EU-West,servicenow-api:ven07815
+2026-11-15,SN live · No skill logged,ServiceNow,llm_generic_small_v2,small,3,0,5237,766,0,EU-West,servicenow-api:ven07815
+2026-11-16,SN live · No skill logged,ServiceNow,llm_generic_small_v2,small,5,0,4305,925,0,EU-West,servicenow-api:ven07815
+2026-11-16,SN live · Other skills,ServiceNow,apriel-nowllm,medium,1,0,2486,21,0,EU-West,servicenow-api:ven07815
+2026-11-16,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,1,0,4964,343,0,EU-West,servicenow-api:ven07815
+2026-11-17,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,14,0,81816,2695,0,EU-West,servicenow-api:ven07815
+2026-11-17,SN live · Other skills,ServiceNow,llm_generic_small_v2,small,3,0,1968,45,0,EU-West,servicenow-api:ven07815
+2026-11-17,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,10,0,47030,3810,0,EU-West,servicenow-api:ven07815
+2026-11-18,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,10,0,8120,317,0,EU-West,servicenow-api:ven07815
+2026-11-18,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,1,0,4936,381,0,EU-West,servicenow-api:ven07815
+2026-11-18,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,1,0,1837,252,0,EU-West,servicenow-api:ven07815
+2026-11-19,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,12,0,71562,2614,0,EU-West,servicenow-api:ven07815
+2026-11-19,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,11,0,53777,4098,0,EU-West,servicenow-api:ven07815
+2026-11-20,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,33,0,137541,8080,0,EU-West,servicenow-api:ven07815
+2026-11-20,SN live · Other skills,ServiceNow,(not logged),large,1,0,0,0,0,EU-West,servicenow-api:ven07815
+2026-11-20,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,23,0,113005,8414,0,EU-West,servicenow-api:ven07815
+2026-11-20,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,8,0,14827,2271,0,EU-West,servicenow-api:ven07815
+2026-11-21,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,22,0,88642,2422,0,EU-West,servicenow-api:ven07815
+2026-11-21,SN live · Other skills,ServiceNow,llm_generic_small_v2,small,1,0,640,166,0,EU-West,servicenow-api:ven07815
+2026-11-21,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,3,0,14607,1026,0,EU-West,servicenow-api:ven07815
+2026-11-21,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,1,0,19389,165,0,EU-West,servicenow-api:ven07815
+2026-11-21,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,13,0,25099,4047,0,EU-West,servicenow-api:ven07815
+2026-11-22,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,4,0,16423,414,0,EU-West,servicenow-api:ven07815
+2026-11-22,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,6,0,28334,2188,0,EU-West,servicenow-api:ven07815
+2026-11-22,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,2,0,4047,418,0,EU-West,servicenow-api:ven07815
+2026-11-23,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,65,0,929232,28842,0,EU-West,servicenow-api:ven07815
+2026-11-23,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,76,0,301772,27165,0,EU-West,servicenow-api:ven07815
+2026-11-23,SN live · Other skills,ServiceNow,apriel-nowllm,medium,8,0,5091,435,0,EU-West,servicenow-api:ven07815
+2026-11-23,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,12,0,58375,4301,0,EU-West,servicenow-api:ven07815
+2026-11-23,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,9,0,75702,2570,0,EU-West,servicenow-api:ven07815
+2026-11-24,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,32,0,185180,5680,0,EU-West,servicenow-api:ven07815
+2026-11-24,SN live · Other skills,ServiceNow,gemini_large,small,1,0,2800,1049,0,EU-West,servicenow-api:ven07815
+2026-11-24,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,11,0,53859,4067,0,EU-West,servicenow-api:ven07815
+2026-11-24,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,2,0,54883,332,0,EU-West,servicenow-api:ven07815
+2026-11-24,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,8,0,15820,1772,0,EU-West,servicenow-api:ven07815
+2026-11-25,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,94,0,1200501,38096,0,EU-West,servicenow-api:ven07815
+2026-11-25,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,194,0,2058900,60157,0,EU-West,servicenow-api:ven07815
+2026-11-25,SN live · Other skills,ServiceNow,apriel-nowllm,medium,29,0,39224,1946,0,EU-West,servicenow-api:ven07815
+2026-11-25,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,2,0,25058,242,0,EU-West,servicenow-api:ven07815
+2026-11-25,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,32,0,117689,8593,0,EU-West,servicenow-api:ven07815
+2026-11-26,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,24,0,297286,9536,0,EU-West,servicenow-api:ven07815
+2026-11-26,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,72,0,228441,23536,0,EU-West,servicenow-api:ven07815
+2026-11-26,SN live · Other skills,ServiceNow,gemini-2.5-flash-lite,small,18,0,24218,3646,0,EU-West,servicenow-api:ven07815
+2026-11-26,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,4,0,19693,1489,0,EU-West,servicenow-api:ven07815
+2026-11-26,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,5,0,63309,473,0,EU-West,servicenow-api:ven07815
+2026-11-26,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,7,0,23018,2044,0,EU-West,servicenow-api:ven07815
+2026-11-27,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,15,0,195555,7301,0,EU-West,servicenow-api:ven07815
+2026-11-27,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,160,0,608729,70286,0,EU-West,servicenow-api:ven07815
+2026-11-27,SN live · Other skills,ServiceNow,gemini-2.5-flash-lite,small,11,0,13901,2583,0,EU-West,servicenow-api:ven07815
+2026-11-27,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,13,0,64320,4771,0,EU-West,servicenow-api:ven07815
+2026-11-27,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,7,0,147607,809,0,EU-West,servicenow-api:ven07815
+2026-11-27,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,4,0,21287,1429,0,EU-West,servicenow-api:ven07815
+2026-11-28,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,8,0,100211,3420,0,EU-West,servicenow-api:ven07815
+2026-11-28,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,15,0,56794,2701,0,EU-West,servicenow-api:ven07815
+2026-11-28,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,2,0,11287,128,0,EU-West,servicenow-api:ven07815
+2026-11-28,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,7,0,31854,1894,0,EU-West,servicenow-api:ven07815
+2026-11-29,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,1,0,3145,155,0,EU-West,servicenow-api:ven07815
+2026-11-29,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,1,0,705,185,0,EU-West,servicenow-api:ven07815
+2026-11-30,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,13,0,156388,4509,0,EU-West,servicenow-api:ven07815
+2026-11-30,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,233,0,1104140,64154,0,EU-West,servicenow-api:ven07815
+2026-11-30,SN live · Other skills,ServiceNow,gemini-2.5-flash-lite,small,41,0,24592,4683,0,EU-West,servicenow-api:ven07815
+2026-11-30,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,23,0,118357,8513,0,EU-West,servicenow-api:ven07815
+2026-11-30,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,8,0,117329,1502,0,EU-West,servicenow-api:ven07815
+2026-11-30,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,12,0,62140,2872,0,EU-West,servicenow-api:ven07815
+2026-12-01,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,12,0,155843,6010,0,EU-West,servicenow-api:ven07815
+2026-12-01,SN live · No skill logged,ServiceNow,gemini-2.5-pro,small,183,0,641850,104979,0,EU-West,servicenow-api:ven07815
+2026-12-01,SN live · Other skills,ServiceNow,apriel-nowllm,medium,6,0,3132,130,0,EU-West,servicenow-api:ven07815
+2026-12-01,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,31,0,161232,11542,0,EU-West,servicenow-api:ven07815
+2026-12-01,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,1,0,24095,45,0,EU-West,servicenow-api:ven07815
+2026-12-01,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,27,0,268280,7210,0,EU-West,servicenow-api:ven07815
+2026-12-02,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,98,0,1492086,56008,0,EU-West,servicenow-api:ven07815
+2026-12-02,SN live · Insights Clustering - POV Incident,ServiceNow,llm_generic_large_v2,large,11,0,7523,1332,0,EU-West,servicenow-api:ven07815
+2026-12-02,SN live · No skill logged,ServiceNow,gpt_oss_120b,medium,225,0,816206,110145,0,EU-West,servicenow-api:ven07815
+2026-12-02,SN live · Other skills,ServiceNow,llm_generic_large_v2,large,728,0,2468208,255754,0,EU-West,servicenow-api:ven07815
+2026-12-02,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,14,0,72551,5241,0,EU-West,servicenow-api:ven07815
+2026-12-02,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,44,0,196464,12442,0,EU-West,servicenow-api:ven07815
+2026-12-03,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,27,0,352118,15437,0,EU-West,servicenow-api:ven07815
+2026-12-03,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,388,0,2475044,177331,0,EU-West,servicenow-api:ven07815
+2026-12-03,SN live · Other skills,ServiceNow,text2flow_llm/apriel-nowllm,medium,102,0,120751,11761,0,EU-West,servicenow-api:ven07815
+2026-12-03,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,30,0,154700,11020,0,EU-West,servicenow-api:ven07815
+2026-12-03,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,2,0,45449,257,0,EU-West,servicenow-api:ven07815
+2026-12-03,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,24,0,245199,7374,0,EU-West,servicenow-api:ven07815
+2026-12-04,SN live · AI agents,ServiceNow,gpt_oss_120b,medium,31,0,385686,15661,0,EU-West,servicenow-api:ven07815
+2026-12-04,SN live · No skill logged,ServiceNow,llm_generic_large_v2,large,168,0,795675,53382,0,EU-West,servicenow-api:ven07815
+2026-12-04,SN live · Other skills,ServiceNow,gemini-2.5-flash-lite,small,62,0,21249,10363,0,EU-West,servicenow-api:ven07815
+2026-12-04,SN live · Smart Priority Score Generator,ServiceNow,gpt_small,small,13,0,68252,4857,0,EU-West,servicenow-api:ven07815
+2026-12-04,SN live · TextToResult,ServiceNow,gpt_oss_120b,medium,7,0,173838,413,0,EU-West,servicenow-api:ven07815
+2026-12-04,SN live · Vault Output Deviation Detection,ServiceNow,claude_large,large,46,0,190938,13072,0,EU-West,servicenow-api:ven07815

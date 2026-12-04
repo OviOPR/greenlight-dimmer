@@ -47,7 +47,7 @@ Then it ranks the reductions (smaller models for simple requests, process only c
 
 ![Overview](docs/img/overview.png)
 
-> **About the data.** The fleet of 7 agents ("Demo") is simulated over 90 days, and its dates move forward when the page opens by whole weeks, so the period ends in the current week. The oceanv2 agents ("Live") are real usage. Energy and emissions are always estimated from tokens, never measured. See [Methodology](#methodology).
+> **About the data.** The fleet of 7 agents ("Demo") is simulated over 90 days, and its dates move forward when the page opens by whole weeks, so the period ends in the current week. The oceanv2 agents ("Live") and the ServiceNow live card are real usage. Energy and emissions are always estimated from tokens, never measured. See [Methodology](#methodology).
 
 ---
 
@@ -71,7 +71,7 @@ A rail on the left takes you through the story, then to the tools.
 One sentence says what matters: *ServiceNow uses 81% of the energy. The plan cuts 72%.* Below it are the 90-day total, everyday equivalents, four key figures, the ServiceNow footprint (53,000 articles, 9,000 duplicates, 2M+ incidents), the share by platform and the anomalies found.
 
 ### Agents
-Every agent on one page: status, data source (Demo or Live), region, last activity and energy. Daily energy with anomalies marked, Wh per request, a weekly heatmap, and the live oceanv2 pilot.
+Every agent on one page: status, data source (Demo or Live), region, last activity and energy. Daily energy with anomalies marked, Wh per request, a weekly heatmap, the live oceanv2 pilot, and **ServiceNow live**: real Now Assist calls and tokens from a ServiceNow instance, by skill or by model, kept apart from the simulated fleet.
 
 ![Agents](docs/img/agents.png)
 
@@ -139,6 +139,23 @@ python3 scripts/import-usage.py data/import/sn-scenario.csv --apply             
 
 The agents in the CSV replace their rows; the others stay. Without `--apply` nothing changes. To refresh the live oceanv2 agents, start their local database and run `python3 scripts/import-oceanv2.py`.
 
+### Connect ServiceNow
+
+Two ways, both read-only and aggregate-only (daily sums of calls and tokens per skill and model; no prompts, responses, users or records):
+
+```bash
+# once: store the integration user's password in the macOS Keychain (you type it, it is not shown)
+security add-generic-password -s greenlight-servicenow -a greenlight.reader -w
+python3 scripts/servicenow-check.py --instance <instance> --user greenlight.reader     # test the connection
+
+# direct: write data/servicenow-live.json, shown on the Agents page as "ServiceNow live"
+python3 scripts/import-servicenow.py --instance <instance> --user greenlight.reader
+# import: also export the same usage as a usage CSV, for the Import CSV tab or import-usage.py
+python3 scripts/import-servicenow.py --instance <instance> --user greenlight.reader --csv data/import/servicenow-live.csv
+```
+
+The user needs read access to `sys_gen_ai_log_metadata` (for example the `snc_read_only` role plus web service access). `--days 90` sets the period; `--region` the hosting region, EU-West by default because the instance does not expose it.
+
 ---
 
 ## Methodology
@@ -147,6 +164,7 @@ The agents in the CSV replace their rows; the others stay. Without `--apply` not
 - **EcoLogits** puts the same tokens through the EcoLogits inference method (GPU energy from active parameters, plus server overhead): about 6,560 kWh, 4.4× the baseline, mostly because it assumes a GPT-4-Turbo-class model for the large class. `scripts/energy-coefficients.py` writes both sets to `data/coefficients.json`; `import-usage.py --energy-model ecologits` imports real usage with it.
 - **Emissions** = kWh × grid intensity of the hosting region: EU-West 250, EU-North 40, US-East 380 g CO₂e/kWh.
 - **Market-based and renewable share** come from the providers' 2025 reports (`data/providers.json`): ServiceNow 100% renewable; AWS and Microsoft match 100% of their electricity, with market-based Scope 2 at 17% and 23% of location-based. Market-based CO₂e = location-based × that ratio. These are annual, company-wide figures, not customer-specific.
+- **ServiceNow live**: calls and tokens (prompt, response, reasoning) are real, from the Generative AI log; energy uses the baseline coefficients with a model class set from each model's name; the region is assumed EU-West.
 - **Live agents** (oceanv2): calls, tokens and cost are logged; energy is estimated from output tokens (1.5 Wh per 1,000, large class) and shown in Wh, apart from the simulated totals.
 - **ESRS E1**: AI services run in the providers' data centres, so they count as Scope 3, category 1 (purchased services). Annual values scale the 90 days by 365/90.
 - **Equivalents**: an EU home uses about 3,600 kWh of electricity a year (ODYSSEE-MURE); an electric car about 19 kWh per 100 km in real driving (ICCT).
@@ -166,7 +184,7 @@ The agents in the CSV replace their rows; the others stay. Without `--apply` not
 | `src/dash-runtime.js` | A small stand-in for the Claude dashboard `dash` API |
 | `src/theme.css` · `src/dashboard.css` | Colour tokens and Apple-style components |
 | `data/` | Daily usage, totals, recommendations, ServiceNow volumes, regions, energy models, provider mix, oceanv2 usage |
-| `scripts/` | Simulator, CSV import, energy coefficients, oceanv2 import, artifact build |
+| `scripts/` | Simulator, CSV import, ServiceNow import and check, energy coefficients, oceanv2 import, artifact build, site check |
 | `docs/` | CSV format, demo script, deck figures, energy coefficients, screenshots |
 | `apm.yml` · `.apm/skills/greenlight-dimmer/` | The APM skill: instructions, estimator script, methodology, reduction levers |
 
@@ -180,6 +198,6 @@ Charts keep their `data-source` and `data-field` marks, so the page can move bac
 
 ## What's next
 
-1. Connect ServiceNow through its REST Table API. The CSV format, simulator and import are ready.
+1. Done for one instance: ServiceNow live reads Now Assist usage through the REST Aggregate API. Next: map skills to the demo agents (KB AI, LEAP, Duplicate Incidents) and schedule the import.
 2. With real token counts and model sizes, make EcoLogits the default in `data/coefficients.json`.
 3. Replace the providers' company-wide figures with customer-specific ones (AWS, Azure and Google carbon footprint tools).

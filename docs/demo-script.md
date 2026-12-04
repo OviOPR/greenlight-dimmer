@@ -25,10 +25,22 @@ Scroll to **Energy and emissions by region**, then to the **ESRS E1 reporting vi
 
 Click **Copy CSV** to show the export.
 
-## 6. Close: business case (20 s, from the deck)
+## 6. It works on real ServiceNow data: direct and import (60 s)
+Before going on stage, refresh it: `python3 scripts/import-servicenow.py --instance ven07815 --user greenlight.reader --csv data/import/servicenow-live.csv`.
+
+**Direct.** Open **Agents** and scroll to **ServiceNow live: ven07815**.
+> "Everything so far was a simulated fleet. This card is not: it reads the Now Assist logs of a real ServiceNow instance through its REST API: 20,000 model calls and 108 million tokens in 90 days, by skill and by model. Only counts and tokens, no prompts and no user data. Energy is still an estimate from tokens."
+
+Switch **By skill → By model** to show where the energy goes by model and provider.
+
+**Import.** Open **Import CSV** and drop `data/import/servicenow-live.csv`.
+> "The same data also comes in as a plain CSV, the format every platform can export. The page checks every row and shows what would change, before anything is saved."
+
+## 7. Close: business case (20 s, from the deck)
 > "€130k to build and €12k a month to run, with break-even in month 12 and +€548k net after three years at 5× today's volume."
 
 ## Likely questions
 - **"Are the numbers real?"** No, they are simulated. The model averages 0.32 Wh per request, between Google's published 0.24 Wh and OpenAI's 0.34 Wh. In production, the token counts come from the providers' usage APIs and the coefficients from EcoLogits or AI Energy Score.
 - **"Why Scope 3?"** The models run in the providers' data centres, so for us this is a purchased service (category 1).
-- **"What do you need to go live?"** Usage exports from ServiceNow and the AI providers, plus a connector, starting with KB AI, LEAP and Duplicate Incidents.
+- **"What do you need to go live?"** The ServiceNow connector already works (read-only integration user, REST API). Next: the AI providers' usage exports, and mapping ServiceNow skills to KB AI, LEAP and Duplicate Incidents.
+- **"Where is the instance hosted?"** The instance does not expose its data centre (its internal 10.x address says nothing about location), so we assume EU-West and label it; `--region` changes it.

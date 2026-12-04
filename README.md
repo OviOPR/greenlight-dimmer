@@ -12,6 +12,10 @@ GreenLight Dimmer turns token usage into kilowatt-hours and CO₂e, finds the wa
 
 Built by Capgemini Engineering for the AI Hackathon 2026 · ESG, with the emphasis on **E**.
 
+**▶ [Open the live dashboard](https://claude.ai/artifact/JvnEBieeALQBLqayv6Ezc3)** · skill `v1.0.4` · ServiceNow read-only · light and dark
+
+![GreenLight Dimmer: the Overview page](docs/img/overview.png)
+
 ⭐ **Find it in the [Capgemini AI artifacts catalog](https://artifacts.engine.capgemini.com/)**: search **greenlight-dimmer** (Community). If it helps you, a star helps others find it.
 
 ## Install the skill
@@ -45,13 +49,11 @@ On the demo fleet (`assets/demo-fleet.csv`, simulated, 7 agents, 90 days):
 >
 > **ESRS E1** · E1-5 energy 1.47 MWh, 100% renewable (provider reports) · E1-6 Scope 3 cat. 1: 0.38 t CO₂e location-based, 0.02 t market-based.
 
-Then it ranks the reductions (smaller models for simple requests, process only changed items, retire duplicate content, cap retries…) and shows the EcoLogits figure as an upper bound. The skill uses three standard model classes, so its totals differ slightly from the dashboard below.
+Then it ranks the reductions (smaller models for simple requests, process only changed items, retire duplicate content, cap retries…) and shows the EcoLogits figure as an upper bound. The skill uses three standard model classes, so its total differs slightly from the dashboard below (1,465 vs 1,493 kWh).
 
 ---
 
 ## The dashboard
-
-![Overview](docs/img/overview.png)
 
 > **About the data.** The fleet of 7 agents (marked **Demo**) is simulated over 90 days; its dates move forward by whole weeks when the page opens, so the period ends in the current week. The oceanv2 agents and ServiceNow live (marked **Live**) are real usage. Energy and emissions are always estimated from tokens, never measured. See [Methodology](#methodology).
 
@@ -63,9 +65,18 @@ Then it ranks the reductions (smaller models for simple requests, process only c
 |---|---|
 | **1,493 kWh** | used by 7 AI agents in 90 days |
 | **81%** | of it from three ServiceNow agents |
-| **−72%** | possible with the recommended changes, applied in order (1,072 kWh) |
+| **−72%** | possible with the recommended changes, applied in order: 1,072 kWh saved |
 | **5 days** | of anomalies caught, including a retry loop |
 | **≈ 7,900 km** | the same energy in an electric car |
+
+And on a real ServiceNow instance (Live, read-only):
+
+| | |
+|---|---|
+| **20,424** | Now Assist model calls in 90 days, 108 M tokens, ≈ 14 kWh estimated |
+| **44** | AI agents with 1,555 runs, scored on E, S and G |
+| **43%** | of one orchestrator's steps fail or are cancelled: work done for nothing |
+| **≈ 2 Wh** | what one *Ask the data* question costs; Sync uses no AI at all |
 
 ---
 
@@ -76,11 +87,15 @@ A rail on the left takes you through the story, then to the tools.
 ### Overview
 One sentence says what matters: *ServiceNow uses 81% of the energy. The plan cuts 72%.* Below it:
 
-- the 90-day total, everyday equivalents and four key figures;
+- the 90-day total and everyday equivalents, then **Our own footprint** and four key figures;
 - **Live agents**: the real ServiceNow skills and oceanv2 agents, grouped by app, with model and status;
 - the ServiceNow footprint (53,000 articles, 9,000 duplicates, 2M+ incidents), the share by platform and the anomalies found.
 
 The green **Sync** button next to *See the plan* reads ServiceNow again when you press it and shows the last update. There is no automatic schedule.
+
+**Our own footprint**, right under the headline, answers the obvious question, *how much does the tool that watches AI use itself?* Sync runs no model. One *Ask the data* question is about 2 Wh, one *How to improve* suggestion about 0.15 Wh, and the card counts this visit's Claude calls as you go, with tips to keep it low.
+
+![Our own footprint](docs/img/own-footprint.png)
 
 ![Live agents](docs/img/live-agents.png)
 
@@ -115,7 +130,7 @@ Drop in usage exports from ServiceNow, the simulator or any platform. The page c
 
 The demo fleet tells the story; these cards show it works on a real instance. They read the Now Assist logs through the ServiceNow REST API, **read-only and aggregates only**: counts, sums and averages, never prompts, responses, users or records. They never enter the simulated totals.
 
-**ServiceNow live** shows real model calls and tokens over 90 days, by skill or by model, with the energy estimated from tokens. **Quality and trends** adds failed calls, response time, agent runs and user acceptance against the previous period, tokens per month and agent steps by type.
+**ServiceNow live** shows real model calls and tokens over 90 days, with the energy estimated from tokens, per model and hosting provider. **Quality and trends** adds failed calls, response time, agent runs and user acceptance against the previous period, tokens per month and agent steps by type.
 
 ![ServiceNow live and quality](docs/img/servicenow.png)
 
@@ -143,7 +158,8 @@ How to connect an instance: [Connect ServiceNow](#connect-servicenow).
 
 ## Built for the demo
 
-- **Ask the data.** An assistant that answers from the dashboard's own numbers: where a figure comes from, how it is calculated, what ESRS E1 asks for. Every card has an *Ask about this* button.
+- **Ask the data.** An assistant that answers from the dashboard's own numbers: where a figure comes from, how it is calculated, what ESRS E1 asks for. Every card has an *Ask about this* button. It sends only the ten largest skills and agents, which keeps each question at about 2 Wh.
+- **Our own footprint.** The dashboard estimates its own AI use the same way it estimates everyone else's.
 - **Present.** One click turns the page into slides: Overview, Agents, Savings plan, Report. Use the arrow keys or a clicker, and Esc to exit.
 - **Light and dark.** Follows the system, or switch from the rail.
 - **Honest numbers.** One number format everywhere, each figure shown once, and grey placeholders while data loads.
@@ -214,6 +230,7 @@ The user needs read access to `sys_gen_ai_log_metadata`, and for agent runs `sn_
 - **ESG scores**: a published rule set, not a standard. Skills: waste = tokens of failed, rejected or cancelled calls; E from waste, energy per call and model size; S = acceptance rate (10+ ratings); G from rating coverage, failures, and owner / EU AI Act risk not being recorded. Agents: E = 100 − 2 × failed-step %; no S, as runs carry no feedback; G from terminated runs and owner / risk. Status = the lowest score (Good ≥ 70, Watch ≥ 50, Act). Rules and KPI definitions on the Report page.
 - **Live agents** (oceanv2): calls, tokens and cost are logged; energy is estimated from output tokens (1.5 Wh per 1,000, large class) and shown in Wh, apart from the simulated totals.
 - **ESRS E1**: AI services run in the providers' data centres, so they count as Scope 3, category 1 (purchased services). Annual values scale the 90 days by 365/90.
+- **Our own footprint**: Claude calls are counted in the page (nothing stored); tokens ≈ text length ÷ 3.5, priced with the large-model baseline × PUE 1.2. Sync reads aggregates and runs no model.
 - **Equivalents**: an EU home uses about 3,600 kWh of electricity a year (ODYSSEE-MURE); an electric car about 19 kWh per 100 km in real driving (ICCT).
 - **Savings** are scenario assumptions, not measurements. Validate them with real usage before quoting them.
 

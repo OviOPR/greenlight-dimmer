@@ -31,7 +31,7 @@ Before going on stage, refresh it: press **Sync** in the local version, or run `
 **Direct.** On **Overview**, the **Live agents** card lists the real ServiceNow skills and oceanv2 agents. Press the green **Sync** button next to **See the plan** (local version only; "Last update" shows when ServiceNow was last read): it reads ServiceNow again in about a minute and the cards update. Then open **Agents** and scroll to **ServiceNow live: ven07815**.
 > "Everything so far was a simulated fleet. This card is not: it reads the Now Assist logs of a real ServiceNow instance through its REST API: 20,000 model calls and 108 million tokens in 90 days, by skill and by model. Only counts and tokens, no prompts and no user data. Energy is still an estimate from tokens."
 
-Switch **By skill → By model** to show where the energy goes by model and provider. The same skills sit in the **All agents** table, marked Live, and on **Report** under **ServiceNow live** with their own annualized ESRS E1 rows.
+The bars show where the energy goes by model and provider; energy per skill is in AI assets · ESG below. The same skills sit in the **All agents** table, marked Live, and on **Report** under **ServiceNow live** with their own annualized ESRS E1 rows.
 
 **Quality and ESG.** Below it, **ServiceNow quality and trends** shows failures, response time, agent runs and acceptance against the previous period. In **AI assets · ESG**, pick **No skill logged** (status Act) and press **Suggest improvements**: in the published page Claude proposes the actions from the KPIs alone; copy them as an action plan. Then switch to **Agents**: *Historical Incident Resolution Orchestrator* loses 43% of its steps.
 > "The model calls almost never fail. The orchestration around them does: this agent throws away four steps in ten. That's energy with no result, and nobody would see it in the logs of the model."
@@ -45,6 +45,7 @@ Every figure here has its source field on **Report → KPI definitions**.
 > "€130k to build and €12k a month to run, with break-even in month 12 and +€548k net after three years at 5× today's volume."
 
 ## Likely questions
+- **"How much energy does GreenLight itself use?"** Point at **Our own footprint** on Overview: Sync runs no model; one *Ask the data* question is about 2 Wh, one suggestion about 0.15 Wh, counted live for the visit. We halved the question cost by sending only the ten largest skills and agents.
 - **"Are the numbers real?"** No, they are simulated. The model averages 0.32 Wh per request, between Google's published 0.24 Wh and OpenAI's 0.34 Wh. In production, the token counts come from the providers' usage APIs and the coefficients from EcoLogits or AI Energy Score.
 - **"Why Scope 3?"** The models run in the providers' data centres, so for us this is a purchased service (category 1).
 - **"What do you need to go live?"** The ServiceNow connector already works (read-only integration user, REST API). Next: the AI providers' usage exports, and mapping ServiceNow skills to KB AI, LEAP and Duplicate Incidents.

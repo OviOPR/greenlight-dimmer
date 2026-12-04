@@ -28,6 +28,13 @@ Rules:
 ${ESRS_NOTES}`;
 
 const r1=x=>Math.round(x*10)/10;
+// The ESG tables are long: send the ten biggest of each with the fields that matter, and say how many
+// there are. This roughly halves what every question sends to Claude (and its energy).
+const ASSET_KEYS=['skill','type','model','calls','kwh','wh_per_call','waste_pct','failed_pct','acceptance_pct','feedback_given','e','s','g','status'];
+const AGENT_KEYS=['agent','type','runs','runs_prev','terminated_pct','failed_steps_pct','steps','llm_tokens_avg','other_versions','e','g','status'];
+const top=(r,keys)=>r?{total:r.length,acting:r.filter(x=>x.status==='Act').length,
+ note:'The ten largest only. The rest are in the AI assets · ESG table on the Agents page.',
+ rows:r.slice(0,10).map(x=>Object.fromEntries(keys.map(k=>[k,x[k]])))}:null;
 function context(){
  const get=id=>{const s=dash.data(id);return s.status==='ok'?s.data:null;};
  const daily=get('daily')||[];
@@ -39,7 +46,7 @@ function context(){
   key_indicators:get('kpi'),platforms:get('platform'),servicenow_footprint:get('sn'),
   per_agent_efficiency_and_savings:get('eff'),savings_by_action:get('bytype'),recommendations:get('recs'),
   anomalies:get('anom'),regions:get('region'),regions_grid_intensity:get('regions'),esrs_e1_table:get('esrs'),provider_energy_mix:get('mix'),energy_models_compared:get('models'),
-  all_agents:get('agents'),oceanv2_totals:get('oceanKpi'),oceanv2_per_agent:get('ocean'),servicenow_live_totals:get('snliveKpi'),servicenow_live_by_skill_and_model:get('snliveBy'),servicenow_quality:get('snq'),servicenow_assets_esg:get('assets'),servicenow_agents_esg:get('agentAssets'),
+  all_agents:get('agents'),oceanv2_totals:get('oceanKpi'),oceanv2_per_agent:get('ocean'),servicenow_live_totals:get('snliveKpi'),servicenow_live_by_model:get('snliveBy'),servicenow_quality:get('snq'),servicenow_assets_esg:top(get('assets'),ASSET_KEYS),servicenow_agents_esg:top(get('agentAssets'),AGENT_KEYS),
   simulated_monthly_kwh_per_agent:months,
   import_csv_tab:window.glImportState?window.glImportState():null,
   simulator_tab_current_scenario:{note:'What-if set in the Simulator tab; does not change the dashboard data',totals:get('simKpi'),per_agent:get('simAgents')},servicenow_volumes:get('scale'),
@@ -83,9 +90,11 @@ async function ask(q){
  const out=bubble('assistant','');out.classList.add('ai-wait');out.textContent='Thinking…';
  ctl=new AbortController();setBusy(true);
  try{
-  const {text,truncated}=await sample([{role:'user',content:context()},...turns],{cache:false,signal:ctl.signal,onText:({text})=>{out.classList.remove('ai-wait');render(out,text);log.scrollTop=log.scrollHeight;}});
+  const ctx=context(),sent=ctx.length+turns.reduce((a,t)=>a+t.content.length,0);
+  const {text,truncated}=await sample([{role:'user',content:ctx},...turns],{cache:false,signal:ctl.signal,onText:({text})=>{out.classList.remove('ai-wait');render(out,text);log.scrollTop=log.scrollHeight;}});
   out.classList.remove('ai-wait');render(out,text+(truncated?'\n(Answer cut short. Ask for less at a time.)':''));
   turns.push({role:'assistant',content:text});
+  if(window.glFootprint)window.glFootprint.add('ask',sent,text.length);
  }catch(e){
   out.classList.remove('ai-wait');
   const code=e&&e.code;
@@ -109,6 +118,7 @@ fab.addEventListener('click',()=>open(panel.hidden));
 $('ai-close').addEventListener('click',()=>{open(false);fab.focus();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){open(false);fab.focus();}});
 // "Ask about this" buttons on the cards: open the panel and send that card's question.
+window.glAskSize=()=>context().length;
 window.glAsk=q=>{open(true);if(closedFor){box.value=q;return;}if(!busy)ask(q);};
 
 (async()=>{

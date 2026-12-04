@@ -319,3 +319,7 @@ body.em-presenting .em-rail,body.em-presenting .ai-fab,body.em-presenting .em-as
 #em-esgf button,#em-esgk button{white-space:nowrap}
 #card-esg .em-ctl{flex-wrap:nowrap;align-items:center}
 @media (max-width:900px){#card-esg .em-ctl{flex-wrap:wrap}}
+.em-own{grid-template-columns:repeat(4,minmax(0,1fr))}
+.em-own-h{font-weight:600;font-size:13px;margin:16px 0 6px}
+.em-own-rec{margin:0;padding-left:18px;color:var(--color-fg-muted);font-size:13px;line-height:1.6}
+@media (max-width:900px){.em-own{grid-template-columns:repeat(2,minmax(0,1fr))}}

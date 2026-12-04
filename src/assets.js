@@ -159,6 +159,10 @@ function aRules(a){
 }
 const aCheck=(acts,k)=>Array.isArray(acts)&&acts.length>=1&&acts.length<=5&&acts.every(x=>x&&['Environmental','Social','Governance'].includes(x.pillar)&&typeof x.title==='string'&&x.title.length<=120&&typeof x.why==='string'
  &&['High','Medium','Low'].includes(x.impact)&&['High','Medium','Low'].includes(x.effort)&&Array.isArray(x.evidence)&&x.evidence.length&&x.evidence.every(e=>e in k));
+const aPrompt=a=>{const ag=a.kind==='agent';return `You advise the owner of one ServiceNow ${ag?'AI agent':'AI skill'} on how to lower its energy use and improve its quality and governance.
+<asset_name>${aName(a).replace(/[<>]/g,'')}</asset_name>
+<kpis>${JSON.stringify(aKpis(a))}</kpis>`;};
+window.glSuggestSize=()=>{const r=rows('assets');return r&&r[0]?aPrompt(r[0]).length+900:0;}; // +900: the fixed instructions
 async function aClaude(a){
  const ag=a.kind==='agent';
  if(!window.claude||typeof window.claude.use!=='function')return null;
@@ -172,7 +176,8 @@ Use only the KPIs below. Do not invent numbers: every number you write must appe
 Notes: ${ag?'an agent run is a plan of steps (LLM calls, tools, sub-agents); failed_steps_pct is the share of steps that failed or were cancelled; terminated runs stopped before the end; no feedback is recorded on runs':'energy is estimated from tokens; waste_pct is the share of tokens spent on outputs that failed, were rejected or were cancelled'}; owner and EU AI Act risk are not recorded.
 Return a JSON array of 1 to 5 actions, most valuable first. Each action: {"pillar":"Environmental"|"Social"|"Governance","title":"imperative, under 70 characters","why":"one sentence citing the KPI values","impact":"High"|"Medium"|"Low","effort":"High"|"Medium"|"Low","evidence":["KPI keys used"]}.`;
  for(let i=0;i<2;i++){
-  try{const v=await sample.json(prompt,{modelTier:'default'});const acts=Array.isArray(v)?v:(v&&v.actions);if(aCheck(acts,k))return acts;}
+  try{const v=await sample.json(prompt,{modelTier:'default'});if(window.glFootprint)window.glFootprint.add('suggest',prompt.length,JSON.stringify(v||'').length);
+   const acts=Array.isArray(v)?v:(v&&v.actions);if(aCheck(acts,k))return acts;}
   catch(e){if(e&&(e.code==='not_granted'||e.code==='rate_limited'))return null;}
  }
  return 'failed';

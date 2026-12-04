@@ -334,15 +334,15 @@ dash.draw('oceanBars',box=>{
 
 // ---- ServiceNow live: real Now Assist usage from the instance's REST API (estimated energy) ----
 // data/servicenow-live.json is written by scripts/import-servicenow.py; its dates are real and never shifted.
-let slBy='skill';
-dash.calc('snliveBy',{title:'ServiceNow live usage',description:'Real Now Assist calls and tokens from the ServiceNow Generative AI logs, summed per skill or model, with estimated energy and CO₂e.',inputs:['snlive'],
+let slBy='model'; // energy per skill lives in AI assets · ESG, so this card shows models only
+dash.calc('snliveBy',{title:'ServiceNow live usage',description:'Real Now Assist calls and tokens from the ServiceNow Generative AI logs, summed per model, with estimated energy and CO₂e.',inputs:['snlive'],
  fn:(rows)=>{
   const group=k=>{const m=new Map();
    rows.forEach(r=>{const o=m.get(r[k])||{key:r[k],calls:0,tokens:0,kwh:0,co2_kg:0,models:new Map(),provider:r.provider};
     o.calls+=r.calls;o.tokens+=r.tokens_in+r.tokens_out;o.kwh+=r.kwh;o.co2_kg+=r.co2_kg;
     const sub=k==='skill'?r.model:r.provider;o.models.set(sub,(o.models.get(sub)||0)+r.tokens_in+r.tokens_out);m.set(r[k],o);});
    return [...m.values()].map(o=>({by:k,key:o.key,sub:[...o.models].sort((a,b)=>b[1]-a[1])[0][0],calls:o.calls,tokens:o.tokens,kwh:Math.round(o.kwh*1e4)/1e4,co2_kg:Math.round(o.co2_kg*1e4)/1e4})).sort((a,b)=>b.kwh-a.kwh);};
-  return group('skill').concat(group('model'));
+  return group('model');
  }});
 dash.calc('snliveKpi',{title:'ServiceNow live totals',description:'Totals over the ServiceNow Generative AI logs read from the instance.',inputs:['snlive'],
  fn:(rows)=>{
@@ -364,7 +364,6 @@ dash.draw('snliveBars',box=>{
  hbars(box,top.map(d=>({label:d.key,sub:d.sub,v:d.kwh,text:f2(d.kwh)+' kWh · '+f0(d.calls)+(d.calls===1?' call':' calls'),color:'var(--em-teal)',
   tip:[d.key,f2(d.kwh)+' kWh · '+f2(d.co2_kg)+' kg CO₂e (estimated)',f0(d.calls)+' model calls · '+f0(d.tokens)+' tokens (logged)']})),d3.max(top,d=>d.kwh));
 });
-document.querySelectorAll('#em-slby button').forEach(b=>{b.addEventListener('click',()=>{slBy=b.dataset.by;document.querySelectorAll('#em-slby button').forEach(x=>x.classList.toggle('on',x===b));dash.draw('snliveBars');});});
 
 // ---- Overview: live agents, grouped by the app they run in, with a Sync button ----
 dash.draw('liveAgents',box=>{
@@ -580,5 +579,32 @@ dash.draw('recsBody',tb=>{
   tr.append(mk('td',null,x.agent),ac,n,ef,cf);tb.appendChild(tr);});
 });
 // Shared with src/assets.js, which is loaded next.
+// ---- Our own footprint: the energy this dashboard's own AI use costs ----
+// Counted in the page only, for this visit; nothing is stored or sent. Tokens are estimated from text
+// length (about 3.5 characters per token) and priced with the baseline large-model coefficient × PUE.
+const ownUse={calls:0,ask:0,suggest:0,tokens:0};
+const ownWh=t=>{const c=rows('coefficients'),m=c&&c[0]&&c[0].models?c[0].models.find(x=>x.id==='baseline'):null;
+ return t/1000*((m&&m.wh_per_1k.large)||0.16)*((c&&c[0]&&c[0].pue)||1.2);};
+window.glFootprint={
+ add:(kind,inChars,outChars)=>{ownUse.calls++;ownUse[kind]=(ownUse[kind]||0)+1;ownUse.tokens+=Math.round((inChars+outChars)/3.5);dash.draw('ownFootprint');},
+ estimate:chars=>ownWh(chars/3.5)
+};
+dash.draw('ownFootprint',box=>{
+ const per=(fn,out)=>{try{const n=fn&&fn();return n?ownWh((n+out)/3.5):null;}catch(e){return null;}};
+ const q=per(window.glAskSize,1500),sg=per(window.glSuggestSize,1200),wh=ownWh(ownUse.tokens);
+ const fmt=v=>v==null?'—':v===0?'0':v<1?f2(v):v<10?f1(v):f0(v);
+ box.replaceChildren();
+ const t=(label,val,unit,sub)=>{const d=mk('div','em-tile');d.append(mk('div','em-tl',label));const kv=mk('div','em-kv');kv.append(mk('span',null,val));if(unit)kv.append(mk('small',null,unit));d.append(kv,mk('div','em-ks',sub));return d;};
+ const g=mk('div','em-sn em-own');
+ g.append(t('Sync','0',' AI tokens','Reads counts from ServiceNow; no model runs'),
+  t('This visit',fmt(wh),' Wh',ownUse.calls?f0(ownUse.calls)+' Claude call'+(ownUse.calls>1?'s':'')+' · counted in this page only':'No Claude calls yet · counted in this page only'),
+  t('Ask the data','≈ '+fmt(q),' Wh','per question, mostly the dashboard data sent with it'),
+  t('How to improve','≈ '+fmt(sg),' Wh','per suggestion; kept for the visit, so asking again is free'));
+ const rec=mk('ul','em-own-rec');
+ ['Read the cards first: the figures there cost nothing to show.','Ask one precise question rather than several broad ones; each question sends the data again.','Use Regenerate only when a suggestion misses the point.','Sync when you need fresh data, not by habit: it is cheap, but it still loads ServiceNow.']
+  .forEach(x=>rec.appendChild(mk('li',null,x)));
+ box.append(g,mk('div','em-own-h','How to keep it low'),rec);
+});
+
 window.glHelpers={rows,mk,hbars,mkTip,f0,f1,f2,fq,stat,enc,fmtEnergy};
 })();

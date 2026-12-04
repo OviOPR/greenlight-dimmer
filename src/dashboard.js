@@ -539,12 +539,19 @@ const esrsCsv=()=>{
  lines.push('',q('Simulated data. Estimates for a planning scenario, not measured or assured values.'));
  return lines.join('\r\n');
 };
-// Downloads are blocked inside a published Claude artifact, so the page hides that button there and offers Copy instead.
+// Download CSV. In a published Claude artifact the page cannot download directly: it asks the viewer
+// through the artifact's downloads capability, and the button shows only once that is available.
 const csvBtn=document.getElementById('esrs-csv'),copyBtn=document.getElementById('esrs-copy');
 const framed=(()=>{try{return window.self!==window.top;}catch(e){return true;}})();
-if(csvBtn&&framed)csvBtn.hidden=true;
+let esrsDl=null;
+if(csvBtn&&framed){csvBtn.hidden=true;
+ if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(d=>{if(d&&typeof d.save==='function'){esrsDl=d;csvBtn.hidden=false;}}).catch(()=>{});}
 if(csvBtn)csvBtn.addEventListener('click',()=>{
  const csv=esrsCsv();if(csv==null)return;
+ if(framed){if(!esrsDl)return;const label=csvBtn.querySelector('span'),orig=label?label.textContent:'';
+  esrsDl.save({filename:'greenlight-dimmer-esrs-e1.csv',data:'\ufeff'+csv}).catch(e=>{const c=e&&e.code;
+   if(c==='declined'||c==='rate_limited')return;if(label)label.textContent=c==='host_unavailable'?'Open in a browser to save':'Not available here';
+   setTimeout(()=>{if(label)label.textContent=orig;csvBtn.hidden=true;},2500);});return;}
  const url=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');
  a.href=url;a.download='greenlight-dimmer-esrs-e1.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });

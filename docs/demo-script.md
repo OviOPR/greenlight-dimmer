@@ -23,7 +23,7 @@ Switch the chart to **× normal**, then point at the red dots and the 2× line.
 Scroll to **Energy and emissions by region**, then to the **ESRS E1 reporting view**.
 > "90% runs in EU-West and the rest in US-East, which has the dirtiest grid. The same data becomes CSRD datapoints: energy for E1-5, Scope 3 emissions for E1-6, about 1.6 tonnes a year, and −70% CO₂e in the scenario. Empty cells are where we need data from the providers, and we say so."
 
-Click **Copy CSV** to show the export.
+Click **Copy CSV** or **Download CSV** to show the export.
 
 ## 6. It works on real ServiceNow data: direct and import (60 s)
 Before going on stage, refresh it: press **Sync** in the local version, or run `python3 scripts/import-servicenow.py --instance ven07815 --user greenlight.reader --csv data/import/servicenow-live.csv`.

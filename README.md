@@ -95,7 +95,7 @@ The path from today to the optimized level, one step at a time, with no double c
 ![Savings plan](docs/img/savings.png)
 
 ### Report
-Energy and emissions by region, and the ESRS E1 datapoints the dashboard can feed (with separate, annualized rows for the ServiceNow live usage): E1-5 energy and renewable share, E1-6 Scope 3 category 1 (location- and market-based), E1-3 actions, E1-4 targets. One click copies the table as CSV. The provider energy mix shows what ServiceNow, AWS and Microsoft report about their electricity, and the energy model card puts the same tokens through EcoLogits. The methodology and its sources are here too.
+Energy and emissions by region, and the ESRS E1 datapoints the dashboard can feed (with separate, annualized rows for the ServiceNow live usage): E1-5 energy and renewable share, E1-6 Scope 3 category 1 (location- and market-based), E1-3 actions, E1-4 targets. One click copies the table as CSV or downloads it, in the published page too. The provider energy mix shows what ServiceNow, AWS and Microsoft report about their electricity, and the energy model card puts the same tokens through EcoLogits. The methodology and its sources are here too.
 
 ![Report](docs/img/report.png)
 

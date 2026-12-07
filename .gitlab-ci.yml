@@ -1,11 +1,17 @@
 # GreenLight Dimmer is a static page (HTML, JS, JSON): there is nothing to compile.
 # Having this file turns off GitLab Auto DevOps, whose Docker build job fails on the
 # Capgemini shell runner (/build/build.sh: No such file or directory).
+# The runner's default image is kaniko (a Docker build tool): GitLab starts "sh" in it and the
+# job dies with: unknown command "sh" for "executor". So the job names its own image, one that
+# has Python 3, and clears the entrypoint so the job script runs in a normal shell.
 stages:
   - check
 
 check-site:
   stage: check
+  image:
+    name: python:3.12-alpine
+    entrypoint: [""]
   script:
     - python3 --version
     - python3 scripts/check-site.py

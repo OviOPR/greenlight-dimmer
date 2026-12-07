@@ -63,7 +63,7 @@ Then it ranks the reductions (smaller models for simple requests, process only c
 
 | | |
 |---|---|
-| **1,493 kWh** | used by 7 AI agents in 90 days |
+| **1,493 kWh** | used by the 7 demo agents in 90 days (simulated) |
 | **81%** | of it from three ServiceNow agents |
 | **−72%** | possible with the recommended changes, applied in order: 1,072 kWh saved |
 | **5 days** | of anomalies caught, including a retry loop |

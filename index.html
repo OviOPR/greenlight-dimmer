@@ -94,7 +94,7 @@
       <h2 class="em-headline" data-draw="headline" data-source="sn kpi" data-field="share_pct saved_pct">—</h2>
       <div class="em-kl">Total energy · last 90 days</div>
       <div class="em-big"><span data-draw="t_total" data-source="kpi" data-field="total_kwh" data-row="0">—</span> <small>kWh</small></div>
-      <div class="em-sub">Across <b data-draw="t_n" data-source="kpi" data-field="n_agents" data-row="0">—</b> AI agents · last 30 days <span data-draw="k_d30" data-source="kpi" data-field="delta30_pct" data-row="0">—</span>% vs the previous 30</div>
+      <div class="em-sub">Across <b data-draw="t_n" data-source="kpi" data-field="n_agents" data-row="0">—</b> demo agents · last 30 days <span data-draw="k_d30" data-source="kpi" data-field="delta30_pct" data-row="0">—</span>% vs the previous 30 · <b data-draw="t_live" data-source="agents" data-field="source">—</b> live agents tracked apart</div>
       <div class="em-equiv" id="em-equiv">
         <span class="em-eq"><svg class="ic"><use href="#i-home"/></svg><span><b data-draw="eq_homes" data-source="equiv" data-field="home_months" data-row="0">—</b> EU homes' electricity for a month</span></span>
         <span class="em-eq"><svg class="ic"><use href="#i-car"/></svg><span><b data-draw="eq_km" data-source="equiv" data-field="ev_km" data-row="0">—</b> km in an electric car</span></span>
@@ -116,7 +116,7 @@
   </div>
   <div class="em-card em-span" id="card-own">
     <div class="em-ch"><div class="em-chip c-green"><svg class="ic"><use href="#i-leaf"/></svg></div><div><h2 id="h-own">Our own footprint</h2><p>GreenLight watches AI, and uses a little itself. What this dashboard's own AI use costs, estimated from tokens like everything else.</p></div></div>
-    <div data-draw="ownFootprint" data-source="coefficients">—</div>
+    <div data-draw="ownFootprint" data-source="coefficients kpi assets agentAssets snliveBy">—</div>
   </div>
   <div class="em-card em-span" id="card-live">
     <div class="em-ch"><div class="em-chip c-teal"><svg class="ic"><use href="#i-pulse"/></svg></div><div><h2 id="h-live">Live agents</h2><p>Agents with real usage from the connected apps. Their energy is estimated and kept apart from the simulated fleet above. Sync from the overview reads them again.</p></div></div>

@@ -279,6 +279,8 @@ dash.calc('agents',{title:'All agents',description:'Every agent the dashboard tr
   const by=(a,b)=>b.kwh-a.kwh;
   return live.sort(by).concat(sim.sort(by));
  }});
+// Hero: how many Live rows the All agents table lists, so the demo count is not read as every agent.
+dash.draw('t_live',el=>{const r=rows('agents');el.textContent=r?f0(r.filter(a=>a.source==='Live').length):'—';});
 const fmtEnergy=k=>k>=1?fq(k)+' kWh':fq(k*1000)+' Wh';
 // Overview equivalents (rough comparisons; sources in Methodology).
 dash.calc('equiv',{title:'Energy equivalents',description:'The 90-day total compared with EU homes (300 kWh a month each, ODYSSEE-MURE) and electric-car driving (19 kWh per 100 km, ICCT).',inputs:['kpi'],

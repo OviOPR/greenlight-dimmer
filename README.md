@@ -12,7 +12,7 @@ GreenLight Dimmer turns token usage into kilowatt-hours and CO₂e, finds the wa
 
 Built by Capgemini Engineering for the AI Hackathon 2026 · ESG, with the emphasis on **E**.
 
-**▶ [Open the live dashboard](https://claude.ai/artifact/JvnEBieeALQBLqayv6Ezc3)** · skill `v1.0.4` · ServiceNow read-only · light and dark
+**▶ [Open the live dashboard](https://claude.ai/artifact/JvnEBieeALQBLqayv6Ezc3)** · skill `v1.0.5` · ServiceNow read-only · light and dark
 
 ![GreenLight Dimmer: the Overview page](docs/img/overview.png)
 
@@ -24,7 +24,7 @@ Built by Capgemini Engineering for the AI Hackathon 2026 · ESG, with the emphas
 apm install https://assets.engine.capgemini.com/engine_ooprea/greenlight_dimmer
 ```
 
-Run it from your project's root. Add `--target claude` (or `copilot`, `opencode`) if no assistant is detected; pin a release with `#v1.0.4`. Needs [APM](https://microsoft.github.io/apm/) and Python 3; nothing else to install.
+Run it from your project's root. Add `--target claude` (or `copilot`, `opencode`) if no assistant is detected; pin a release with `#v1.0.5`. Needs [APM](https://microsoft.github.io/apm/) and Python 3; nothing else to install.
 
 ## Ask your assistant
 
